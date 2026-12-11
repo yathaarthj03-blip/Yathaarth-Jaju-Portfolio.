@@ -5,1159 +5,941 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-  <!-- Primary SEO Meta Tags -->
-  <title>Yathaarth Sidharth Jaju — Freelance Web Developer &amp; AI Automation Agency | Mumbai</title>
-  <meta name="title" content="Yathaarth Sidharth Jaju — Freelance Web Developer &amp; AI Automation Agency | Mumbai" />
-  <meta name="description" content="Scale your brand with Yathaarth Sidharth Jaju, a leading Freelance Web Developer, AI Automation Consultant, and Performance Marketer in Mumbai. Specializing in custom web applications, workflow automation, and conversion rate optimization (CRO)." />
-  <meta name="keywords" content="freelance web developer Mumbai, AI automation agency Mumbai, workflow automation consultant, custom web application developer, SEO services Mumbai, performance marketing consultant, conversion rate optimization agency, AI developer portfolio, ChatGPT automation developer, Claude AI integration expert, Gemini AI automation, Antigravity AI workflow, responsive landing page designer, digital agency Mumbai, revenue-focused web design, Yathaarth Sidharth Jaju" />
-  <meta name="author" content="Yathaarth Sidharth Jaju" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#1C1C1E" />
+  <title>Yathaarth Jaju — Entrepreneur, Developer &amp; AI Engineer</title>
+  <meta name="description" content="An entrepreneur and developer passionate about building innovative digital experiences. Blending technology, creativity, and AI to turn ambitious ideas into reality." />
+  <meta name="author" content="Yathaarth Jaju" />
+  <meta name="theme-color" content="#FFFFFF" />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yathaarth.dev/" />
-  <meta property="og:title" content="Yathaarth Sidharth Jaju — Web Developer &amp; AI Automation Expert" />
-  <meta property="og:description" content="Scale your brand with Yathaarth Sidharth Jaju, a leading Freelance Web Developer, AI Automation Consultant, and Performance Marketer in Mumbai. Specializing in custom web applications, workflow automation, and conversion rate optimization (CRO)." />
-  <meta property="og:image" content="assets/profile.jpg" />
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://yathaarth.dev/" />
-  <meta property="twitter:title" content="Yathaarth Sidharth Jaju — Web Developer &amp; AI Automation Expert" />
-  <meta property="twitter:description" content="Scale your brand with Yathaarth Sidharth Jaju, a leading Freelance Web Developer, AI Automation Consultant, and Performance Marketer in Mumbai. Specializing in custom web applications, workflow automation, and conversion rate optimization (CRO)." />
-  <meta property="twitter:image" content="assets/profile.jpg" />
-
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Anton (MONIGUE-style display), Fraunces (editorial serif), Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Pre-paint intro gate: only show SaaS intro when reloading on the Hero section -->
+  <script>
+    (function () {
+      var savedY = 0;
+      try { savedY = parseFloat(sessionStorage.getItem('yj_scroll_y') || '0'); } catch (e) {}
+      var navEntry = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation')[0] : null;
+      var isReloadOrBack = navEntry && (navEntry.type === 'reload' || navEntry.type === 'back_forward');
+      var hashNonHero = Boolean(window.location.hash && window.location.hash !== '#hero');
+      var threshold = (window.innerHeight || 800) * 0.3;
+      var scrolledPastHero = window.scrollY > threshold || (isReloadOrBack && savedY > threshold) || hashNonHero;
+      if (scrolledPastHero) {
+        window.__SKIP_INTRO__ = true;
+        window.__RESTORE_SCROLL_Y__ = window.scrollY > threshold ? window.scrollY : savedY;
+        document.body.classList.add('hero-revealed', 'skip-intro');
+      } else {
+        window.__SKIP_INTRO__ = false;
+        document.body.classList.add('intro-active');
+      }
+    })();
+  </script>
 
-  <!-- Ambient HUD Background Graphics (Sci-fi/AI Tech UI Vector Lines) -->
-  <div class="ambient-hud-wrapper">
-    <!-- Top Right HUD Wheel (Hero Section Background) -->
-    <svg class="hud-element hud-wheel-top-right" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(255,255,255,0.015)" stroke-width="1" stroke-dasharray="5 15" />
-      <circle cx="200" cy="200" r="160" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1.5" />
-      <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1" stroke-dasharray="20 40 10 5" />
-      <circle class="rotate-clockwise" cx="200" cy="200" r="120" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="3" stroke-dasharray="80 120" />
-      <circle class="rotate-counter" cx="200" cy="200" r="100" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1" stroke-dasharray="4 8" />
-      <circle cx="200" cy="200" r="80" fill="none" stroke="rgba(255,255,255,0.01)" stroke-width="8" stroke-dasharray="2 12" />
-      <path d="M200,20 L200,50 M200,350 L200,380 M20,200 L50,200 M350,200 L380,200" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
-    </svg>
+  <!-- ========================================================
+       SAAS LOADING INTRO — SILKY STROKE-BY-STROKE REVEAL (BEIGE)
+       ======================================================== -->
+  <div id="saasIntro" class="saas-intro" aria-label="Yathaarth Jaju loading animation">
+    <div class="intro-grid-bg" aria-hidden="true"></div>
 
-    <!-- Bottom Left HUD Wheel (About/Services Section Background) -->
-    <svg class="hud-element hud-wheel-bottom-left" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="250" cy="250" r="230" fill="none" stroke="rgba(255,255,255,0.015)" stroke-width="1" />
-      <circle class="rotate-counter" cx="250" cy="250" r="210" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1" stroke-dasharray="40 20 10 20" />
-      <circle cx="250" cy="250" r="190" fill="none" stroke="rgba(255,255,255,0.01)" stroke-width="6" stroke-dasharray="3 15" />
-      <circle class="rotate-clockwise" cx="250" cy="250" r="170" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2" stroke-dasharray="100 150 50 80" />
-      <circle cx="250" cy="250" r="150" fill="none" stroke="rgba(255,255,255,0.015)" stroke-width="1.5" stroke-dasharray="15 5" />
-      <circle class="rotate-counter" cx="250" cy="250" r="120" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="2" stroke-dasharray="10 30" />
-      <!-- Concentric inner rings and ticks -->
-      <path d="M250,50 L250,70 M250,430 L250,450 M50,250 L70,250 M430,250 L450,250" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
-      <polygon points="250,160 255,170 245,170" fill="rgba(255,255,255,0.02)" />
-      <polygon points="250,340 255,330 245,330" fill="rgba(255,255,255,0.02)" />
-    </svg>
+    <div class="intro-stage">
+      <div id="introCamera" class="intro-camera">
+        <!--
+          Precision bold condensed geometric wordmark: "Yathaarth Jaju"
+          Clean top-to-bottom structural stroke masks + smooth per-glyph kinetic settle.
+        -->
+        <svg id="introWordmark" class="intro-wordmark" viewBox="-20 0 1278 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yathaarth Jaju">
+          <defs>
+            <!-- 1. Y (x=0, w=106) -->
+            <mask id="m-0-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="0" data-order="1" d="M 16,6 L 50,118" stroke="#fff" stroke-width="48" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-0-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="0" data-order="2" d="M 90,6 L 56,118" stroke="#fff" stroke-width="48" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-0-3" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="0" data-order="3" d="M 53,102 L 53,202" stroke="#fff" stroke-width="46" stroke-linecap="butt" fill="none" /></mask>
 
-    <!-- Scattered Hexagons & Circuits (Top Left Area) -->
-    <svg class="hud-element hud-hex-top-left" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
-      <!-- Nested Hexagons -->
-      <polygon class="pulse-slow" points="150,50 236,100 236,200 150,250 64,200 64,100" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1" stroke-dasharray="4 6" />
-      <polygon points="150,70 219,110 219,190 150,230 81,190 81,110" fill="none" stroke="rgba(255,255,255,0.015)" stroke-width="1.5" />
-      <polygon class="pulse-fast" points="150,90 202,120 202,180 150,210 98,180 98,120" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
-      <!-- Circuit Connection lines -->
-      <path d="M150,250 L150,320 L50,370" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
-      <circle cx="50" cy="370" r="3" fill="rgba(255,255,255,0.03)" />
-      <circle cx="150" cy="320" r="2" fill="rgba(255,255,255,0.02)" />
-    </svg>
+            <!-- 2. a (x=102, w=92) — top arch sweeping cleanly into right stem, then lower bowl -->
+            <mask id="m-1-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="1" data-order="1" d="M 122,96 C 122,74 136,73 152,73 C 170,73 176,82 176,98 L 176,202" stroke="#fff" stroke-width="46" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-1-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="1" data-order="2" d="M 168,118 C 132,118 119,124 119,149 C 119,174 132,178 168,174" stroke="#fff" stroke-width="42" stroke-linecap="butt" fill="none" /></mask>
 
-    <!-- Hexagon Grid & Node Network (Mid Left Area) -->
-    <svg class="hud-element hud-network-mid-left" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
-      <!-- Circuit grid -->
-      <path d="M50,50 L200,50 L250,100 L250,250 L180,320 L50,320" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
-      <!-- Hexagons -->
-      <polygon class="pulse-slow" points="250,100 293,125 293,175 250,200 207,175 207,125" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1" stroke-dasharray="5 5" />
-      <polygon points="120,200 155,220 155,260 120,280 85,260 85,220" fill="none" stroke="rgba(255,255,255,0.015)" stroke-width="1" />
-      <!-- Column of vertical indicators (dots) -->
-      <circle cx="50" cy="80" r="2.5" fill="rgba(255,255,255,0.02)" />
-      <circle cx="50" cy="100" r="2.5" fill="rgba(255,255,255,0.03)" />
-      <circle cx="50" cy="120" r="2.5" fill="rgba(255,255,255,0.02)" />
-      <circle cx="50" cy="140" r="2.5" fill="rgba(255,255,255,0.02)" />
-      <circle cx="50" cy="160" r="2.5" fill="rgba(255,255,255,0.02)" />
-      <circle cx="50" cy="180" r="2.5" fill="rgba(255,255,255,0.02)" />
-      <circle cx="50" cy="200" r="2.5" fill="rgba(255,255,255,0.02)" />
-      <!-- Triangles -->
-      <polygon points="250,270 254,277 246,277" fill="rgba(255,255,255,0.025)" />
-      <polygon points="250,285 254,292 246,292" fill="rgba(255,255,255,0.025)" />
-      <polygon points="250,300 254,307 246,307" fill="rgba(255,255,255,0.015)" />
-    </svg>
+            <!-- 3. t (x=204, w=70) -->
+            <mask id="m-2-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="2" data-order="1" d="M 237,24 L 237,164 C 237,175 244,177 280,177" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-2-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="2" data-order="2" d="M 196,75 L 282,75" stroke="#fff" stroke-width="34" stroke-linecap="butt" fill="none" /></mask>
 
-    <!-- Circuit Nodes (Bottom Right Area) -->
-    <svg class="hud-element hud-circuits-bottom-right" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <path d="M350,50 L200,200 L100,200 L50,250" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1.2" />
-      <path d="M200,200 L200,320 L250,370" fill="none" stroke="rgba(255,255,255,0.015)" stroke-width="1" stroke-dasharray="3 3" />
-      <!-- Concentric Hexagon group -->
-      <polygon points="100,200 135,220 135,260 100,280 65,260 65,220" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1" />
-      <circle cx="350" cy="50" r="3.5" fill="rgba(255,255,255,0.025)" />
-      <circle cx="50" cy="250" r="3.5" fill="rgba(255,255,255,0.025)" />
-      <circle cx="250" cy="370" r="2.5" fill="rgba(255,255,255,0.02)" />
-    </svg>
-  </div>
+            <!-- 4. h (x=282, w=94) -->
+            <mask id="m-3-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="3" data-order="1" d="M 299,12 L 299,202" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-3-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="3" data-order="2" d="M 310,82 C 324,74 342,74 352,78 C 359,82 359,90 359,102 L 359,202" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
 
-  <!-- ========================================
-       NAVBAR
-       ======================================== -->
-  <header id="navbar" class="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">Yathaarth Jaju<span style="color: var(--accent);">.</span></a>
+            <!-- 5. a (x=386, w=92) -->
+            <mask id="m-4-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="4" data-order="1" d="M 406,96 C 406,74 420,73 436,73 C 454,73 460,82 460,98 L 460,202" stroke="#fff" stroke-width="46" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-4-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="4" data-order="2" d="M 452,118 C 416,118 403,124 403,149 C 403,174 416,178 452,174" stroke="#fff" stroke-width="42" stroke-linecap="butt" fill="none" /></mask>
 
-      <nav class="nav-links">
-        <a href="#hero" class="nav-link">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#testimonials" class="nav-link">Testimonials</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
+            <!-- 6. a (x=488, w=92) -->
+            <mask id="m-5-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="5" data-order="1" d="M 508,96 C 508,74 522,73 538,73 C 556,73 562,82 562,98 L 562,202" stroke="#fff" stroke-width="46" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-5-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="5" data-order="2" d="M 554,118 C 518,118 505,124 505,149 C 505,174 518,178 554,174" stroke="#fff" stroke-width="42" stroke-linecap="butt" fill="none" /></mask>
 
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-    </div>
+            <!-- 7. r (x=590, w=66) -->
+            <mask id="m-6-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="6" data-order="1" d="M 607,54 L 607,202" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-6-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="6" data-order="2" d="M 618,86 C 628,75 642,74 666,74" stroke="#fff" stroke-width="40" stroke-linecap="butt" fill="none" /></mask>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#hero" class="mobile-link">Home</a>
-      <a href="#about" class="mobile-link">About</a>
-      <a href="#services" class="mobile-link">Services</a>
-      <a href="#skills" class="mobile-link">Skills</a>
-      <a href="#testimonials" class="mobile-link">Testimonials</a>
-      <a href="#contact" class="mobile-link">Contact</a>
-    </div>
-  </header>
+            <!-- 8. t (x=660, w=70) -->
+            <mask id="m-7-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="7" data-order="1" d="M 693,24 L 693,164 C 693,175 700,177 736,177" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-7-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="7" data-order="2" d="M 652,75 L 738,75" stroke="#fff" stroke-width="34" stroke-linecap="butt" fill="none" /></mask>
 
+            <!-- 9. h (x=738, w=94) -->
+            <mask id="m-8-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="8" data-order="1" d="M 755,12 L 755,202" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-8-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="8" data-order="2" d="M 766,82 C 780,74 798,74 808,78 C 815,82 815,90 815,102 L 815,202" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
 
-  <!-- ========================================
-       HERO
-       ======================================== -->
-  <section id="hero" class="hero">
-    <div class="hero-container">
+            <!-- 10. J (x=884, w=86) -->
+            <mask id="m-9-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="9" data-order="1" d="M 953,12 L 953,154 C 953,176 942,177 927,177 C 910,177 901,175 901,154 L 901,122" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
 
-      <!-- Top Row — 2 columns layout -->
-      <div class="hero-top-row">
+            <!-- 11. a (x=980, w=92) -->
+            <mask id="m-10-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="10" data-order="1" d="M 1000,96 C 1000,74 1014,73 1030,73 C 1048,73 1054,82 1054,98 L 1054,202" stroke="#fff" stroke-width="46" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-10-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="10" data-order="2" d="M 1046,118 C 1010,118 997,124 997,149 C 997,174 1010,178 1046,174" stroke="#fff" stroke-width="42" stroke-linecap="butt" fill="none" /></mask>
 
-        <!-- Left Column — Large floating Image and status info below it -->
-        <div class="hero-left-col">
-          <div class="hero-image-wrapper">
-            <div class="hero-slideshow">
-              <img class="hero-image active" src="assets/profile1.jpg" alt="Yathaarth Jaju - Smiling" />
-              <img class="hero-image" src="assets/profile2.jpg" alt="Yathaarth Jaju - Winking" />
-              <img class="hero-image" src="assets/profile3.jpg" alt="Yathaarth Jaju - Thinking" />
-            </div>
-            <div class="hero-image-ring"></div>
-          </div>
-          <div class="hero-status-wrapper">
-            <div class="available-badge">
-              <span class="badge-dot"></span>
-              Available for Work
-            </div>
-            <h2 class="hero-subtitle">Solutions That Deliver Real Results</h2>
-          </div>
-        </div>
+            <!-- 12. j (x=1082, w=52) -->
+            <mask id="m-11-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="11" data-order="1" d="M 1117,54 L 1117,192 C 1117,210 1110,211 1072,211" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-11-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="11" data-order="2" d="M 1117,12 L 1117,56" stroke="#fff" stroke-width="46" stroke-linecap="butt" fill="none" /></mask>
 
-        <!-- Right Column -->
-        <div class="hero-right-col">
-          <h2 class="hero-headline">Technology &amp; Finance Builder</h2>
-          <div class="hero-badge-group">
-            <span class="hero-badge-pill">AI Systems</span>
-            <span class="hero-badge-pill">Web Development</span>
-            <span class="hero-badge-pill">Agency Growth</span>
-          </div>
-          <p class="hero-desc">As a dedicated <strong>freelance web developer in Mumbai</strong> directing an innovative <strong>AI automation agency</strong>, I bridge technology and marketing. From building custom web applications to deploying workflow automations, every project focuses on conversion rate optimization and revenue growth.</p>
+            <!-- 13. u (x=1144, w=94) -->
+            <mask id="m-12-1" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="12" data-order="1" d="M 1161,54 L 1161,154 C 1161,175 1171,177 1188,177 C 1198,177 1206,174 1214,168" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+            <mask id="m-12-2" maskUnits="userSpaceOnUse"><path class="reveal-stroke" data-glyph="12" data-order="2" d="M 1221,54 L 1221,202" stroke="#fff" stroke-width="44" stroke-linecap="butt" fill="none" /></mask>
+          </defs>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <div class="stat-number-wrapper">
-                <span class="stat-number" data-target="30">0</span><span class="stat-suffix">+</span>
-              </div>
-              <span class="stat-label">Projects Completed</span>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number-wrapper">
-                <span class="stat-number" data-target="10">0</span><span class="stat-suffix">+</span>
-              </div>
-              <span class="stat-label">Happy Clients</span>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number-wrapper">
-                <span class="stat-number" data-target="4">0</span><span class="stat-suffix">+</span>
-              </div>
-              <span class="stat-label">AI Tools Mastered</span>
-            </div>
-          </div>
-        </div>
-      </div>
+          <!-- ===== GLYPH GEOMETRY (MONIGUE-inspired ultra-bold condensed geometric) ===== -->
+          <g class="wordmark-fill">
+            <!-- 1. Y -->
+            <g class="intro-glyph" data-glyph="0">
+              <polygon points="0,20 36,20 62,114 36,114" mask="url(#m-0-1)" />
+              <polygon points="70,20 106,20 70,114 44,114" mask="url(#m-0-2)" />
+              <rect x="36" y="106" width="34" height="84" mask="url(#m-0-3)" />
+            </g>
 
-      <!-- Large Name Row — Continuous Scroll Loop -->
-      <div class="hero-name-row">
-        <div class="hero-name-scroll">
-          <span class="hero-name">YATHAARTH JAJU</span>
-          <span class="hero-name">YATHAARTH JAJU</span>
-          <span class="hero-name">YATHAARTH JAJU</span>
-          <span class="hero-name">YATHAARTH JAJU</span>
-        </div>
-      </div>
+            <!-- 2. a -->
+            <g class="intro-glyph" data-glyph="1">
+              <path d="M 106,98 C 106,70 124,62 150,62 C 178,62 194,72 194,98 L 194,190 L 160,190 L 160,96 C 160,88 156,85 149,85 C 142,85 138,89 138,98 Z" mask="url(#m-1-1)" />
+              <path d="M 164,108 L 164,130 L 146,130 C 138,130 135,134 135,148 C 135,163 138,167 147,167 C 155,167 160,163 164,158 L 164,183 C 157,188 148,191 138,191 C 115,191 102,179 102,149 C 102,120 116,108 144,108 Z" mask="url(#m-1-2)" />
+            </g>
 
-      <!-- Ticker / Marquee (SVGs instead of emojis, outline only) -->
-      <div class="hero-ticker">
-        <div class="ticker-track">
-          <!-- Original 8 items -->
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> <span>Web Dev</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg> <span>AI Automation</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> <span>Performance Marketing</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg> <span>Cinematography</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.03345 19.1749 5.0999 19.4318 5.0244 19.6715L4.72265 20.6305C4.55022 21.1793 4.96013 21.75 5.53485 21.75H6C6.55228 21.75 7 21.3023 7 20.75V19.75C7 18.6454 7.89543 17.75 9 17.75H10C11.1046 17.75 12 18.6454 12 19.75V22Z"></path><circle cx="7.5" cy="10.5" r="1.5"></circle><circle cx="11.5" cy="7.5" r="1.5"></circle><circle cx="16.5" cy="9.5" r="1.5"></circle></svg> <span>Graphic Design</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> <span>Finance</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg> <span>Video Editing</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1 0-3.12 3 3 0 0 1 0-3.88 2.5 2.5 0 0 1 0-3.12A2.5 2.5 0 0 1 9.5 2z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 0-3.12 3 3 0 0 0 0-3.88 2.5 2.5 0 0 0 0-3.12A2.5 2.5 0 0 0 14.5 2z"></path></svg> <span>AI Tools</span></div>
-          <!-- Duplicated 8 items for seamless infinite scroll -->
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> <span>Web Dev</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg> <span>AI Automation</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> <span>Performance Marketing</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg> <span>Cinematography</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.03345 19.1749 5.0999 19.4318 5.0244 19.6715L4.72265 20.6305C4.55022 21.1793 4.96013 21.75 5.53485 21.75H6C6.55228 21.75 7 21.3023 7 20.75V19.75C7 18.6454 7.89543 17.75 9 17.75H10C11.1046 17.75 12 18.6454 12 19.75V22Z"></path><circle cx="7.5" cy="10.5" r="1.5"></circle><circle cx="11.5" cy="7.5" r="1.5"></circle><circle cx="16.5" cy="9.5" r="1.5"></circle></svg> <span>Graphic Design</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> <span>Finance</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg> <span>Video Editing</span></div>
-          <div class="ticker-item"><svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1 0-3.12 3 3 0 0 1 0-3.88 2.5 2.5 0 0 1 0-3.12A2.5 2.5 0 0 1 9.5 2z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 0-3.12 3 3 0 0 0 0-3.88 2.5 2.5 0 0 0 0-3.12A2.5 2.5 0 0 0 14.5 2z"></path></svg> <span>AI Tools</span></div>
-        </div>
-      </div>
+            <!-- 3. t -->
+            <g class="intro-glyph" data-glyph="2">
+              <path d="M 220,32 L 254,32 L 254,156 C 254,163 257,165 266,165 L 274,165 L 274,190 L 250,190 C 228,190 220,180 220,158 Z" mask="url(#m-2-1)" />
+              <rect x="204" y="62" width="70" height="26" mask="url(#m-2-2)" />
+            </g>
 
-    </div>
-  </section>
+            <!-- 4. h -->
+            <g class="intro-glyph" data-glyph="3">
+              <rect x="282" y="20" width="34" height="170" mask="url(#m-3-1)" />
+              <path d="M 312,73 C 321,65 332,62 346,62 C 367,62 376,73 376,97 L 376,190 L 342,190 L 342,98 C 342,89 338,86 330,86 C 322,86 317,90 312,96 Z" mask="url(#m-3-2)" />
+            </g>
 
+            <!-- 5. a -->
+            <g class="intro-glyph" data-glyph="4">
+              <path d="M 390,98 C 390,70 408,62 434,62 C 462,62 478,72 478,98 L 478,190 L 444,190 L 444,96 C 444,88 440,85 433,85 C 426,85 422,89 422,98 Z" mask="url(#m-4-1)" />
+              <path d="M 448,108 L 448,130 L 430,130 C 422,130 419,134 419,148 C 419,163 422,167 431,167 C 439,167 444,163 448,158 L 448,183 C 441,188 432,191 422,191 C 399,191 386,179 386,149 C 386,120 400,108 428,108 Z" mask="url(#m-4-2)" />
+            </g>
 
-  <!-- ========================================
-       ABOUT
-       ======================================== -->
-  <section id="about" class="about section">
-    <!-- Section-Specific Matrix Grid HUD Background (Right Side) -->
-    <svg class="hud-element hud-about-matrix" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid Lines -->
-      <line x1="50" y1="0" x2="50" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="150" y1="0" x2="150" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="250" y1="0" x2="250" y2="500" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="350" y1="0" x2="350" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="450" y1="0" x2="450" y2="500" stroke="currentColor" stroke-width="0.8" />
-      
-      <line x1="0" y1="100" x2="500" y2="100" stroke="currentColor" stroke-width="0.8" />
-      <line x1="0" y1="220" x2="500" y2="220" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="0" y1="340" x2="500" y2="340" stroke="currentColor" stroke-width="0.8" />
-      
-      <!-- Overlapping Squares -->
-      <rect class="pulse-slow" x="100" y="150" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <rect class="pulse-fast" x="180" y="100" width="100" height="100" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect class="pulse-slow" x="220" y="180" width="150" height="150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
-      <rect x="70" y="270" width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="320" y="80" width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- 6. a -->
+            <g class="intro-glyph" data-glyph="5">
+              <path d="M 492,98 C 492,70 510,62 536,62 C 564,62 580,72 580,98 L 580,190 L 546,190 L 546,96 C 546,88 542,85 535,85 C 528,85 524,89 524,98 Z" mask="url(#m-5-1)" />
+              <path d="M 550,108 L 550,130 L 532,130 C 524,130 521,134 521,148 C 521,163 524,167 533,167 C 541,167 546,163 550,158 L 550,183 C 543,188 534,191 524,191 C 501,191 488,179 488,149 C 488,120 502,108 530,108 Z" mask="url(#m-5-2)" />
+            </g>
 
-      <!-- Circuit connection loops -->
-      <path d="M150,150 L150,100 L180,100" fill="none" stroke="currentColor" stroke-width="1.2" />
-      <path d="M220,270 L250,270 L250,340" fill="none" stroke="currentColor" stroke-width="1.2" />
-      
-      <!-- Glowing matrix node dots/squares -->
-      <rect class="pulse-fast" x="147" y="97" width="6" height="6" fill="currentColor" />
-      <rect x="247" y="217" width="6" height="6" fill="currentColor" />
-      <rect class="pulse-slow" x="97" y="147" width="6" height="6" fill="currentColor" />
-      <rect x="217" y="147" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="347" y="337" width="6" height="6" fill="currentColor" />
-      <rect x="47" y="217" width="6" height="6" fill="currentColor" />
-      <rect x="147" y="337" width="6" height="6" fill="currentColor" />
-    </svg>
+            <!-- 7. r -->
+            <g class="intro-glyph" data-glyph="6">
+              <rect x="590" y="62" width="34" height="128" mask="url(#m-6-1)" />
+              <path d="M 620,76 C 629,65 640,62 656,62 L 656,90 L 646,90 C 632,90 624,95 620,106 Z" mask="url(#m-6-2)" />
+            </g>
 
-    <div class="section-container">
-      <div class="about-layout">
+            <!-- 8. t -->
+            <g class="intro-glyph" data-glyph="7">
+              <path d="M 676,32 L 710,32 L 710,156 C 710,163 713,165 722,165 L 730,165 L 730,190 L 706,190 C 684,190 676,180 676,158 Z" mask="url(#m-7-1)" />
+              <rect x="660" y="62" width="70" height="26" mask="url(#m-7-2)" />
+            </g>
 
-        <!-- Left — About Content -->
-        <div class="about-content reveal">
-          <h2 class="section-title">Revenue-Focused Web Design &amp; Custom Workflow Automation</h2>
-          <p class="about-desc">I'm Yathaarth, a certified <strong>freelance web developer in Mumbai</strong> and an experienced <strong>workflow automation consultant</strong>. Currently pursuing my BCom at Bhavan's College, I merge financial insights with technical engineering to construct premium <strong>custom web applications</strong>. Through my <strong>digital agency in Mumbai</strong>, I deliver high-value organic traffic solutions and sustainable brand growth.</p>
-          <p class="about-desc">By scripting with LLM APIs, I serve as a dedicated <strong>ChatGPT automation developer</strong> and <strong>Claude AI integration expert</strong>. I build intelligent business workflows utilizing <strong>Gemini AI automation</strong> and <strong>Antigravity AI workflow</strong> frameworks to automate repetitive office tasks, saving businesses hundreds of hours weekly.</p>
-          <a href="#services" class="btn-primary">See My Work →</a>
-        </div>
+            <!-- 9. h -->
+            <g class="intro-glyph" data-glyph="8">
+              <rect x="738" y="20" width="34" height="170" mask="url(#m-8-1)" />
+              <path d="M 768,73 C 777,65 788,62 802,62 C 823,62 832,73 832,97 L 832,190 L 798,190 L 798,98 C 798,89 794,86 786,86 C 778,86 773,90 768,96 Z" mask="url(#m-8-2)" />
+            </g>
 
-        <!-- Right — Hanging Staggered Gallery -->
-        <div class="about-right">
-          <div class="about-gallery reveal">
-            <!-- Frame 1 -->
-            <div class="gallery-item" style="--delay: 1;">
-              <div class="hanging-wire"></div>
-              <div class="gallery-frame">
-                <img src="assets/project1.jpg" alt="Matt Kix Project" class="gallery-img" />
-              </div>
-            </div>
-            <!-- Frame 2 -->
-            <div class="gallery-item" style="--delay: 2;">
-              <div class="hanging-wire"></div>
-              <div class="gallery-frame">
-                <img src="assets/about_frame1.jpg" alt="Yathaarth Portrait" class="gallery-img" />
-              </div>
-            </div>
-            <!-- Frame 3 -->
-            <div class="gallery-item" style="--delay: 3;">
-              <div class="hanging-wire"></div>
-              <div class="gallery-frame">
-                <img src="assets/project3.jpg" alt="Classroom Presentation" class="gallery-img" />
-              </div>
-            </div>
-            <!-- Frame 4 -->
-            <div class="gallery-item" style="--delay: 4;">
-              <div class="hanging-wire"></div>
-              <div class="gallery-frame">
-                <img src="assets/project4.jpg" alt="Motorcycles Brand Film" class="gallery-img" />
-              </div>
-            </div>
-          </div>
-        </div>
+            <!-- 10. J -->
+            <g class="intro-glyph" data-glyph="9">
+              <path d="M 936,20 L 970,20 L 970,152 C 970,180 956,191 927,191 C 898,191 884,180 884,152 L 884,132 L 918,132 L 918,154 C 918,163 921,166 927,166 C 933,166 936,163 936,154 Z" mask="url(#m-9-1)" />
+            </g>
 
-      </div>
+            <!-- 11. a -->
+            <g class="intro-glyph" data-glyph="10">
+              <path d="M 984,98 C 984,70 1002,62 1028,62 C 1056,62 1072,72 1072,98 L 1072,190 L 1038,190 L 1038,96 C 1038,88 1034,85 1027,85 C 1020,85 1016,89 1016,98 Z" mask="url(#m-10-1)" />
+              <path d="M 1042,108 L 1042,130 L 1024,130 C 1016,130 1013,134 1013,148 C 1013,163 1016,167 1025,167 C 1033,167 1038,163 1042,158 L 1042,183 C 1035,188 1026,191 1016,191 C 993,191 980,179 980,149 C 980,120 994,108 1022,108 Z" mask="url(#m-10-2)" />
+            </g>
 
-      <!-- Full-Width Stretch CTA Card -->
-      <div class="about-cta-card reveal">
-        <h3>Let's Create Something Exceptional</h3>
-        <p>Let's collaborate to create a bold brand or seamless digital experience that makes waves. I'm here to turn your ideas into impact.</p>
-        <a href="#contact" class="btn-outline">Get Started →</a>
+            <!-- 12. j -->
+            <g class="intro-glyph" data-glyph="11">
+              <path d="M 1100,62 L 1134,62 L 1134,190 C 1134,216 1122,224 1094,224 L 1082,224 L 1082,199 L 1092,199 C 1098,199 1100,196 1100,188 Z" mask="url(#m-11-1)" />
+              <rect x="1100" y="20" width="34" height="28" mask="url(#m-11-2)" />
+            </g>
+
+            <!-- 13. u -->
+            <g class="intro-glyph" data-glyph="12">
+              <path d="M 1144,62 L 1178,62 L 1178,154 C 1178,163 1182,166 1190,166 C 1198,166 1203,162 1208,156 L 1208,180 C 1199,187 1188,191 1174,191 C 1153,191 1144,180 1144,156 Z" mask="url(#m-12-1)" />
+              <rect x="1204" y="62" width="34" height="128" mask="url(#m-12-2)" />
+            </g>
+          </g>
+        </svg>
       </div>
     </div>
-  </section>
 
-
-  <!-- ========================================
-       SERVICES
-       ======================================== -->
-  <section id="services" class="services section">
-    <!-- Section-Specific Matrix Grid HUD Background (Left Side) -->
-    <svg class="hud-element hud-services-matrix" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid Lines -->
-      <line x1="50" y1="0" x2="50" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="150" y1="0" x2="150" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="250" y1="0" x2="250" y2="500" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="350" y1="0" x2="350" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="450" y1="0" x2="450" y2="500" stroke="currentColor" stroke-width="0.8" />
-      
-      <line x1="0" y1="100" x2="500" y2="100" stroke="currentColor" stroke-width="0.8" />
-      <line x1="0" y1="220" x2="500" y2="220" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="0" y1="340" x2="500" y2="340" stroke="currentColor" stroke-width="0.8" />
-      
-      <!-- Overlapping Squares -->
-      <rect class="pulse-slow" x="100" y="150" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <rect class="pulse-fast" x="180" y="100" width="100" height="100" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect class="pulse-slow" x="220" y="180" width="150" height="150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
-      <rect x="70" y="270" width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="320" y="80" width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5" />
-
-      <!-- Circuit connection loops -->
-      <path d="M150,150 L150,100 L180,100" fill="none" stroke="currentColor" stroke-width="1.2" />
-      <path d="M220,270 L250,270 L250,340" fill="none" stroke="currentColor" stroke-width="1.2" />
-      
-      <!-- Glowing matrix node dots/squares -->
-      <rect class="pulse-fast" x="147" y="97" width="6" height="6" fill="currentColor" />
-      <rect x="247" y="217" width="6" height="6" fill="currentColor" />
-      <rect class="pulse-slow" x="97" y="147" width="6" height="6" fill="currentColor" />
-      <rect x="217" y="147" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="347" y="337" width="6" height="6" fill="currentColor" />
-      <rect x="47" y="217" width="6" height="6" fill="currentColor" />
-      <rect x="147" y="337" width="6" height="6" fill="currentColor" />
-    </svg>
-
-    <!-- Section-Specific HUD Background -->
-    <svg class="hud-element hud-services-bg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <circle class="rotate-clockwise" cx="200" cy="200" r="160" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 30" />
-      <polygon class="pulse-slow" points="200,80 280,140 280,260 200,320 120,260 120,140" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <path d="M200,50 L200,350 M50,200 L350,200" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8" />
-    </svg>
-
-    <div class="section-container">
-
-      <div class="services-header reveal">
-        <h2 class="section-title">Revenue-Focused Solutions That Elevate Your Brand</h2>
-        <p class="section-subtitle">From strategy to execution, our agency provides end-to-end digital services that help brands stand out and create meaningful connections. We take a strategic, revenue-first approach to every project.</p>
-      </div>
-
-      <div class="services-grid">
-
-        <!-- Card 1 -->
-        <div class="service-card reveal">
-          <button class="card-expand-btn" aria-label="Toggle details">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-          <div class="work-popup-container">
-            <a href="https://drkhushalgangwani.com/" target="_blank" class="work-popup-item" title="Oramax Dental Clinic">
-              <img src="assets/site_oramax.png" alt="Oramax Dental Clinic" class="work-thumb-img" />
-            </a>
-            <a href="https://healthstreak.in/" target="_blank" class="work-popup-item" title="Health Streak">
-              <img src="assets/site_healthstreak.png" alt="Health Streak" class="work-thumb-img" />
-            </a>
-            <a href="https://capathpilot-om01y70.public.builtwithrocket.new/" target="_blank" class="work-popup-item" title="CA Path Pilot">
-              <img src="assets/site_capathpilot.png" alt="CA Path Pilot" class="work-thumb-img" />
-            </a>
-            <a href="https://rca-code-vault.lovable.app/" target="_blank" class="work-popup-item" title="RCA Code Vault">
-              <img src="assets/site_codevault.png" alt="RCA Code Vault" class="work-thumb-img" />
-            </a>
-            <a href="https://yathaarthj03-blip.github.io/Nomann-Web-Development-Agency/" target="_blank" class="work-popup-item" title="NoMann Agency">
-              <img src="assets/site_nomann.png" alt="NoMann Web Development Agency" class="work-thumb-img" />
-            </a>
-          </div>
-          <div class="card-content-wrap">
-            <span class="service-number">01</span>
-            <h3 class="service-title">Web Development</h3>
-            <p class="service-desc">As a leading <strong>freelance web developer in Mumbai</strong>, I construct high-performance <strong>custom web applications</strong>, responsive landing page designs, and e-commerce websites built for conversion rate optimization.</p>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="service-card reveal" id="serviceCardAI">
-          <button class="card-expand-btn" aria-label="Toggle details">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-          <div class="receptionist-popup" id="receptionistPopup">
-            <!-- Idle / Intro State -->
-            <div class="receptionist-intro" id="receptionistIntro">
-              <div class="receptionist-details">
-                <h4>Kabir</h4>
-                <p>AI Receptionist</p>
-                <span class="receptionist-subtext">Click robot to speak</span>
-              </div>
-            </div>
-            
-            <button type="button" class="receptionist-link-btn" id="receptionistTriggerBtn" title="Speak with Kabir (AI Receptionist)" aria-label="Start Voice Call with Kabir">
-              <img src="assets/receptionist.png" alt="Kabir Logo" class="receptionist-avatar-icon" />
-              <span class="receptionist-pulse-ring"></span>
-            </button>
-
-            <!-- In-Card Voice Call Live Interface -->
-            <div class="receptionist-call-panel" id="receptionistCallPanel">
-              <div class="call-top-row">
-                <div class="call-avatar-wrap">
-                  <div class="call-pulse-ring ring-1"></div>
-                  <div class="call-pulse-ring ring-2"></div>
-                  <img src="assets/receptionist.png" alt="Kabir Avatar" class="call-avatar-img" />
-                </div>
-                <div class="call-info">
-                  <h4 class="call-name">Kabir</h4>
-                  <div class="call-status" id="callStatus">
-                    <span class="status-pulse-dot"></span>
-                    <span class="status-label" id="callStatusLabel">Connecting...</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Animated Equalizer Soundwave Bars -->
-              <div class="call-soundwave" id="callSoundwave">
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-              </div>
-
-              <!-- Live Caption / Speech Feedback -->
-              <div class="call-caption" id="callCaption">Say hello to Kabir...</div>
-
-              <!-- Call Controls (Mute & Decline) -->
-              <div class="call-controls">
-                <button type="button" class="call-btn-mute" id="callMuteBtn" title="Mute / Unmute Microphone" aria-label="Toggle Mute">
-                  <svg class="mic-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                    <line x1="12" y1="19" x2="12" y2="23"></line>
-                    <line x1="8" y1="23" x2="16" y2="23"></line>
-                  </svg>
-                  <svg class="mic-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                    <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
-                    <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
-                    <line x1="12" y1="19" x2="12" y2="23"></line>
-                    <line x1="8" y1="23" x2="16" y2="23"></line>
-                  </svg>
-                </button>
-
-                <button type="button" class="call-btn-decline" id="callDeclineBtn" title="Decline / End Call" aria-label="Decline Call">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path>
-                    <line x1="23" y1="1" x2="1" y2="23"></line>
-                  </svg>
-                  <span>Decline</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="card-content-wrap">
-            <span class="service-number">02</span>
-            <h3 class="service-title">AI Agentic &amp; Workflow Automation</h3>
-            <p class="service-desc">We build <strong>custom workflow automation systems</strong> and <strong>AI-powered chatbot developer</strong> solutions to streamline operations, cut overhead costs, and automate business processes for maximum efficiency.</p>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="service-card reveal">
-          <button class="card-expand-btn" aria-label="Toggle details">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-          <div class="work-popup-container">
-            <a href="assets/instagram_ad.pdf" target="_blank" class="work-popup-item" title="Instagram ad">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-              </span>
-            </a>
-            <a href="assets/landing_page.pdf" target="_blank" class="work-popup-item" title="Landing page">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="2" y1="10" x2="22" y2="10"></line>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-              </span>
-            </a>
-            <a href="assets/lead_form.pdf" target="_blank" class="work-popup-item" title="Lead form">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                  <polyline points="10 9 9 9 8 9"></polyline>
-                </svg>
-              </span>
-            </a>
-            <a href="assets/email_nurture.pdf" target="_blank" class="work-popup-item" title="Email nurture">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </span>
-            </a>
-            <a href="assets/purchase_results.pdf" target="_blank" class="work-popup-item" title="Purchase and expected results">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="20" x2="18" y2="10"></line>
-                  <line x1="12" y1="20" x2="12" y2="4"></line>
-                  <line x1="6" y1="20" x2="6" y2="14"></line>
-                </svg>
-              </span>
-            </a>
-          </div>
-          <div class="card-content-wrap">
-            <span class="service-number">03</span>
-            <h3 class="service-title">Performance Marketing</h3>
-            <p class="service-desc">As a seasoned <strong>performance marketing consultant</strong>, I run high-ROI campaigns, managing Google and Facebook ads with advanced <strong>conversion rate optimization agency</strong> methodologies to build traffic.</p>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="service-card reveal">
-          <button class="card-expand-btn" aria-label="Toggle details">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-          <div class="work-popup-container">
-            <a href="https://drive.google.com/drive/folders/1TNjZfhwsTK6OX4hSq6NR1IK8Bu3cQYYA" target="_blank" class="work-popup-item" title="Basic editing portfolio">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="6" cy="6" r="3"></circle>
-                  <circle cx="6" cy="18" r="3"></circle>
-                  <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-                  <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-                  <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/drive/folders/1gmI1HcKnCyBtgLuGw4b-_k86igkgQoHD" target="_blank" class="work-popup-item" title="Talking head portfolio">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="9" r="2"></circle>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/drive/folders/1Q1LsiM0JjnvXm2iwCr1bDelj8Kopflzm" target="_blank" class="work-popup-item" title="SaaS Video portfolio">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                  <polygon points="10 8 16 10 10 12"></polygon>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/drive/folders/1T7wMMarZ4iWiIcNh8mg5lJRcqSEKlStN" target="_blank" class="work-popup-item" title="3D animation portfolio">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-              </span>
-            </a>
-          </div>
-          <div class="card-content-wrap">
-            <span class="service-number">04</span>
-            <h3 class="service-title">Media Editing</h3>
-            <p class="service-desc">We offer professional <strong>post-production video editing services</strong>, working as a <strong>freelance video creator</strong> to translate raw footage into high-retention corporate reels and brand documentaries.</p>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="service-card reveal">
-          <button class="card-expand-btn" aria-label="Toggle details">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-          <div class="work-popup-container">
-            <a href="https://drive.google.com/drive/folders/1Y5_OX9XslsBzPf88OzRngQN7-MpzuYVl" target="_blank" class="work-popup-item" title="Commercial shoot portfolio">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="13" r="4"></circle>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/drive/folders/1stkOlEt3_4K4KPy7o57h6rIc7qoRnKiL" target="_blank" class="work-popup-item" title="Brand documentaries">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M23 7l-7 5 7 5V7z"></path>
-                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/file/d/1_aUxGfIQoqSt-r7E5Qn4ltXTO1ST7uyF/view?usp=drivesdk" target="_blank" class="work-popup-item" title="Cinematic compilation">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/file/d/19Fxd_MY6svnh8rtuVCLiYHXwFdyddS6h/view?usp=drivesdk" target="_blank" class="work-popup-item" title="Short film features">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                  <line x1="7" y1="2" x2="7" y2="22"></line>
-                  <line x1="17" y1="2" x2="17" y2="22"></line>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <line x1="2" y1="7" x2="7" y2="7"></line>
-                  <line x1="2" y1="17" x2="7" y2="17"></line>
-                  <line x1="17" y1="17" x2="22" y2="17"></line>
-                  <line x1="17" y1="7" x2="22" y2="7"></line>
-                </svg>
-              </span>
-            </a>
-          </div>
-          <div class="card-content-wrap">
-            <span class="service-number">05</span>
-            <h3 class="service-title">Cinematography</h3>
-            <p class="service-desc">We deliver high-end <strong>corporate photography and cinematography</strong>. From commercial shoots to corporate profile features, we capture and color-grade premium motion graphics content.</p>
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="service-card reveal">
-          <button class="card-expand-btn" aria-label="Toggle details">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-          <div class="work-popup-container">
-            <a href="https://drive.google.com/file/d/1u4DV8RUIyJan1ethloDoC6DqaE_5fyjA/view?usp=drive_link" target="_blank" class="work-popup-item" title="Aurora Coffee Store">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                  <line x1="6" y1="1" x2="6" y2="4"></line>
-                  <line x1="10" y1="1" x2="10" y2="4"></line>
-                  <line x1="14" y1="1" x2="14" y2="4"></line>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/file/d/1gpNrqtgD7MAcHxOQYuWDh3mTD_Hn4gDm/view?usp=drive_link" target="_blank" class="work-popup-item" title="Pickleball flyer">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="9" y1="9" x2="15" y2="9"></line>
-                  <line x1="9" y1="13" x2="15" y2="13"></line>
-                  <line x1="9" y1="17" x2="13" y2="17"></line>
-                  <circle cx="5" cy="5" r="1"></circle>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/file/d/1wq-K2Pi6_Z4aCUUJ_i6u8OoKEZms1Nue/view?usp=drive_link" target="_blank" class="work-popup-item" title="Untitled Clothing Store">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/file/d/1W2crmPNPYaQIBWNzsOSONyeGDMyn6qVC/view?usp=drive_link" target="_blank" class="work-popup-item" title="Untitled Umbrella">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2v20"></path>
-                  <path d="M12 2a10 10 0 0 1 10 10H2a10 10 0 0 1 10-10z"></path>
-                  <path d="M12 22a3 3 0 0 1-3-3"></path>
-                </svg>
-              </span>
-            </a>
-            <a href="https://drive.google.com/file/d/1QQhi24is9HY6X0d2TS7AMWFTFQpLThcR/view?usp=drive_link" target="_blank" class="work-popup-item" title="Meylora Airpods">
-              <span class="work-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-                </svg>
-              </span>
-            </a>
-          </div>
-          <div class="card-content-wrap">
-            <span class="service-number">06</span>
-            <h3 class="service-title">Graphic Designing</h3>
-            <p class="service-desc">I specialize in bespoke <strong>brand design styling in Mumbai</strong> and custom <strong>UI/UX Figma design Mumbai</strong> systems. I craft unique logos, social creatives, pitch decks, and digital assets.</p>
-          </div>
-        </div>
-
-      </div>
+    <!-- Bottom loading progress line with ultra-small percentage riding the advancing tip -->
+    <div class="intro-progress-wrap" aria-hidden="true">
+      <div id="introProgressFill" class="intro-progress-fill"></div>
+      <span id="introProgressPct" class="intro-progress-pct">0%</span>
     </div>
-  </section>
-
-
-  <!-- ========================================
-       SKILLS
-       ======================================== -->
-  <section id="skills" class="skills section">
-    <!-- Section-Specific Matrix Grid HUD Background (Right Side) -->
-    <svg class="hud-element hud-skills-matrix" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid Lines -->
-      <line x1="50" y1="0" x2="50" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="150" y1="0" x2="150" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="250" y1="0" x2="250" y2="500" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="350" y1="0" x2="350" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="450" y1="0" x2="450" y2="500" stroke="currentColor" stroke-width="0.8" />
-      
-      <line x1="0" y1="100" x2="500" y2="100" stroke="currentColor" stroke-width="0.8" />
-      <line x1="0" y1="220" x2="500" y2="220" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="0" y1="340" x2="500" y2="340" stroke="currentColor" stroke-width="0.8" />
-      
-      <!-- Overlapping Squares -->
-      <rect class="pulse-slow" x="100" y="150" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <rect class="pulse-fast" x="180" y="100" width="100" height="100" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect class="pulse-slow" x="220" y="180" width="150" height="150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
-      <rect x="70" y="270" width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="320" y="80" width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5" />
-
-      <!-- Circuit connection loops -->
-      <path d="M150,150 L150,100 L180,100" fill="none" stroke="currentColor" stroke-width="1.2" />
-      <path d="M220,270 L250,270 L250,340" fill="none" stroke="currentColor" stroke-width="1.2" />
-      
-      <!-- Glowing matrix node dots/squares -->
-      <rect class="pulse-fast" x="147" y="97" width="6" height="6" fill="currentColor" />
-      <rect x="247" y="217" width="6" height="6" fill="currentColor" />
-      <rect class="pulse-slow" x="97" y="147" width="6" height="6" fill="currentColor" />
-      <rect x="217" y="147" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="347" y="337" width="6" height="6" fill="currentColor" />
-      <rect x="47" y="217" width="6" height="6" fill="currentColor" />
-      <rect x="147" y="337" width="6" height="6" fill="currentColor" />
-    </svg>
-
-    <!-- Section-Specific HUD Background -->
-    <svg class="hud-element hud-skills-bg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <circle class="rotate-counter" cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="40 10" />
-      <circle cx="200" cy="200" r="100" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="2 10" />
-      <path d="M200,100 L200,300" stroke="currentColor" stroke-width="1" />
-    </svg>
-
-    <div class="section-container">
-
-      <div class="skills-header reveal">
-        <h2 class="section-title">AI Tools &amp; Technical Expertise</h2>
-        <p class="section-subtitle">Mastering the intersection of artificial intelligence and web technology to deliver cutting-edge solutions.</p>
-      </div>
-
-      <div class="skills-showcase">
-
-        <!-- Category 1 — AI Tools & Platforms -->
-        <div class="skill-category reveal">
-          <h3 class="category-title">
-            <span class="category-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14v2a4 4 0 0 1-8 0v-2"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-            </span>
-            AI Tools &amp; Platforms
-          </h3>
-          <div class="skill-tags">
-            <span class="skill-tag">ChatGPT</span>
-            <span class="skill-tag">Claude</span>
-            <span class="skill-tag">Gemini</span>
-            <span class="skill-tag">Antigravity</span>
-            <span class="skill-tag">Midjourney</span>
-            <span class="skill-tag">AI Workflow Design</span>
-          </div>
-        </div>
-
-        <!-- Category 2 — Web Technologies -->
-        <div class="skill-category reveal">
-          <h3 class="category-title">
-            <span class="category-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </span>
-            Web Technologies
-          </h3>
-          <div class="skill-tags">
-            <span class="skill-tag">HTML5 &amp; CSS3</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Responsive Design</span>
-            <span class="skill-tag">UI/UX Design</span>
-          </div>
-        </div>
-
-        <!-- Category 3 — Creative & Business -->
-        <div class="skill-category reveal">
-          <h3 class="category-title">
-            <span class="category-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </span>
-            Creative &amp; Business
-          </h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Adobe Premiere Pro</span>
-            <span class="skill-tag">After Effects</span>
-            <span class="skill-tag">Figma</span>
-            <span class="skill-tag">Financial Analysis</span>
-            <span class="skill-tag">Digital Marketing</span>
-            <span class="skill-tag">Brand Strategy</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ========================================
-       TESTIMONIALS
-       ======================================== -->
-  <section id="testimonials" class="testimonials section">
-    <!-- Section-Specific Matrix Grid HUD Background -->
-    <svg class="hud-element hud-testimonials-bg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid Lines -->
-      <line x1="50" y1="0" x2="50" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="150" y1="0" x2="150" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="250" y1="0" x2="250" y2="500" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="350" y1="0" x2="350" y2="500" stroke="currentColor" stroke-width="0.8" />
-      <line x1="450" y1="0" x2="450" y2="500" stroke="currentColor" stroke-width="0.8" />
-      
-      <line x1="0" y1="100" x2="500" y2="100" stroke="currentColor" stroke-width="0.8" />
-      <line x1="0" y1="220" x2="500" y2="220" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" />
-      <line x1="0" y1="340" x2="500" y2="340" stroke="currentColor" stroke-width="0.8" />
-      
-      <!-- Overlapping Squares -->
-      <rect class="pulse-slow" x="100" y="150" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <rect class="pulse-fast" x="180" y="100" width="100" height="100" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect class="pulse-slow" x="220" y="180" width="150" height="150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
-      <rect x="70" y="270" width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="320" y="80" width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5" />
-
-      <!-- Circuit connection loops -->
-      <path d="M150,150 L150,100 L180,100" fill="none" stroke="currentColor" stroke-width="1.2" />
-      <path d="M220,270 L250,270 L250,340" fill="none" stroke="currentColor" stroke-width="1.2" />
-      
-      <!-- Glowing matrix node dots/squares -->
-      <rect class="pulse-fast" x="147" y="97" width="6" height="6" fill="currentColor" />
-      <rect x="247" y="217" width="6" height="6" fill="currentColor" />
-      <rect class="pulse-slow" x="97" y="147" width="6" height="6" fill="currentColor" />
-      <rect x="217" y="147" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1" />
-      <rect x="347" y="337" width="6" height="6" fill="currentColor" />
-      <rect x="47" y="217" width="6" height="6" fill="currentColor" />
-      <rect x="147" y="337" width="6" height="6" fill="currentColor" />
-    </svg>
-
-    <div class="section-container">
-
-      <div class="testimonials-header reveal">
-        <h2 class="section-title">Trusted by Brands, Loved by Clients</h2>
-        <p class="section-subtitle">Great design goes beyond aesthetics—it creates impact. Hear from clients who've experienced the power of thoughtful strategy and design-forward solutions.</p>
-      </div>
-
-      <div class="testimonials-grid">
-
-        <!-- Testimonial 1 -->
-        <div class="testimonial-card reveal">
-          <div class="testimonial-top">
-            <div class="testimonial-avatar">
-              <img src="assets/kushal.jpg" alt="Kushal Gangwani" class="avatar-img" />
-            </div>
-            <div class="testimonial-info">
-              <h4 class="client-name">Kushal Gangwani</h4>
-              <p class="client-role">Dentist &amp; Owner, Oramax Clinic</p>
-            </div>
-          </div>
-          <div class="testimonial-stars">
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-          </div>
-          <p class="testimonial-text">Yathaarth did a great job creating my website and understood exactly what I needed. He was attentive to every detail and delivered a clean, professional website that matched my vision perfectly. Highly recommended!</p>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="testimonial-card reveal">
-          <div class="testimonial-top">
-            <div class="testimonial-avatar">
-              <img src="assets/drashti.jpg" alt="Drashti Zatakia" class="avatar-img" />
-            </div>
-            <div class="testimonial-info">
-              <h4 class="client-name">Drashti Zatakia</h4>
-              <p class="client-role">Founder, Health Streak</p>
-            </div>
-          </div>
-          <div class="testimonial-stars">
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-          </div>
-          <p class="testimonial-text">Working with Yathaarth was a seamless experience. He understood my vision from the start and translated it into a website that was exactly what I needed. Every detail was thoughtfully executed, and the final result exceeded my expectations. I truly appreciate his professionalism, creativity, and attention to detail. Highly recommended.</p>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="testimonial-card reveal">
-          <div class="testimonial-top">
-            <div class="testimonial-avatar">
-              <img src="assets/anurag.png" alt="Anurag Tiwari" class="avatar-img" />
-            </div>
-            <div class="testimonial-info">
-              <h4 class="client-name">Anurag Tiwari</h4>
-              <p class="client-role">Founder, AY Media Agency</p>
-            </div>
-          </div>
-          <div class="testimonial-stars">
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-            <span class="star">★</span>
-          </div>
-          <p class="testimonial-text">Working with Yathaarth has been an excellent experience. He brings quality, efficiency, and professionalism to every project. His ability to execute smoothly and deliver consistently has made them a valuable production partner for our agency. We genuinely appreciate the collaboration and look forward to more projects together.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ========================================
-       CONTACT
-       ======================================== -->
-  <section id="contact" class="contact section">
-    <div class="section-container">
-      <div class="contact-layout">
-
-        <!-- Left — Contact Info -->
-        <div class="contact-info reveal">
-          <h2 class="section-title">Let's Bring Your Vision to Life</h2>
-          <p class="contact-desc">Ready to elevate your brand? Whether you need a stunning website, AI-powered automation, or a complete digital strategy — I'm here to make it happen.</p>
-
-          <div class="contact-details">
-            <div class="contact-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
-              <span>yathaarthj03@gmail.com</span>
-            </div>
-            <div class="contact-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 13-9 13S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Mumbai, India</span>
-            </div>
-          </div>
-
-          <div class="social-links">
-            <!-- Instagram -->
-            <a href="https://www.instagram.com/yathaarth_3/" class="social-link" target="_blank" aria-label="Instagram" data-platform="instagram">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" class="social-link" target="_blank" aria-label="LinkedIn" data-platform="linkedin">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <!-- WhatsApp -->
-            <a href="https://wa.me/917700014486" class="social-link" target="_blank" aria-label="WhatsApp" data-platform="whatsapp">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.959.566 3.784 1.536 5.33L2 22l4.81-.954C8.307 21.603 9.99 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm4.35 12.82c-.22.61-1.28 1.19-1.77 1.24-.48.05-.96.22-3.1-1.38-2.61-1.95-3.87-4.7-4-4.88-.13-.18-1.07-1.42-1.07-2.71 0-1.29.67-1.92.91-2.18.24-.26.54-.33.72-.33h.52c.16 0 .38-.06.59.45.22.53.75 1.83.82 1.97.07.13.12.3.02.5-.1.2-.21.33-.36.5-.15.17-.32.39-.46.52-.16.15-.33.32-.14.65.19.33.84 1.39 1.81 2.25 1.25 1.11 2.3 1.45 2.63 1.62.33.16.52.13.72-.09.2-.23.85-.99 1.08-1.33.23-.34.46-.28.78-.16.32.12 2.05 1.02 2.14 1.07.1.05.16.24.05.53z"/></svg>
-            </a>
-            <!-- GitHub -->
-            <a href="https://github.com/yathaarthj03-blip" class="social-link" target="_blank" aria-label="GitHub" data-platform="github">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right — Contact Form -->
-        <div class="contact-form-wrap reveal">
-          <form id="contactForm" class="contact-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" placeholder="Your Name" required />
-              </div>
-              <div class="form-group">
-                <label for="email">Your Email</label>
-                <input type="email" id="email" name="email" placeholder="your@email.com" required />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="phone">Your Phone Number</label>
-                <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required />
-              </div>
-              <div class="form-group">
-                <label for="subject">Subject</label>
-                <input type="text" id="subject" name="subject" placeholder="Project Inquiry" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..."></textarea>
-            </div>
-            <button type="submit" class="btn-primary">Send Message →</button>
-          </form>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ========================================
-       FOOTER
-       ======================================== -->
-  <footer class="footer">
-    <div class="footer-container">
-
-      <div class="footer-content">
-
-        <!-- Brand -->
-        <div class="footer-brand">
-          <a href="#hero" class="footer-logo">Yathaarth Jaju<span style="color: var(--accent);">.</span></a>
-          <p>Web Developer, AI Expert &amp; Finance Enthusiast. Building digital experiences that drive real results.</p>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-nav">
-          <h4>Quick Links</h4>
-          <a href="#hero">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <!-- Services -->
-        <div class="footer-services">
-          <h4>Services</h4>
-          <a href="#services">Web Development</a>
-          <a href="#services">AI Automation</a>
-          <a href="#services">Performance Marketing</a>
-          <a href="#services">Video Editing</a>
-        </div>
-
-        <!-- Social / Connect -->
-        <div class="footer-social">
-          <h4>Connect</h4>
-          <a href="https://www.instagram.com/yathaarth_3/" class="footer-social-link" target="_blank" aria-label="Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            Instagram
-          </a>
-          <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" class="footer-social-link" target="_blank" aria-label="LinkedIn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://wa.me/917700014486" class="footer-social-link" target="_blank" aria-label="WhatsApp">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.959.566 3.784 1.536 5.33L2 22l4.81-.954C8.307 21.603 9.99 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm4.35 12.82c-.22.61-1.28 1.19-1.77 1.24-.48.05-.96.22-3.1-1.38-2.61-1.95-3.87-4.7-4-4.88-.13-.18-1.07-1.42-1.07-2.71 0-1.29.67-1.92.91-2.18.24-.26.54-.33.72-.33h.52c.16 0 .38-.06.59.45.22.53.75 1.83.82 1.97.07.13.12.3.02.5-.1.2-.21.33-.36.5-.15.17-.32.39-.46.52-.16.15-.33.32-.14.65.19.33.84 1.39 1.81 2.25 1.25 1.11 2.3 1.45 2.63 1.62.33.16.52.13.72-.09.2-.23.85-.99 1.08-1.33.23-.34.46-.28.78-.16.32.12 2.05 1.02 2.14 1.07.1.05.16.24.05.53z"/></svg>
-            WhatsApp
-          </a>
-          <a href="https://github.com/yathaarthj03-blip" class="footer-social-link" target="_blank" aria-label="GitHub">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p class="copyright">&copy; 2025 Yathaarth Sidharth Jaju. All rights reserved.</p>
-        <a href="#hero" class="back-to-top">Back to Top ↑</a>
-      </div>
-
-    </div>
-  </footer>
-
-
-  <!-- ========================================
-       SOCIAL SIDEBAR (fixed, left side)
-       ======================================== -->
-  <div class="social-sidebar">
-    <!-- Instagram -->
-    <a href="https://www.instagram.com/yathaarth_3/" target="_blank" aria-label="Instagram" data-platform="instagram">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-    </a>
-    <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" target="_blank" aria-label="LinkedIn" data-platform="linkedin">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-    </a>
-    <!-- WhatsApp -->
-    <a href="https://wa.me/917700014486" target="_blank" aria-label="WhatsApp" data-platform="whatsapp">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.959.566 3.784 1.536 5.33L2 22l4.81-.954C8.307 21.603 9.99 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm4.35 12.82c-.22.61-1.28 1.19-1.77 1.24-.48.05-.96.22-3.1-1.38-2.61-1.95-3.87-4.7-4-4.88-.13-.18-1.07-1.42-1.07-2.71 0-1.29.67-1.92.91-2.18.24-.26.54-.33.72-.33h.52c.16 0 .38-.06.59.45.22.53.75 1.83.82 1.97.07.13.12.3.02.5-.1.2-.21.33-.36.5-.15.17-.32.39-.46.52-.16.15-.33.32-.14.65.19.33.84 1.39 1.81 2.25 1.25 1.11 2.3 1.45 2.63 1.62.33.16.52.13.72-.09.2-.23.85-.99 1.08-1.33.23-.34.46-.28.78-.16.32.12 2.05 1.02 2.14 1.07.1.05.16.24.05.53z"/></svg>
-    </a>
-    <!-- GitHub -->
-    <a href="https://github.com/yathaarthj03-blip" target="_blank" aria-label="GitHub" data-platform="github">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-    </a>
   </div>
 
 
-  <!-- JavaScript -->
+  <!-- ========================================================
+       MAIN SINGLE-PAGE PORTFOLIO — SEAMLESS CONTINUOUS CANVAS
+       ======================================================== -->
+  <main class="page-main">
+
+    <!-- CONTINUOUS PAGE-WIDE AMBIENT HUD GRAPHICS (Unbroken across Hero -> About) -->
+    <div class="ambient-hud-wrapper" aria-hidden="true">
+      <svg class="hud-element hud-wheel-top-right" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="180" fill="none" stroke-width="1.2" stroke-dasharray="5 15" />
+        <circle cx="200" cy="200" r="160" fill="none" stroke-width="1.5" />
+        <circle cx="200" cy="200" r="140" fill="none" stroke-width="1.2" stroke-dasharray="20 40 10 5" />
+        <circle class="rotate-clockwise" cx="200" cy="200" r="120" fill="none" stroke-width="3" stroke-dasharray="80 120" />
+        <circle class="rotate-counter" cx="200" cy="200" r="100" fill="none" stroke-width="1.2" stroke-dasharray="4 8" />
+        <circle cx="200" cy="200" r="80" fill="none" stroke-width="6" stroke-dasharray="2 12" />
+        <path d="M200,20 L200,50 M200,350 L200,380 M20,200 L50,200 M350,200 L380,200" stroke-width="1.2" />
+      </svg>
+
+      <!-- Seamlessly bridges the bottom-left of Hero right into the top-left of About (NO hard cut!) -->
+      <svg class="hud-element hud-wheel-bottom-left" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="250" cy="250" r="230" fill="none" stroke-width="1.2" />
+        <circle class="rotate-counter" cx="250" cy="250" r="210" fill="none" stroke-width="1.2" stroke-dasharray="40 20 10 20" />
+        <circle cx="250" cy="250" r="190" fill="none" stroke-width="5" stroke-dasharray="3 15" />
+        <circle class="rotate-clockwise" cx="250" cy="250" r="170" fill="none" stroke-width="2" stroke-dasharray="100 150 50 80" />
+        <circle cx="250" cy="250" r="150" fill="none" stroke-width="1.5" stroke-dasharray="15 5" />
+        <circle class="rotate-counter" cx="250" cy="250" r="120" fill="none" stroke-width="2" stroke-dasharray="10 30" />
+        <path d="M250,50 L250,70 M250,430 L250,450 M50,250 L70,250 M430,250 L450,250" stroke-width="1.2" />
+        <polygon points="250,160 255,170 245,170" class="hud-fill" />
+        <polygon points="250,340 255,330 245,330" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-hex-top-left" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <polygon class="pulse-slow" points="150,50 236,100 236,200 150,250 64,200 64,100" fill="none" stroke-width="1.2" stroke-dasharray="4 6" />
+        <polygon points="150,70 219,110 219,190 150,230 81,190 81,110" fill="none" stroke-width="1.5" />
+        <polygon class="pulse-fast" points="150,90 202,120 202,180 150,210 98,180 98,120" fill="none" stroke-width="1.2" />
+        <path d="M150,250 L150,320 L50,370" fill="none" stroke-width="1.2" />
+        <circle cx="50" cy="370" r="3.5" class="hud-fill" />
+        <circle cx="150" cy="320" r="2.5" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-network-mid-right" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,50 L200,50 L250,100 L250,250 L180,320 L50,320" fill="none" stroke-width="1.2" />
+        <polygon class="pulse-slow" points="250,100 293,125 293,175 250,200 207,175 207,125" fill="none" stroke-width="1.2" stroke-dasharray="5 5" />
+        <polygon points="120,200 155,220 155,260 120,280 85,260 85,220" fill="none" stroke-width="1.2" />
+        <circle cx="50" cy="80" r="2.8" class="hud-fill" />
+        <circle cx="50" cy="100" r="2.8" class="hud-fill" />
+        <circle cx="50" cy="120" r="2.8" class="hud-fill" />
+        <circle cx="50" cy="140" r="2.8" class="hud-fill" />
+        <circle cx="50" cy="160" r="2.8" class="hud-fill" />
+        <circle cx="50" cy="180" r="2.8" class="hud-fill" />
+        <circle cx="50" cy="200" r="2.8" class="hud-fill" />
+        <polygon points="250,270 254,277 246,277" class="hud-fill" />
+        <polygon points="250,285 254,292 246,292" class="hud-fill" />
+        <polygon points="250,300 254,307 246,307" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-circuits-bottom-right" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <path d="M350,50 L200,200 L100,200 L50,250" fill="none" stroke-width="1.4" />
+        <path d="M200,200 L200,320 L250,370" fill="none" stroke-width="1.2" stroke-dasharray="3 3" />
+        <polygon points="100,200 135,220 135,260 100,280 65,260 65,220" fill="none" stroke-width="1.2" />
+        <circle cx="350" cy="50" r="3.8" class="hud-fill" />
+        <circle cx="50" cy="250" r="3.8" class="hud-fill" />
+        <circle cx="250" cy="370" r="3" class="hud-fill" />
+      </svg>
+    </div>
+
+    <section id="hero" class="hero" aria-label="Hero section">
+
+      <!-- LAYER 2: Infinite 2-Line Grey Kinetic Marquee (Dot Separators, Vertically Centered, Behind Portrait) -->
+      <div class="hero-marquee-stage" aria-hidden="true">
+        <!-- Top Line: Left to Right -->
+        <div class="marquee-row marquee-row--ltr">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span>Webdeveloper</span><span class="marquee-dot">&bull;</span>
+              <span>Video editor</span><span class="marquee-dot">&bull;</span>
+              <span>AI engineer</span><span class="marquee-dot">&bull;</span>
+              <span>Entrepreneur</span><span class="marquee-dot">&bull;</span>
+              <span>Application developer</span><span class="marquee-dot">&bull;</span>
+              <span>Creative Director</span><span class="marquee-dot">&bull;</span>
+            </div>
+            <div class="marquee-group">
+              <span>Webdeveloper</span><span class="marquee-dot">&bull;</span>
+              <span>Video editor</span><span class="marquee-dot">&bull;</span>
+              <span>AI engineer</span><span class="marquee-dot">&bull;</span>
+              <span>Entrepreneur</span><span class="marquee-dot">&bull;</span>
+              <span>Application developer</span><span class="marquee-dot">&bull;</span>
+              <span>Creative Director</span><span class="marquee-dot">&bull;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Line: Right to Left -->
+        <div class="marquee-row marquee-row--rtl">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span>Webdeveloper</span><span class="marquee-dot">&bull;</span>
+              <span>Video editor</span><span class="marquee-dot">&bull;</span>
+              <span>AI engineer</span><span class="marquee-dot">&bull;</span>
+              <span>Entrepreneur</span><span class="marquee-dot">&bull;</span>
+              <span>Application developer</span><span class="marquee-dot">&bull;</span>
+              <span>Creative Director</span><span class="marquee-dot">&bull;</span>
+            </div>
+            <div class="marquee-group">
+              <span>Webdeveloper</span><span class="marquee-dot">&bull;</span>
+              <span>Video editor</span><span class="marquee-dot">&bull;</span>
+              <span>AI engineer</span><span class="marquee-dot">&bull;</span>
+              <span>Entrepreneur</span><span class="marquee-dot">&bull;</span>
+              <span>Application developer</span><span class="marquee-dot">&bull;</span>
+              <span>Creative Director</span><span class="marquee-dot">&bull;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 3: Centered 4K-Upscaled Solid Cutout Portrait Slideshow (Fade-Out / Fade-In every 2.5s) -->
+      <div class="hero-portrait-stage">
+        <div class="hero-portrait-frame" id="heroSlideshow">
+          <img class="hero-portrait-img active" src="assets/hero-1.png" alt="Yathaarth Jaju — Smiling" />
+          <img class="hero-portrait-img" src="assets/hero-2.png" alt="Yathaarth Jaju — Adjusting Glasses" />
+          <img class="hero-portrait-img" src="assets/hero-3.png" alt="Yathaarth Jaju — Thinking" />
+        </div>
+      </div>
+
+      <!-- LAYER 4: Foreground Identity (In Front of Portrait — #1C1C1E + Sequential Non-Adjacent Flicker) -->
+      <div class="hero-identity">
+        <h1 class="hero-name" id="heroName" aria-label="Yathaarth Jaju">
+          <span class="name-word"><span class="name-char" data-idx="0">Y</span><span class="name-char" data-idx="1">a</span><span class="name-char" data-idx="2">t</span><span class="name-char" data-idx="3">h</span><span class="name-char" data-idx="4">a</span><span class="name-char" data-idx="5">a</span><span class="name-char" data-idx="6">r</span><span class="name-char" data-idx="7">t</span><span class="name-char" data-idx="8">h</span></span><span class="name-space">&nbsp;</span><span class="name-word"><span class="name-char" data-idx="10">J</span><span class="name-char" data-idx="11">a</span><span class="name-char" data-idx="12">j</span><span class="name-char" data-idx="13">u</span></span>
+        </h1>
+        <p class="hero-bio">
+          An entrepreneur and developer passionate about building innovative digital experiences. Blending technology, creativity, and AI to turn ambitious ideas into reality.
+        </p>
+      </div>
+
+      <!-- LAYER 5B: Hero-Only Left Vertical Social Sidebar -->
+      <aside class="social-sidebar" aria-label="Social Media Links">
+        <a href="https://www.instagram.com/yathaarth_3/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-platform="instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-platform="linkedin">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href="https://wa.me/917700014486" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-platform="whatsapp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.959.566 3.784 1.536 5.33L2 22l4.81-.954C8.307 21.603 9.99 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm4.35 12.82c-.22.61-1.28 1.19-1.77 1.24-.48.05-.96.22-3.1-1.38-2.61-1.95-3.87-4.7-4-4.88-.13-.18-1.07-1.42-1.07-2.71 0-1.29.67-1.92.91-2.18.24-.26.54-.33.72-.33h.52c.16 0 .38-.06.59.45.22.53.75 1.83.82 1.97.07.13.12.3.02.5-.1.2-.21.33-.36.5-.15.17-.32.39-.46.52-.16.15-.33.32-.14.65.19.33.84 1.39 1.81 2.25 1.25 1.11 2.3 1.45 2.63 1.62.33.16.52.13.72-.09.2-.23.85-.99 1.08-1.33.23-.34.46-.28.78-.16.32.12 2.05 1.02 2.14 1.07.1.05.16.24.05.53z" />
+          </svg>
+        </a>
+        <a href="https://github.com/yathaarthj03-blip" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-platform="github">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+          </svg>
+        </a>
+      </aside>
+
+      <!-- LAYER 5C: Bottom-Right Compact Live Age Counter Stepper (Clear of Marquee, born 4 May 2007 6:30 PM IST) -->
+      <aside class="age-stepper" id="ageStepper" aria-label="Live age counter since May 4, 2007 at 6:30 PM IST" title="Born 4 May 2007 · 6:30 PM IST">
+        <div class="age-stepper-rail" aria-hidden="true"></div>
+        <div class="age-step" data-unit="years">
+          <span class="age-value-wrap"><span class="age-value" id="ageYears">00</span></span>
+          <span class="age-unit">YRS</span>
+        </div>
+        <div class="age-step" data-unit="months">
+          <span class="age-value-wrap"><span class="age-value" id="ageMonths">00</span></span>
+          <span class="age-unit">MOS</span>
+        </div>
+        <div class="age-step" data-unit="days">
+          <span class="age-value-wrap"><span class="age-value" id="ageDays">00</span></span>
+          <span class="age-unit">DAY</span>
+        </div>
+        <div class="age-step" data-unit="hours">
+          <span class="age-value-wrap"><span class="age-value" id="ageHours">00</span></span>
+          <span class="age-unit">HRS</span>
+        </div>
+        <div class="age-step" data-unit="minutes">
+          <span class="age-value-wrap"><span class="age-value" id="ageMinutes">00</span></span>
+          <span class="age-unit">MIN</span>
+        </div>
+        <div class="age-step age-step--live" data-unit="seconds">
+          <span class="age-value-wrap"><span class="age-value" id="ageSeconds">00</span></span>
+          <span class="age-unit">SEC</span>
+        </div>
+      </aside>
+
+    </section>
+
+    <!-- ========================================================
+         ABOUT SECTION — EDITORIAL LEFT + 3D GALLERY WALL RIGHT
+         ======================================================== -->
+    <section id="about" class="about section" aria-label="About Yathaarth Jaju">
+
+      <!-- Consistent Lemon-Yellow Matrix Grid HUD Background (Left / Background) -->
+      <svg class="hud-element hud-about-matrix" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="50" y1="0" x2="50" y2="500" stroke-width="0.9" />
+        <line x1="150" y1="0" x2="150" y2="500" stroke-width="0.9" />
+        <line x1="250" y1="0" x2="250" y2="500" stroke-width="0.9" stroke-dasharray="3 3" />
+        <line x1="350" y1="0" x2="350" y2="500" stroke-width="0.9" />
+        <line x1="450" y1="0" x2="450" y2="500" stroke-width="0.9" />
+
+        <line x1="0" y1="100" x2="500" y2="100" stroke-width="0.9" />
+        <line x1="0" y1="220" x2="500" y2="220" stroke-width="0.9" stroke-dasharray="3 3" />
+        <line x1="0" y1="340" x2="500" y2="340" stroke-width="0.9" />
+
+        <rect class="pulse-slow" x="100" y="150" width="120" height="120" fill="none" stroke-width="1.5" />
+        <rect class="pulse-fast" x="180" y="100" width="100" height="100" fill="none" stroke-width="1.1" />
+        <rect class="pulse-slow" x="220" y="180" width="150" height="150" fill="none" stroke-width="1.2" stroke-dasharray="4 4" />
+        <rect x="70" y="270" width="60" height="60" fill="none" stroke-width="1.1" />
+        <rect x="320" y="80" width="80" height="80" fill="none" stroke-width="1.5" />
+
+        <path d="M150,150 L150,100 L180,100" fill="none" stroke-width="1.3" />
+        <path d="M220,270 L250,270 L250,340" fill="none" stroke-width="1.3" />
+
+        <rect class="pulse-fast hud-fill" x="147" y="97" width="6" height="6" />
+        <rect class="hud-fill" x="247" y="217" width="6" height="6" />
+        <rect class="pulse-slow hud-fill" x="97" y="147" width="6" height="6" />
+        <rect x="217" y="147" width="6" height="6" fill="none" stroke-width="1.1" />
+        <rect class="hud-fill" x="347" y="337" width="6" height="6" />
+        <rect class="hud-fill" x="47" y="217" width="6" height="6" />
+        <rect class="hud-fill" x="147" y="337" width="6" height="6" />
+      </svg>
+
+      <!-- Subtle Ambient HUD Hexagon Accent (Bottom-Left Consistency) -->
+      <svg class="hud-element hud-about-hex-left" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon class="pulse-slow" points="140,40 218,85 218,175 140,220 62,175 62,85" fill="none" stroke-width="1.2" stroke-dasharray="5 6" />
+        <polygon points="140,62 199,96 199,164 140,198 81,164 81,96" fill="none" stroke-width="1.3" />
+        <path d="M140,220 L140,275 L220,305" fill="none" stroke-width="1.2" />
+        <circle cx="220" cy="305" r="3.5" class="hud-fill" />
+      </svg>
+
+      <!-- 3D Architectural Gallery Wall (Anchored on Right Side, Fading Smoothly Out Toward Left) -->
+      <div class="about-wall-backdrop reveal-wall" aria-hidden="true">
+        <div class="about-wall-3d">
+          <!-- Subtle 3D architectural panel grooves & lighting -->
+          <div class="wall-plaster-layer"></div>
+          <div class="wall-panels-layer"></div>
+          <!-- Soft warm-yellowish overhead gallery spotlights -->
+          <div class="wall-spotlight wall-spotlight--1"></div>
+          <div class="wall-spotlight wall-spotlight--2"></div>
+          <!-- Minimalistic low-key yellowish gallery rail & decorative geometry -->
+          <div class="wall-top-rail"></div>
+          <svg class="wall-decor-svg" viewBox="0 0 640 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Delicate minimal yellowish gallery alignment lines & corner marks -->
+            <line x1="90" y1="68" x2="620" y2="68" stroke="rgba(223, 209, 8, 0.32)" stroke-width="1" />
+            <line x1="590" y1="90" x2="590" y2="610" stroke="rgba(223, 209, 8, 0.22)" stroke-width="1" stroke-dasharray="4 8" />
+            <!-- Minimalist corner brackets around the hanging gallery field -->
+            <path d="M 118,92 L 104,92 L 104,106" stroke="rgba(223, 209, 8, 0.48)" stroke-width="1.5" />
+            <path d="M 578,92 L 592,92 L 592,106" stroke="rgba(223, 209, 8, 0.48)" stroke-width="1.5" />
+            <path d="M 578,616 L 592,616 L 592,602" stroke="rgba(223, 209, 8, 0.45)" stroke-width="1.5" />
+            <!-- Subtle floating minimal yellowish accents -->
+            <circle cx="590" cy="68" r="3" fill="rgba(223, 209, 8, 0.55)" />
+            <circle cx="335" cy="68" r="2.5" fill="rgba(223, 209, 8, 0.45)" />
+            <rect x="540" y="340" width="18" height="18" stroke="rgba(223, 209, 8, 0.26)" stroke-width="1" transform="rotate(45 549 349)" />
+            <circle cx="155" cy="575" r="3" fill="rgba(223, 209, 8, 0.35)" />
+            <line x1="165" y1="575" x2="215" y2="575" stroke="rgba(223, 209, 8, 0.26)" stroke-width="1" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Minimalistic HUD Graphical Accent Near Bottom Fade of About Wall -->
+      <svg class="hud-element hud-about-bottom-fade" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 350,30 L 240,140 L 120,140 L 55,205" fill="none" stroke-width="1.3" />
+        <path d="M 240,140 L 240,220 L 295,245" fill="none" stroke-width="1.1" stroke-dasharray="4 5" />
+        <polygon class="pulse-slow" points="120,104 152,122 152,158 120,176 88,158 88,122" fill="none" stroke-width="1.2" />
+        <circle cx="350" cy="30" r="3.5" class="hud-fill" />
+        <circle cx="55" cy="205" r="3.5" class="hud-fill" />
+        <circle cx="295" cy="245" r="2.8" class="hud-fill" />
+      </svg>
+
+      <div class="section-container">
+        <div class="about-layout">
+
+          <!-- Left — About Content (Exact copy from previous portfolio, elevated editorial typography) -->
+          <div class="about-content reveal">
+            <span class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              About Me
+            </span>
+            <h2 class="section-title">Engineering Scalable Tech, High-Impact Media &amp; Revenue-Driven Marketing</h2>
+            <p class="about-desc">I'm Yathaarth, a technology-focused builder, web developer, and creative strategist in Mumbai. Currently pursuing my BCom at Bhavan's College, I combine financial acumen with technical engineering to craft premium custom web applications, scalable digital products, and high-converting brand platforms. Through my digital agency, I architect end-to-end growth solutions across technology, media, and performance marketing.</p>
+            <p class="about-desc">Working across the creative-tech spectrum, I develop custom LLM workflows, AI agents, and automated business pipelines using OpenAI, Claude, Gemini, and Antigravity frameworks. Simultaneously, I direct high-retention video post-production, motion graphics, CGI/VFX, and targeted ad campaigns — empowering businesses to cut operational friction and scale revenue.</p>
+            <div class="about-actions">
+              <a href="#works" class="btn-premium">
+                <span class="btn-premium-bg" aria-hidden="true"></span>
+                <span class="btn-premium-text">See My Work</span>
+                <span class="btn-premium-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right — Hanging Staggered Gallery Falling Down in Front of the 3D Wall -->
+          <div class="about-right">
+            <div class="about-gallery reveal" id="aboutGallery">
+              <!-- Frame 1 -->
+              <div class="gallery-item" style="--delay: 1;" data-project-id="project-1">
+                <div class="hanging-wire"></div>
+                <div class="gallery-frame">
+                  <img src="assets/project1.jpg" alt="Matt Kix Project" class="gallery-img" loading="lazy" />
+                </div>
+              </div>
+              <!-- Frame 2 -->
+              <div class="gallery-item" style="--delay: 2;" data-project-id="project-2">
+                <div class="hanging-wire"></div>
+                <div class="gallery-frame">
+                  <img src="assets/about_frame1.jpg" alt="Yathaarth Portrait" class="gallery-img" loading="lazy" />
+                </div>
+              </div>
+              <!-- Frame 3 -->
+              <div class="gallery-item" style="--delay: 3;" data-project-id="project-3">
+                <div class="hanging-wire"></div>
+                <div class="gallery-frame">
+                  <img src="assets/project3.jpg" alt="Classroom Presentation" class="gallery-img" loading="lazy" />
+                </div>
+              </div>
+              <!-- Frame 4 -->
+              <div class="gallery-item" style="--delay: 4;" data-project-id="project-4">
+                <div class="hanging-wire"></div>
+                <div class="gallery-frame">
+                  <img src="assets/project4.jpg" alt="Motorcycles Brand Film" class="gallery-img" loading="lazy" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Full-Width Stretch CTA Card (Matching Previous Portfolio) -->
+        <div id="about-cta" class="about-cta-card reveal">
+          <div class="about-cta-text">
+            <h3>Let's Create Something Exceptional</h3>
+            <p>Let's collaborate to create a bold brand or seamless digital experience that makes waves. I'm here to turn your ideas into impact.</p>
+          </div>
+          <a href="#works" class="btn-outline-premium">
+            <span class="btn-outline-bg" aria-hidden="true"></span>
+            <span class="btn-outline-text">Get Started</span>
+            <span class="btn-outline-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         SELECTED WORKS SECTION — ALTERNATING CARDS + CURVING ROAD
+         ======================================================== -->
+    <section id="works" class="works section" aria-label="Selected Works">
+
+      <!-- Consistent Minimalistic Lemon-Yellow HUD Graphics Continuing Richly Through Selected Works -->
+      <svg class="hud-element hud-works-top-left" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon class="pulse-slow" points="140,40 220,86 220,178 140,224 60,178 60,86" fill="none" stroke-width="1.2" stroke-dasharray="5 6" />
+        <polygon points="140,64 200,98 200,166 140,200 80,166 80,98" fill="none" stroke-width="1.4" />
+        <polygon class="pulse-fast" points="140,86 180,110 180,154 140,178 100,154 100,110" fill="none" stroke-width="1.1" />
+        <path d="M 140,224 L 140,282 L 235,315" fill="none" stroke-width="1.2" />
+        <circle cx="235" cy="315" r="3.5" class="hud-fill" />
+        <circle cx="140" cy="282" r="2.5" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-works-top-right" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="180" cy="180" r="155" fill="none" stroke-width="1.2" stroke-dasharray="6 14" />
+        <circle class="rotate-clockwise" cx="180" cy="180" r="120" fill="none" stroke-width="2" stroke-dasharray="70 110" />
+        <circle class="rotate-counter" cx="180" cy="180" r="88" fill="none" stroke-width="1.2" stroke-dasharray="4 10" />
+        <path d="M180,25 L180,52 M180,308 L180,335 M25,180 L52,180 M308,180 L335,180" stroke-width="1.2" />
+      </svg>
+
+      <svg class="hud-element hud-works-row1-right" viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 220,25 L 120,25 L 70,75 L 70,220 L 140,290" fill="none" stroke-width="1.2" />
+        <rect class="pulse-slow" x="125" y="105" width="76" height="76" fill="none" stroke-width="1.2" stroke-dasharray="4 4" />
+        <circle cx="205" cy="60" r="2.8" class="hud-fill" />
+        <circle cx="205" cy="80" r="2.8" class="hud-fill" />
+        <circle cx="205" cy="100" r="2.8" class="hud-fill" />
+        <circle cx="205" cy="120" r="2.8" class="hud-fill" />
+        <circle cx="140" cy="290" r="3.5" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-works-mid-left" viewBox="0 0 320 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 40,40 L 180,40 L 230,95 L 230,240 L 160,310 L 40,310" fill="none" stroke-width="1.2" />
+        <polygon class="pulse-slow" points="160,130 202,154 202,202 160,226 118,202 118,154" fill="none" stroke-width="1.2" stroke-dasharray="5 5" />
+        <circle cx="40" cy="70" r="3" class="hud-fill" />
+        <circle cx="40" cy="92" r="3" class="hud-fill" />
+        <circle cx="40" cy="114" r="3" class="hud-fill" />
+        <circle cx="40" cy="136" r="3" class="hud-fill" />
+        <circle cx="230" cy="240" r="3.5" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-works-mid-right" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="210" cy="210" r="185" fill="none" stroke-width="1.2" stroke-dasharray="10 18" />
+        <circle class="rotate-counter" cx="210" cy="210" r="150" fill="none" stroke-width="2" stroke-dasharray="90 120 35 60" />
+        <circle class="rotate-clockwise" cx="210" cy="210" r="112" fill="none" stroke-width="1.3" stroke-dasharray="14 8" />
+        <path d="M210,25 L210,55 M210,365 L210,395 M25,210 L55,210 M365,210 L395,210" stroke-width="1.2" />
+        <polygon points="210,132 215,142 205,142" class="hud-fill" />
+        <polygon points="210,288 215,278 205,278" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-works-bot-left" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="190" cy="190" r="160" fill="none" stroke-width="1.2" />
+        <circle class="rotate-clockwise" cx="190" cy="190" r="132" fill="none" stroke-width="2" stroke-dasharray="60 95" />
+        <circle cx="190" cy="190" r="98" fill="none" stroke-width="4" stroke-dasharray="3 14" />
+        <path d="M 190,30 L 190,56 M 30,190 L 56,190 M 324,190 L 350,190" stroke-width="1.2" />
+        <polygon class="pulse-fast" points="190,152 222,171 222,209 190,228 158,209 158,171" fill="none" stroke-width="1.2" />
+      </svg>
+
+      <svg class="hud-element hud-works-bot-right" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="60" y1="0" x2="60" y2="420" stroke-width="0.9" stroke-dasharray="3 4" />
+        <line x1="210" y1="0" x2="210" y2="420" stroke-width="0.9" />
+        <line x1="360" y1="0" x2="360" y2="420" stroke-width="0.9" />
+        <line x1="0" y1="120" x2="420" y2="120" stroke-width="0.9" />
+        <line x1="0" y1="280" x2="420" y2="280" stroke-width="0.9" stroke-dasharray="3 4" />
+        <rect class="pulse-slow" x="150" y="160" width="120" height="120" fill="none" stroke-width="1.3" />
+        <rect class="pulse-fast hud-fill" x="207" y="117" width="6" height="6" />
+        <rect class="hud-fill" x="57" y="277" width="6" height="6" />
+      </svg>
+
+      <!-- Additional Inner-Field HUD Graphics Near/Behind Working Cards (+25% Visual Density) -->
+      <svg class="hud-element hud-works-inner-1" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="180" cy="180" r="145" fill="none" stroke-width="1.2" stroke-dasharray="8 16" />
+        <circle class="rotate-clockwise" cx="180" cy="180" r="108" fill="none" stroke-width="1.8" stroke-dasharray="60 100" />
+        <polygon class="pulse-slow" points="180,104 246,142 246,218 180,256 114,218 114,142" fill="none" stroke-width="1.2" />
+        <path d="M 180,35 L 180,68 M 180,292 L 180,325 M 35,180 L 68,180 M 292,180 L 325,180" stroke-width="1.2" />
+        <circle cx="180" cy="180" r="4" class="hud-fill" />
+      </svg>
+
+      <svg class="hud-element hud-works-inner-2" viewBox="0 0 380 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="40" y1="60" x2="340" y2="60" stroke-width="1" stroke-dasharray="4 6" />
+        <line x1="40" y1="170" x2="340" y2="170" stroke-width="1" />
+        <line x1="40" y1="280" x2="340" y2="280" stroke-width="1" stroke-dasharray="4 6" />
+        <line x1="110" y1="20" x2="110" y2="320" stroke-width="1" />
+        <line x1="270" y1="20" x2="270" y2="320" stroke-width="1" stroke-dasharray="4 6" />
+        <rect class="pulse-slow" x="128" y="88" width="124" height="124" fill="none" stroke-width="1.4" />
+        <rect class="pulse-fast" x="158" y="118" width="64" height="64" fill="none" stroke-width="1.2" stroke-dasharray="5 5" />
+        <rect class="hud-fill" x="107" y="57" width="6" height="6" />
+        <rect class="hud-fill" x="267" y="167" width="6" height="6" />
+        <rect class="hud-fill" x="107" y="277" width="6" height="6" />
+      </svg>
+
+      <svg class="hud-element hud-works-inner-3" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="180" cy="180" r="152" fill="none" stroke-width="1.2" stroke-dasharray="5 12" />
+        <circle class="rotate-counter" cx="180" cy="180" r="118" fill="none" stroke-width="2" stroke-dasharray="85 110 30 55" />
+        <path d="M 60,290 L 145,205 L 220,205 L 300,125" fill="none" stroke-width="1.3" />
+        <polygon class="pulse-fast" points="180,140 215,160 215,200 180,220 145,200 145,160" fill="none" stroke-width="1.2" />
+        <circle cx="60" cy="290" r="3.6" class="hud-fill" />
+        <circle cx="300" cy="125" r="3.6" class="hud-fill" />
+      </svg>
+
+      <!-- Scroll-Driven Curving Realistic Road (Sticky Viewport Canvas: True Curve-Following Flow @ 120fps) -->
+      <div class="works-road-layer" id="worksRoadLayer" aria-hidden="true">
+        <div class="works-road-sticky">
+          <canvas id="worksRoadCanvas" class="works-road-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="section-container works-container">
+        <!-- Centered Section Title & Subtitle -->
+        <header class="works-header reveal">
+          <h2 class="section-title works-title">Selected Works</h2>
+          <p class="works-subtitle">
+            Flagship websites, e-commerce storefronts, and high-retention video productions engineered for conversion, craft, and measurable growth.
+          </p>
+        </header>
+
+        <!-- Alternating Project Cards Stage -->
+        <div class="works-list" id="worksList">
+
+          <!-- CARD 1: Left Box / Right Info — Techuilla Agency -->
+          <article class="work-row work-row--left reveal" data-work-index="0">
+            <a class="work-card-box" href="https://yathaarthj03-blip.github.io/techuilla-agency/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Techuilla Agency Website">
+              <div class="work-card-media">
+                <img src="assets/work-techuilla.jpg" alt="Techuilla Agency Website Preview" loading="lazy" />
+              </div>
+              <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+            </a>
+            <div class="work-info">
+              <span class="work-index">01</span>
+              <h3 class="work-name">Techuilla Agency</h3>
+              <p class="work-type">Web Developer</p>
+              <a class="work-link" href="https://yathaarthj03-blip.github.io/techuilla-agency/index.html" target="_blank" rel="noopener noreferrer">
+                <span>Explore Project</span>
+                <span class="work-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 2: Right Box / Left Info — Health Streak -->
+          <article class="work-row work-row--right reveal" data-work-index="1">
+            <div class="work-info">
+              <span class="work-index">02</span>
+              <h3 class="work-name">Health Streak</h3>
+              <p class="work-type">Web Developer</p>
+              <a class="work-link" href="https://healthstreak.in/" target="_blank" rel="noopener noreferrer">
+                <span>Explore Project</span>
+                <span class="work-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <a class="work-card-box" href="https://healthstreak.in/" target="_blank" rel="noopener noreferrer" aria-label="Open Health Streak Website">
+              <div class="work-card-media">
+                <img src="assets/work-healthstreak.jpg" alt="Health Streak Website Preview" loading="lazy" />
+              </div>
+              <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+            </a>
+          </article>
+
+          <!-- CARD 3: Left Box / Right Info — Audio King Ecommerce -->
+          <article class="work-row work-row--left reveal" data-work-index="2">
+            <a class="work-card-box" href="https://audioking.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Open Audio King E-Commerce Website">
+              <div class="work-card-media">
+                <img src="assets/work-audioking.jpg" alt="Audio King E-Commerce Preview" loading="lazy" />
+              </div>
+              <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+            </a>
+            <div class="work-info">
+              <span class="work-index">03</span>
+              <h3 class="work-name">Audio King</h3>
+              <p class="work-type">Web Developer &middot; E-Commerce</p>
+              <a class="work-link" href="https://audioking.co.in/" target="_blank" rel="noopener noreferrer">
+                <span>Explore Project</span>
+                <span class="work-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 4: Right Box / Left Info — Rama Hair Clinic -->
+          <article class="work-row work-row--right reveal" data-work-index="3">
+            <div class="work-info">
+              <span class="work-index">04</span>
+              <h3 class="work-name">Rama Hair Clinic</h3>
+              <p class="work-type">Web Developer</p>
+              <a class="work-link" href="https://ramahairclinic.com/" target="_blank" rel="noopener noreferrer">
+                <span>Explore Project</span>
+                <span class="work-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <a class="work-card-box" href="https://ramahairclinic.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Rama Hair Clinic Website">
+              <div class="work-card-media">
+                <img src="assets/work-ramahair.jpg" alt="Rama Hair Clinic Website Preview" loading="lazy" />
+              </div>
+              <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+            </a>
+          </article>
+
+          <!-- CARD 5: Left Box / Right Info — Think with Prashant Video Edit (Native HTML5 Player + Controls) -->
+          <article class="work-row work-row--left reveal" data-work-index="4">
+            <div class="work-card-box work-card-box--video">
+              <div class="work-card-media work-card-media--video">
+                <video
+                  id="prashantVideoPlayer"
+                  class="work-video-player"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/work-prashant-poster.jpg"
+                  aria-label="Think with Prashant — Video Edit">
+                  <source src="assets/think-with-prashant.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video playback.
+                </video>
+              </div>
+              <div class="work-video-toolbar">
+                <span class="work-video-badge">
+                  <span class="work-video-dot" aria-hidden="true"></span>
+                  Video Player &middot; Interactive Controls
+                </span>
+                <div class="work-video-actions">
+                  <button type="button" class="video-ctrl-btn" id="videoReloadBtn" title="Restart Video" aria-label="Restart Video">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="1 4 1 10 7 10"></polyline>
+                      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    <span>Restart</span>
+                  </button>
+                  <button type="button" class="video-ctrl-btn" id="videoFullscreenBtn" title="Fullscreen Video" aria-label="Fullscreen Video">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                    <span>Fullscreen</span>
+                  </button>
+                  <a class="video-ctrl-btn video-ctrl-btn--drive" href="https://drive.google.com/file/d/1Mm08tGVbBx7A6yw84m8eQGeMJgSgmtfR/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                    <span>Drive ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="work-info">
+              <span class="work-index">05</span>
+              <h3 class="work-name">Think with Prashant</h3>
+              <p class="work-type">Video Edit</p>
+              <a class="work-link" href="https://drive.google.com/file/d/1Mm08tGVbBx7A6yw84m8eQGeMJgSgmtfR/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <span>Watch Full Video</span>
+                <span class="work-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         THE GITHUB TREASURY — UNIFIED SINGLE-PLATE 2D -> 3D -> NIGHT CITY
+         ======================================================== -->
+    <section id="github-treasury" class="treasury-section" aria-label="The Github Treasury">
+      <div id="treasuryStage" class="treasury-stage">
+
+        <!-- Stage 1 Overlay: Direct Smooth Road descending cleanly into the dot on top of 'i' -->
+        <canvas id="roadTwirlCanvas" class="treasury-canvas treasury-canvas--twirl" aria-hidden="true"></canvas>
+
+        <!-- Unified WebGL World: Exact SAME 2D Plate -> 3D Extruded Bar -> Morphs In-Place into Night City + Car -->
+        <canvas id="treasuryWebGL" class="treasury-canvas treasury-canvas--webgl" aria-label="Interactive 3D GitHub Treasury City"></canvas>
+
+        <!-- Stage 1-2 Foreground UI: Centered Title, Subtitle & Chrome Frame around Live WebGL 2D Plate -->
+        <div class="treasury-ui-layer">
+          <header id="treasuryIntroBlock" class="treasury-intro-block">
+            <h2 id="treasuryTitle" class="treasury-title">
+              The G<span class="treasury-i-wrap">&#305;<span id="treasuryIDot" class="treasury-i-dot" aria-hidden="true"></span></span>thub Treasury
+            </h2>
+            <p id="treasurySubtitle" class="treasury-subtitle">
+              Live contribution telemetry from @yathaarthj03-blip — scroll to transform commits into an interactive 3D night city.
+            </p>
+          </header>
+
+          <!-- Sleek Live Metadata Header & Legend framing the WebGL 2D GitHub Plate (fades out cleanly as plate rises into 3D) -->
+          <div id="github2DBoard" class="github-2d-chrome" role="region" aria-label="Live GitHub contributions summary for yathaarthj03-blip">
+            <div class="gh-board-top">
+              <a class="gh-account-pill" href="https://github.com/yathaarthj03-blip" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                <span>github.com/yathaarthj03-blip</span>
+                <span class="gh-live-dot" aria-hidden="true"></span>
+              </a>
+              <div class="gh-stats-row">
+                <span id="ghStatTotal" class="gh-stat-chip">50 contributions</span>
+                <span id="ghStatRepos" class="gh-stat-chip">7 repos</span>
+                <span id="ghStatActive" class="gh-stat-chip">17 active days</span>
+              </div>
+            </div>
+
+            <!-- Transparent open aperture over the live WebGL 53×7 plate -->
+            <div id="githubPlateAperture" class="gh-plate-aperture"></div>
+
+            <div class="gh-board-legend">
+              <span class="gh-legend-hint">Scroll to extrude into 3D &amp; drive inside the city</span>
+              <div class="gh-legend-scale" aria-label="Contribution intensity legend">
+                <span>Less</span>
+                <i class="gh-cell gh-level-0"></i>
+                <i class="gh-cell gh-level-1"></i>
+                <i class="gh-cell gh-level-2"></i>
+                <i class="gh-cell gh-level-3"></i>
+                <i class="gh-cell gh-level-4"></i>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating tooltip driven by live WebGL raycast hover over 2D GitHub cells -->
+        <div id="github2DTooltip" class="gh-2d-tooltip" role="tooltip"></div>
+
+        <!-- Stage 4 GTA-Style Circular Minimap (Top-Left directly below "Yathaarth Jaju.") -->
+        <aside id="cityMinimapWrap" class="city-minimap-wrap" aria-label="City navigation minimap">
+          <div class="minimap-ring">
+            <canvas id="cityMinimapCanvas" class="minimap-canvas" width="276" height="276"></canvas>
+            <span class="minimap-badge minimap-badge--north" aria-hidden="true">N</span>
+            <span class="minimap-badge minimap-badge--dest" aria-hidden="true">P</span>
+          </div>
+          <div class="minimap-sector-tag">
+            <span id="hudWeekLabel" class="minimap-week">WEEK 1 / 53</span>
+            <span id="hudCommitsLabel" class="minimap-commits">Live Sector</span>
+          </div>
+        </aside>
+
+        <!-- Stage 4 Live Automotive Speedometer (Bottom-Right while car is travelling) -->
+        <aside id="citySpeedoWrap" class="city-speedo-wrap" aria-label="Car speedometer and controls">
+          <canvas id="citySpeedoCanvas" class="speedo-canvas" width="300" height="300"></canvas>
+          <div class="speedo-controls-hint">
+            <kbd>W</kbd><kbd>S</kbd><span>or Scroll</span>
+          </div>
+        </aside>
+
+        <!-- Stage 6 Revealed Canvas behind swirling exhaust gas wipe -->
+        <div id="newPageReveal" class="new-page-reveal" aria-label="New Page">
+          <h2 class="new-page-title">New Page</h2>
+        </div>
+
+        <!-- Stage 5-6 Volumetric Swirling Silvery-White Exhaust Gas VFX Overlay -->
+        <canvas id="exhaustSmokeCanvas" class="treasury-canvas treasury-canvas--smoke" aria-hidden="true"></canvas>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         NEW PAGE SECTION — POST-EXHAUST TRANSITION LANDING
+         ======================================================== -->
+    <section id="next-page" class="next-page-section" aria-label="New Page">
+      <h2 class="new-page-title">New Page</h2>
+    </section>
+  </main>
+
+  <!-- PERSISTENT FLOATING UI: Top-Left Fixed Brand Mark ("Anton" font matching Hero Name) -->
+  <a href="#hero" class="hero-brand-mark" aria-label="Yathaarth Jaju">
+    Yathaarth Jaju<span class="brand-dot">.</span>
+  </a>
+
+  <!-- PERSISTENT FLOATING UI: Top-Right "Hire me" + "Book a call" CTA Group -->
+  <div class="top-cta-group">
+    <a href="mailto:yathaarthj03@gmail.com" id="hireMeBtn" class="hire-me-btn" aria-label="Hire me via email">
+      <span class="hire-me-bg" aria-hidden="true"></span>
+      <span class="hire-me-label">Hire me</span>
+    </a>
+
+    <button type="button" id="bookCallBtn" class="book-call-btn" aria-label="Book a call">
+      <span class="book-call-bg" aria-hidden="true"></span>
+      <span class="book-call-label">Book a call</span>
+      <span class="book-call-arrow" aria-hidden="true">
+        <svg class="arrow-primary" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+        <svg class="arrow-secondary" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <div id="bookCallToast" class="book-call-toast" role="status" aria-live="polite">
+    Scheduling link coming soon
+  </div>
+
   <script src="script.js"></script>
+  <script type="module" src="js/github-treasury.js"></script>
 </body>
 </html>

@@ -1,750 +1,1027 @@
 /* ==========================================================================
-   Portfolio – Main JavaScript
-   Premium interactive features for Yathaarth's portfolio website.
+   YATHAARTH JAJU — REVAMPED PORTFOLIO INTERACTION & ANIMATION ENGINE
+   1. Ultra-Smooth SaaS Intro (Continuous Spring Camera + Per-Glyph Settle + Tip %)
+   2. Clean Fade-Out / Fade-In 4K Portrait Slideshow (Every 2.5s)
+   3. Sequential Natural Bulb Flicker (Every 2.5s, 4 Non-Adjacent Letters, 0.2s Gap)
+   4. Live Calendar-Accurate Age Counter Stepper (Born 4 May 2007, 6:30 PM IST)
+   5. Magnetic Social Buttons & Rounded-Square "Book a call" CTA Feedback
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  /* --------------------------------------------------------------------
-     Utility: Debounce
-     Limits how often a function fires during rapid events like scroll.
-  -------------------------------------------------------------------- */
-  const debounce = (fn, delay = 16) => {
-    let frame;
-    return (...args) => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => fn(...args));
-    };
-  };
+  /* ========================================================================
+     1. ULTRA-SMOOTH SAAS INTRO WITH CONTINUOUS CAMERA & MOVING % TIP
+     ======================================================================== */
+  const introEl = document.getElementById('saasIntro');
+  const cameraEl = document.getElementById('introCamera');
+  const wordmarkSvg = document.getElementById('introWordmark');
+  const progressFill = document.getElementById('introProgressFill');
+  const progressPct = document.getElementById('introProgressPct');
 
-  /* --------------------------------------------------------------------
-     Utility: Clamp
-     Constrains a value between a minimum and maximum.
-  -------------------------------------------------------------------- */
-  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+  const VIEWBOX_MIN_X = -20;
+  const VIEWBOX_WIDTH = 1278;
+  const VIEWBOX_CENTER_X = VIEWBOX_MIN_X + VIEWBOX_WIDTH / 2; // 619
+  const THREE_LETTER_SPAN = 310;
 
-  /* ====================================================================
-     1. PAGE LOAD ANIMATION
-     Adds 'loaded' class to body after a brief delay so CSS transitions
-     can orchestrate the initial page reveal.
-  ==================================================================== */
-  setTimeout(() => {
-    document.body.classList.add('loaded');
-  }, 100);
+  // Silky cinema motion curves
+  const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
+  const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+  const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+  const easeInOutCubic = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  /* ====================================================================
-     2. NAVBAR SCROLL EFFECT
-     Toggles a 'scrolled' class on the navbar when the user scrolls past
-     50 px, enabling a visual background / shadow change via CSS.
-  ==================================================================== */
-  const navbar = document.querySelector('.navbar');
+  const revealHero = () => {
+    document.body.classList.remove('intro-active');
+    document.body.classList.add('hero-revealed');
+    startPortraitSlideshow();
+    startNameFlicker();
 
-  const handleNavbarScroll = () => {
-    if (!navbar) return;
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    if (introEl) {
+      introEl.classList.add('is-exiting');
+      setTimeout(() => {
+        introEl.classList.add('is-done');
+      }, 980);
     }
   };
 
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-  // Run once on load so the class is correct if the page loads mid-scroll
-  handleNavbarScroll();
+  function updateProgressIndicator(pct) {
+    const clamped = Math.max(0, Math.min(100, pct));
+    if (progressFill) {
+      progressFill.style.width = `${clamped.toFixed(2)}%`;
+    }
+    if (progressPct) {
+      progressPct.textContent = `${Math.round(clamped)}%`;
+      const pctWidth = progressPct.offsetWidth || 26;
+      const tipX = (clamped / 100) * window.innerWidth;
+      const posX = Math.max(8, Math.min(window.innerWidth - pctWidth - 8, tipX - pctWidth));
+      progressPct.style.transform = `translate3d(${posX.toFixed(1)}px, 0, 0)`;
+    }
+  }
 
-  /* ====================================================================
-     3. MOBILE MENU TOGGLE
-     Hamburger button opens / closes the mobile navigation overlay.
-     Each mobile link also closes the menu on tap.
-  ==================================================================== */
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
+  function runSaasIntro() {
+    if (!introEl || !cameraEl || !wordmarkSvg) {
+      revealHero();
+      return;
+    }
 
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
-    });
+    const strokeEls = Array.from(wordmarkSvg.querySelectorAll('.reveal-stroke'));
+    const glyphEls = Array.from(wordmarkSvg.querySelectorAll('.intro-glyph'));
+    if (strokeEls.length === 0) {
+      revealHero();
+      return;
+    }
 
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-    mobileLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileMenu.classList.remove('active');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      strokeEls.forEach((p) => {
+        p.style.strokeDasharray = 'none';
+        p.style.strokeDashoffset = '0';
       });
-    });
-  }
+      updateProgressIndicator(100);
+      setTimeout(revealHero, 380);
+      return;
+    }
 
-  /* ====================================================================
-     4. SMOOTH SCROLL
-     Intercepts all anchor links pointing to on-page sections and
-     scrolls smoothly instead of jumping. Also closes mobile menu.
-  ==================================================================== */
-  const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    // Schedule overlapping liquid-smooth strokes + per-glyph settle times
+    let cursorTime = 120;
+    const glyphStartMap = new Map();
 
-  anchorLinks.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      // Ignore bare "#" links
-      if (!href || href === '#') return;
+    const strokes = strokeEls.map((pathEl, idx) => {
+      const length = pathEl.getTotalLength();
+      const padLen = length + 6;
+      pathEl.style.strokeDasharray = `${padLen}`;
+      pathEl.style.strokeDashoffset = `${padLen}`;
 
-      const target = document.querySelector(href);
-      if (!target) return;
+      const glyphIdx = parseInt(pathEl.dataset.glyph || '0', 10);
+      const order = parseInt(pathEl.dataset.order || '1', 10);
 
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth' });
+      // Generous fluid stroke duration (~420–480ms) with high overlap = liquid SaaS cadence
+      const duration = glyphIdx === 0 ? 440 : Math.max(390, Math.min(480, length * 1.85));
 
-      // Close mobile menu if it happens to be open
-      if (hamburger && mobileMenu) {
-        hamburger.classList.remove('active');
-        mobileMenu.classList.remove('active');
-      }
-    });
-  });
-
-  /* ====================================================================
-     5. SCROLL REVEAL ANIMATION (Intersection Observer)
-     Elements with class 'reveal' fade / slide in as they enter the
-     viewport. The 'revealed' class triggers CSS transitions.
-  ==================================================================== */
-  const revealElements = document.querySelectorAll('.reveal');
-
-  if (revealElements.length > 0) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -20% 0px',
-      }
-    );
-
-    revealElements.forEach((el) => revealObserver.observe(el));
-  }
-
-  /* ====================================================================
-     6. STATS COUNTER ANIMATION
-     Counts numeric stat values from 0 → data-target using an
-     easeOutQuart curve over 2 seconds. Each counter fires only once.
-  ==================================================================== */
-  const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-
-  if (statNumbers.length > 0) {
-    /** easeOutQuart: fast start, smooth deceleration */
-    const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
-
-    const animateCounter = (el) => {
-      const target = parseInt(el.dataset.target, 10);
-      if (isNaN(target)) return;
-
-      const duration = 2000; // 2 seconds
-      let startTime = null;
-
-      const step = (timestamp) => {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const easedProgress = easeOutQuart(progress);
-        const current = Math.round(easedProgress * target);
-
-        el.textContent = current;
-
-        if (progress < 1) {
-          requestAnimationFrame(step);
+      if (idx > 0) {
+        if (glyphIdx === 0) {
+          cursorTime += 110;
+        } else if (glyphIdx === 1 && order === 1) {
+          // Subtle beat after 'Y' emerges, then unbroken glide through the rest of the name
+          cursorTime += 210;
+        } else if (glyphIdx === 9 && order === 1) {
+          // Smooth breath across the word space before 'Jaju'
+          cursorTime += 175;
+        } else if (order === 1) {
+          cursorTime += 116;
         } else {
-          // Ensure we land exactly on the target
-          el.textContent = target;
+          cursorTime += 86;
         }
-      };
+      }
 
-      requestAnimationFrame(step);
+      const startTime = cursorTime;
+      const endTime = startTime + duration;
+      if (!glyphStartMap.has(glyphIdx)) {
+        glyphStartMap.set(glyphIdx, startTime);
+      }
+
+      return { el: pathEl, padLen, startTime, endTime };
+    });
+
+    // Initialize every glyph slightly lifted/offset for a buttery kinetic settle as its strokes draw
+    const glyphs = glyphEls.map((el) => {
+      const glyphIdx = parseInt(el.dataset.glyph || '0', 10);
+      const startTime = glyphStartMap.get(glyphIdx) ?? 120;
+      el.style.transform = 'translate3d(0, 12px, 0)';
+      return { el, startTime, duration: 580 };
+    });
+
+    const lastStrokeEnd = strokes.reduce((max, s) => Math.max(max, s.endTime), 0);
+    // Start the camera zoom-out gently 220ms before the final stroke settles so pan & zoom blend seamlessly
+    const zoomStart = lastStrokeEnd - 220;
+    const zoomDuration = 1180;
+    const zoomEnd = zoomStart + zoomDuration;
+    const finalHold = 460;
+    const totalIntroTime = zoomEnd + finalHold;
+
+    const CAMERA_START_X = 116;
+    const CAMERA_END_X = 1110;
+
+    const getCameraMetrics = () => {
+      const rect = wordmarkSvg.getBoundingClientRect();
+      const layoutWidth = wordmarkSvg.clientWidth || rect.width || window.innerWidth * 0.84;
+      const layoutHeight = layoutWidth * (240 / VIEWBOX_WIDTH);
+      const pxPerUnit = layoutWidth / VIEWBOX_WIDTH;
+      const widthScale = window.innerWidth / (THREE_LETTER_SPAN * pxPerUnit);
+      const heightScale = (window.innerHeight * 0.72) / layoutHeight;
+      const zoomInScale = Math.max(2.4, Math.min(widthScale, heightScale, 5.2));
+      return { pxPerUnit, zoomInScale };
     };
 
-    const statsObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            observer.unobserve(entry.target); // fire only once
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
+    let { pxPerUnit, zoomInScale } = getCameraMetrics();
 
-    statNumbers.forEach((el) => statsObserver.observe(el));
-  }
+    // Continuous damped camera state (zero velocity jumps between pan & zoom)
+    let camFocusX = CAMERA_START_X;
+    let camScale = zoomInScale;
 
-  /* ====================================================================
-     7. 3D CARD TILT EFFECT
-     Service cards respond to cursor position with a subtle 3D rotation,
-     creating a parallax-like depth effect.
-  ==================================================================== */
-  const serviceCards = document.querySelectorAll('.service-card');
-
-  if (serviceCards.length > 0) {
-    const MAX_ROTATION = 8; // degrees
-
-    serviceCards.forEach((card) => {
-      // Ensure the card renders in 3D space
-      card.style.transformStyle = 'preserve-3d';
-
-      card.addEventListener('mouseenter', () => {
-        // Add a smooth entry transition
-        card.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-      });
-
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const cardCenterX = rect.left + rect.width / 2;
-        const cardCenterY = rect.top + rect.height / 2;
-
-        // Normalise cursor position to –1 … +1 relative to card center
-        const normalX = (e.clientX - cardCenterX) / (rect.width / 2);
-        const normalY = (e.clientY - cardCenterY) / (rect.height / 2);
-
-        // Clamp to prevent extreme values if cursor is near edges
-        const rotateY = clamp(normalX * MAX_ROTATION, -MAX_ROTATION, MAX_ROTATION);
-        const rotateX = clamp(-normalY * MAX_ROTATION, -MAX_ROTATION, MAX_ROTATION);
-
-        // Apply a small tracking transition to keep movement buttery smooth
-        card.style.transition = 'transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        // Smooth transition back to resting state
-        card.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-        card.style.transform = 'none';
-      });
-
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('.work-popup-item') || e.target.closest('.receptionist-popup')) {
-          e.stopPropagation();
-          return;
-        }
-        const isCurrentlyActive = card.classList.contains('active');
-        serviceCards.forEach(c => {
-          c.classList.remove('active');
-          if (c.id === 'serviceCardAI' && isCurrentlyActive) {
-            declineKabirCall();
-          }
-        });
-        if (!isCurrentlyActive) {
-          card.classList.add('active');
-        }
-        e.stopPropagation();
-      });
-    });
-
-    document.addEventListener('click', () => {
-      declineKabirCall();
-      serviceCards.forEach(card => card.classList.remove('active'));
-    });
-  }
-
-  /* ====================================================================
-     7B. IN-CARD AI VOICE RECEPTIONIST (KABIR) - VAPI INTEGRATION
-     Enables direct in-card voice conversations with Kabir without
-     redirecting users to any external platforms.
-  ==================================================================== */
-  const VAPI_PUBLIC_KEY = 'ee732914-a9da-4994-a09b-37e53f8ecef9';
-  const KABIR_ASSISTANT_ID = '2b2067ce-750d-4493-95d1-9eecf279ca6e';
-
-  let vapiClient = null;
-  let isCallConnecting = false;
-  let isCallLive = false;
-  let isMuted = false;
-  let visualizerInterval = null;
-
-  const serviceCardAI = document.getElementById('serviceCardAI');
-  const triggerBtn = document.getElementById('receptionistTriggerBtn');
-  const declineBtn = document.getElementById('callDeclineBtn');
-  const muteBtn = document.getElementById('callMuteBtn');
-  const statusEl = document.getElementById('callStatus');
-  const statusLabelEl = document.getElementById('callStatusLabel');
-  const captionEl = document.getElementById('callCaption');
-  const waveBars = document.querySelectorAll('#callSoundwave .wave-bar');
-
-  // Lazy-load Vapi SDK on demand
-  async function getVapi() {
-    if (!vapiClient) {
-      try {
-        const { default: Vapi } = await import('https://esm.sh/@vapi-ai/web');
-        vapiClient = new Vapi(VAPI_PUBLIC_KEY);
-        setupVapiListeners(vapiClient);
-      } catch (err) {
-        console.error('Error loading Vapi SDK:', err);
-        throw err;
-      }
-    }
-    return vapiClient;
-  }
-
-  function setupVapiListeners(vapi) {
-    vapi.on('call-start', () => {
-      isCallConnecting = false;
-      isCallLive = true;
-      if (statusEl) {
-        statusEl.className = 'call-status live';
-      }
-      if (statusLabelEl) {
-        statusLabelEl.textContent = 'Live Call';
-      }
-      if (captionEl) {
-        captionEl.textContent = 'Say hello to Kabir...';
-      }
-      startIdleVisualizer();
-    });
-
-    vapi.on('call-end', () => {
-      resetCallState();
-    });
-
-    vapi.on('speech-start', () => {
-      if (serviceCardAI) {
-        serviceCardAI.classList.add('assistant-speaking');
-      }
-      if (captionEl) {
-        captionEl.textContent = 'Kabir is speaking...';
-      }
-    });
-
-    vapi.on('speech-end', () => {
-      if (serviceCardAI) {
-        serviceCardAI.classList.remove('assistant-speaking');
-      }
-      if (captionEl) {
-        captionEl.textContent = 'Listening to you...';
-      }
-    });
-
-    vapi.on('volume-level', (volume) => {
-      renderVolumeWaves(volume);
-    });
-
-    vapi.on('message', (message) => {
-      if (message && message.type === 'transcript' && message.transcript) {
-        if (message.role === 'assistant') {
-          if (captionEl) {
-            captionEl.textContent = message.transcript;
-          }
-        }
-      }
-    });
-
-    vapi.on('error', (err) => {
-      console.warn('Vapi session notice:', err);
-      if (statusEl) {
-        statusEl.className = 'call-status error';
-      }
-      if (statusLabelEl) {
-        statusLabelEl.textContent = 'Call Notice';
-      }
-      if (captionEl) {
-        captionEl.textContent = err?.message || 'Call disconnected';
-      }
-      setTimeout(() => {
-        resetCallState();
-      }, 2000);
-    });
-  }
-
-  function startIdleVisualizer() {
-    if (visualizerInterval) clearInterval(visualizerInterval);
-    visualizerInterval = setInterval(() => {
-      if (!isCallLive) {
-        clearInterval(visualizerInterval);
-        return;
-      }
-      if (!serviceCardAI?.classList.contains('assistant-speaking')) {
-        waveBars.forEach((bar, i) => {
-          const baseHeight = 4;
-          const wave = Math.sin(Date.now() / 250 + i * 0.7) * 4 + 6;
-          bar.style.height = `${Math.max(baseHeight, Math.round(wave))}px`;
-        });
-      }
-    }, 60);
-  }
-
-  function renderVolumeWaves(volume) {
-    if (!isCallLive) return;
-    const vol = Math.min(Math.max(volume || 0, 0), 1);
-    waveBars.forEach((bar, idx) => {
-      const centerDist = Math.abs(idx - (waveBars.length - 1) / 2);
-      const centerMultiplier = 1 - (centerDist / waveBars.length) * 0.6;
-      const waveNoise = Math.sin(Date.now() / 100 + idx) * 0.2 + 0.8;
-      const minH = 4;
-      const maxH = 26;
-      const computedH = minH + (maxH - minH) * (vol * 0.8 + 0.2) * centerMultiplier * waveNoise;
-      bar.style.height = `${Math.min(maxH, Math.max(minH, Math.round(computedH)))}px`;
-    });
-  }
-
-  async function startKabirCall() {
-    if (isCallConnecting || isCallLive) return;
-
-    try {
-      isCallConnecting = true;
-      if (serviceCardAI) {
-        serviceCardAI.classList.add('in-call');
-      }
-      if (statusEl) {
-        statusEl.className = 'call-status';
-      }
-      if (statusLabelEl) {
-        statusLabelEl.textContent = 'Connecting...';
-      }
-      if (captionEl) {
-        captionEl.textContent = 'Initializing AI Receptionist...';
-      }
-
-      const vapi = await getVapi();
-      await vapi.start(KABIR_ASSISTANT_ID);
-    } catch (error) {
-      console.error('Failed to initiate call:', error);
-      if (statusEl) {
-        statusEl.className = 'call-status error';
-      }
-      if (statusLabelEl) {
-        statusLabelEl.textContent = 'Connection Error';
-      }
-      if (captionEl) {
-        captionEl.textContent = error?.message || 'Microphone access needed';
-      }
-      setTimeout(() => {
-        resetCallState();
-      }, 2500);
-    }
-  }
-
-  function declineKabirCall() {
-    if (vapiClient) {
-      try {
-        vapiClient.stop();
-      } catch (e) {
-        console.warn('Error ending call:', e);
-      }
-    }
-    resetCallState();
-  }
-
-  function resetCallState() {
-    isCallConnecting = false;
-    isCallLive = false;
-    isMuted = false;
-    if (visualizerInterval) {
-      clearInterval(visualizerInterval);
-      visualizerInterval = null;
-    }
-
-    if (serviceCardAI) {
-      serviceCardAI.classList.remove('in-call', 'assistant-speaking');
-    }
-    if (statusEl) {
-      statusEl.className = 'call-status';
-    }
-    if (statusLabelEl) {
-      statusLabelEl.textContent = 'Connecting...';
-    }
-    if (captionEl) {
-      captionEl.textContent = 'Say hello to Kabir...';
-    }
-
-    waveBars.forEach((bar) => {
-      bar.style.height = '6px';
-    });
-
-    if (muteBtn) {
-      muteBtn.classList.remove('muted');
-      const micOn = muteBtn.querySelector('.mic-on');
-      const micOff = muteBtn.querySelector('.mic-off');
-      if (micOn) micOn.style.display = 'block';
-      if (micOff) micOff.style.display = 'none';
-      muteBtn.title = 'Mute / Unmute Microphone';
-    }
-  }
-
-  function toggleMute() {
-    if (!vapiClient || !isCallLive) return;
-    isMuted = !isMuted;
-    try {
-      vapiClient.setMuted(isMuted);
-    } catch (e) {
-      console.warn('Mute toggle error:', e);
-    }
-
-    if (muteBtn) {
-      muteBtn.classList.toggle('muted', isMuted);
-      const micOn = muteBtn.querySelector('.mic-on');
-      const micOff = muteBtn.querySelector('.mic-off');
-      if (micOn) micOn.style.display = isMuted ? 'none' : 'block';
-      if (micOff) micOff.style.display = isMuted ? 'block' : 'none';
-      muteBtn.title = isMuted ? 'Unmute Microphone' : 'Mute Microphone';
-    }
-  }
-
-  if (triggerBtn) {
-    triggerBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      startKabirCall();
-    });
-  }
-
-  if (declineBtn) {
-    declineBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      declineKabirCall();
-    });
-  }
-
-  if (muteBtn) {
-    muteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMute();
-    });
-  }
-
-  /* ====================================================================
-     8. HERO NAME PARALLAX
-     The hero name drifts horizontally as the user scrolls, creating a
-     layered parallax feel. Only active while the hero section is visible.
-  ==================================================================== */
-  const heroNameScroll = document.querySelector('.hero-name-scroll');
-
-  if (heroNameScroll) {
-    let parallaxTicking = false;
-
-    const updateHeroParallax = () => {
-      heroNameScroll.style.transform = `translateX(-${window.scrollY * 0.4}px)`;
-      parallaxTicking = false;
+    const applyCamera = (focusX, scale) => {
+      const tx = -(focusX - VIEWBOX_CENTER_X) * pxPerUnit * scale;
+      cameraEl.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0) scale(${scale.toFixed(4)})`;
     };
+
+    applyCamera(camFocusX, camScale);
+    updateProgressIndicator(0);
 
     window.addEventListener(
-      'scroll',
+      'resize',
       () => {
-        if (!parallaxTicking) {
-          requestAnimationFrame(updateHeroParallax);
-          parallaxTicking = true;
+        if (!introEl.classList.contains('is-done')) {
+          ({ pxPerUnit, zoomInScale } = getCameraMetrics());
         }
       },
       { passive: true }
     );
+
+    let animStart = null;
+    let lastTs = null;
+    const panStart = strokes[1] ? strokes[1].startTime - 80 : 280;
+    const panEnd = lastStrokeEnd - 120;
+
+    const tick = (timestamp) => {
+      if (animStart === null) {
+        animStart = timestamp;
+        lastTs = timestamp;
+      }
+
+      const elapsed = timestamp - animStart;
+      const dt = Math.min((timestamp - lastTs) / 1000, 0.05);
+      lastTs = timestamp;
+
+      // 1. Silky progress bar + moving percentage tip
+      const loadRaw = Math.min(elapsed / zoomEnd, 1);
+      updateProgressIndicator(easeInOutSine(loadRaw) * 100);
+
+      // 2. Overlapping fluid stroke reveals
+      for (let i = 0; i < strokes.length; i++) {
+        const s = strokes[i];
+        if (elapsed >= s.endTime) {
+          s.el.style.strokeDashoffset = '0';
+        } else if (elapsed > s.startTime) {
+          const p = (elapsed - s.startTime) / (s.endTime - s.startTime);
+          s.el.style.strokeDashoffset = `${s.padLen * (1 - easeOutQuint(p))}`;
+        }
+      }
+
+      // 3. Per-glyph silky micro-settle into baseline
+      for (let i = 0; i < glyphs.length; i++) {
+        const g = glyphs[i];
+        if (elapsed >= g.startTime + g.duration) {
+          g.el.style.transform = 'translate3d(0, 0, 0)';
+        } else if (elapsed > g.startTime) {
+          const p = (elapsed - g.startTime) / g.duration;
+          const y = 12 * (1 - easeOutExpo(p));
+          g.el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        }
+      }
+
+      // 4. Unified continuous camera pan + seamless curved zoom-out
+      const panP = Math.max(0, Math.min(1, (elapsed - panStart) / (panEnd - panStart)));
+      const baseFocusX = CAMERA_START_X + (CAMERA_END_X - CAMERA_START_X) * easeInOutSine(panP);
+
+      const zoomP = Math.max(0, Math.min(1, (elapsed - zoomStart) / zoomDuration));
+      const easedZoom = easeInOutCubic(zoomP);
+
+      // Smoothly pull focusX toward VIEWBOX_CENTER_X and scale toward 1.0 as zoom progresses
+      const targetFocusX = baseFocusX + (VIEWBOX_CENTER_X - baseFocusX) * easedZoom;
+      const targetScale = zoomInScale + (1 - zoomInScale) * easedZoom;
+
+      // Critically damped silky frame-rate-independent glide
+      const damp = 1 - Math.exp(-10 * dt);
+      camFocusX += (targetFocusX - camFocusX) * damp;
+      camScale += (targetScale - camScale) * damp;
+
+      applyCamera(camFocusX, camScale);
+
+      if (elapsed < totalIntroTime) {
+        requestAnimationFrame(tick);
+      } else {
+        applyCamera(VIEWBOX_CENTER_X, 1);
+        updateProgressIndicator(100);
+        revealHero();
+      }
+    };
+
+    requestAnimationFrame(tick);
   }
 
+  /* ========================================================================
+     2. CLEAN FADE-OUT / FADE-IN 4K PORTRAIT SLIDESHOW (EVERY 2.5s)
+        Smoothly fades out the current image before fading in the next so
+        transitions feel natural without overlapping double limbs.
+     ======================================================================== */
+  let slideshowStarted = false;
 
+  function startPortraitSlideshow() {
+    if (slideshowStarted) return;
+    slideshowStarted = true;
 
-  /* ====================================================================
-     10. MAGNETIC SOCIAL LINKS
-     Social icons are subtly attracted toward the cursor when it hovers
-     nearby, then spring back on leave.
-  ==================================================================== */
-  const socialLinks = document.querySelectorAll('.social-link');
+    const slides = Array.from(document.querySelectorAll('#heroSlideshow .hero-portrait-img'));
+    if (slides.length < 2) return;
 
-  if (socialLinks.length > 0) {
-    const MAX_MAGNETIC_PULL = 5; // px
+    let currentIndex = 0;
 
-    socialLinks.forEach((link) => {
-      link.addEventListener('mousemove', (e) => {
-        const rect = link.getBoundingClientRect();
-        const linkCenterX = rect.left + rect.width / 2;
-        const linkCenterY = rect.top + rect.height / 2;
+    setInterval(() => {
+      const prevIdx = currentIndex;
+      const nextIdx = (currentIndex + 1) % slides.length;
 
-        // How far the cursor is from the element's centre
-        const deltaX = e.clientX - linkCenterX;
-        const deltaY = e.clientY - linkCenterY;
+      // Fade out current portrait cleanly
+      slides[prevIdx].classList.remove('active');
 
-        // Normalise and clamp
-        const moveX = clamp(
-          (deltaX / (rect.width / 2)) * MAX_MAGNETIC_PULL,
-          -MAX_MAGNETIC_PULL,
-          MAX_MAGNETIC_PULL
-        );
-        const moveY = clamp(
-          (deltaY / (rect.height / 2)) * MAX_MAGNETIC_PULL,
-          -MAX_MAGNETIC_PULL,
-          MAX_MAGNETIC_PULL
-        );
-
-        link.style.transition = 'transform 0.1s ease';
-        link.style.transform = `translate(${moveX}px, ${moveY}px)`;
-      });
-
-      link.addEventListener('mouseleave', () => {
-        // Spring back with a bouncy easing
-        link.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
-        link.style.transform = 'translate(0, 0)';
-      });
-    });
+      // Fade in next portrait right as the outgoing one finishes fading out
+      setTimeout(() => {
+        slides[nextIdx].classList.add('active');
+        currentIndex = nextIdx;
+      }, 210);
+    }, 2500);
   }
 
-  /* ====================================================================
-     11. CONTACT FORM HANDLING
-     Captures form data, logs it, and shows a brief success state before
-     resetting. Replace console.log with a real API call in production.
-  ==================================================================== */
-  const contactForm = document.getElementById('contactForm');
+  /* ========================================================================
+     3. SEQUENTIAL NATURAL BULB FLICKER ON "YATHAARTH JAJU"
+        - Every 2.5 seconds: targets 4 random non-adjacent letters
+        - Each letter flickers for 0.4s with a clean 0.2s gap before the next:
+          L1: 0.0s -> 0.4s | gap 0.2s | L2: 0.6s -> 1.0s | gap 0.2s |
+          L3: 1.2s -> 1.6s | gap 0.2s | L4: 1.8s -> 2.2s
+        - Never selects adjacent letters (|idxA - idxB| === 1)
+        - Rotates to fresh letters on consecutive iterations
+     ======================================================================== */
+  let flickerStarted = false;
 
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+  function startNameFlicker() {
+    if (flickerStarted) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    flickerStarted = true;
 
-      const nameField = document.getElementById('name');
-      const emailField = document.getElementById('email');
-      const phoneField = document.getElementById('phone');
-      const subjectField = document.getElementById('subject');
-      const messageField = document.getElementById('message');
+    const charEls = Array.from(document.querySelectorAll('#heroName .name-char'));
+    if (charEls.length === 0) return;
 
-      const name = nameField ? nameField.value : '';
-      const email = emailField ? emailField.value : '';
-      const phone = phoneField ? phoneField.value : '';
-      const subject = subjectField ? subjectField.value : '';
-      const message = messageField ? messageField.value : '';
+    const flickerClasses = ['is-flickering-a', 'is-flickering-b', 'is-flickering-c'];
+    let prevPickedSet = new Set();
 
-      const formattedText = `Hello Yathaarth,
+    const pickFourNonAdjacentChars = () => {
+      const TARGET_COUNT = 4;
 
-You have a new inquiry from your portfolio website:
+      const fresh = [];
+      const recent = [];
+      charEls.forEach((el) => {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (prevPickedSet.has(idx)) {
+          recent.push({ el, idx });
+        } else {
+          fresh.push({ el, idx });
+        }
+      });
 
-*Name:* ${name}
-*Email:* ${email}
-*Phone:* ${phone}
-*Subject:* ${subject}
-*Message:* ${message}`;
+      const shuffle = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      };
 
-      const whatsappUrl = `https://wa.me/917700014486?text=${encodeURIComponent(formattedText)}`;
-      window.open(whatsappUrl, '_blank');
+      const candidates = [...shuffle(fresh), ...shuffle(recent)];
+      const chosen = [];
+      const chosenIdxs = [];
 
-      // Visual success feedback
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = '✓ Redirecting...';
-        submitBtn.disabled = true;
+      for (const item of candidates) {
+        if (chosen.length >= TARGET_COUNT) break;
+        const isAdjacent = chosenIdxs.some((existing) => Math.abs(existing - item.idx) === 1);
+        if (!isAdjacent) {
+          chosen.push(item);
+          chosenIdxs.push(item.idx);
+        }
+      }
+
+      prevPickedSet = new Set(chosenIdxs);
+      return chosen;
+    };
+
+    const FLICKER_DURATION_MS = 400;
+    const GAP_BETWEEN_MS = 200;
+    const STEP_OFFSET_MS = FLICKER_DURATION_MS + GAP_BETWEEN_MS; // 600ms between consecutive starts
+
+    const runFlickerIteration = () => {
+      const targets = pickFourNonAdjacentChars();
+
+      targets.forEach((item, orderIdx) => {
+        const startDelay = orderIdx * STEP_OFFSET_MS;
+        const cls = flickerClasses[(orderIdx + Math.floor(Math.random() * flickerClasses.length)) % flickerClasses.length];
 
         setTimeout(() => {
-          submitBtn.textContent = 'Send Message →';
-          submitBtn.disabled = false;
-        }, 3000);
-      }
+          item.el.classList.remove('is-flickering-a', 'is-flickering-b', 'is-flickering-c');
+          void item.el.offsetWidth;
+          item.el.classList.add(cls);
 
-      contactForm.reset();
+          setTimeout(() => {
+            item.el.classList.remove(cls);
+          }, FLICKER_DURATION_MS + 20);
+        }, startDelay);
+      });
+    };
+
+    // Start first iteration 2.5s after hero reveals, then every 2.5s infinitely
+    setInterval(runFlickerIteration, 2500);
+  }
+
+  /* ========================================================================
+     4. LIVE CALENDAR-ACCURATE AGE COUNTER STEPPER
+        Born: 4 May 2007 at 6:30 PM IST (UTC+05:30)
+     ======================================================================== */
+  const ageEls = {
+    years: document.getElementById('ageYears'),
+    months: document.getElementById('ageMonths'),
+    days: document.getElementById('ageDays'),
+    hours: document.getElementById('ageHours'),
+    minutes: document.getElementById('ageMinutes'),
+    seconds: document.getElementById('ageSeconds'),
+  };
+
+  const prevAgeValues = {};
+  const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+  const BIRTH_IST = {
+    year: 2007,
+    month: 4, // May
+    day: 4,
+    hour: 18, // 6:30 PM
+    minute: 30,
+    second: 0,
+  };
+
+  function computeExactAgeIST(nowDate) {
+    const istNow = new Date(nowDate.getTime() + IST_OFFSET_MS);
+
+    let years = istNow.getUTCFullYear() - BIRTH_IST.year;
+    let months = istNow.getUTCMonth() - BIRTH_IST.month;
+    let days = istNow.getUTCDate() - BIRTH_IST.day;
+    let hours = istNow.getUTCHours() - BIRTH_IST.hour;
+    let minutes = istNow.getUTCMinutes() - BIRTH_IST.minute;
+    let seconds = istNow.getUTCSeconds() - BIRTH_IST.second;
+
+    if (seconds < 0) {
+      seconds += 60;
+      minutes -= 1;
+    }
+    if (minutes < 0) {
+      minutes += 60;
+      hours -= 1;
+    }
+    if (hours < 0) {
+      hours += 24;
+      days -= 1;
+    }
+    if (days < 0) {
+      const daysInPrevMonth = new Date(
+        Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), 0)
+      ).getUTCDate();
+      days += daysInPrevMonth;
+      months -= 1;
+    }
+    if (months < 0) {
+      months += 12;
+      years -= 1;
+    }
+
+    return {
+      years: Math.max(0, years),
+      months,
+      days,
+      hours,
+      minutes,
+      seconds,
+    };
+  }
+
+  function updateAgeStepper(animateChanges = true) {
+    const age = computeExactAgeIST(new Date());
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    Object.keys(ageEls).forEach((key) => {
+      const el = ageEls[key];
+      if (!el) return;
+
+      const formatted = pad2(age[key]);
+      if (prevAgeValues[key] !== formatted) {
+        el.textContent = formatted;
+        if (animateChanges && prevAgeValues[key] !== undefined) {
+          el.classList.remove('is-ticking');
+          void el.offsetWidth;
+          el.classList.add('is-ticking');
+        }
+        prevAgeValues[key] = formatted;
+      }
     });
   }
 
-  /* ====================================================================
-     12. ACTIVE NAV LINK HIGHLIGHTING
-     As the user scrolls through sections, the corresponding navigation
-     link receives an 'active' class for visual emphasis.
-  ==================================================================== */
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
+  updateAgeStepper(false);
+  const scheduleNextAgeTick = () => {
+    const msUntilNextSecond = 1000 - (Date.now() % 1000) + 12;
+    setTimeout(() => {
+      updateAgeStepper(true);
+      scheduleNextAgeTick();
+    }, msUntilNextSecond);
+  };
+  scheduleNextAgeTick();
 
-  if (navLinks.length > 0 && sections.length > 0) {
-    const ACTIVE_OFFSET = 150; // px from top considered "in view"
+  /* ========================================================================
+     5. MAGNETIC HOVER ON LEFT SOCIAL BUTTONS
+     ======================================================================== */
+  const socialLinks = document.querySelectorAll('.social-sidebar a');
+  const MAX_PULL = 5;
 
-    const highlightActiveNav = () => {
-      const scrollPos = window.scrollY + ACTIVE_OFFSET;
-      let currentSectionId = '';
+  socialLinks.forEach((link) => {
+    link.addEventListener('mousemove', (e) => {
+      const rect = link.getBoundingClientRect();
+      const dx = e.clientX - (rect.left + rect.width / 2);
+      const dy = e.clientY - (rect.top + rect.height / 2);
+      const pullX = Math.max(-MAX_PULL, Math.min(MAX_PULL, (dx / (rect.width / 2)) * MAX_PULL));
+      const pullY = Math.max(-MAX_PULL, Math.min(MAX_PULL, (dy / (rect.height / 2)) * MAX_PULL));
+      link.style.transform = `translate(${pullX}px, ${pullY}px) scale(1.14)`;
+    });
 
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
+    link.addEventListener('mouseleave', () => {
+      link.style.transform = '';
+    });
+  });
 
-        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-          currentSectionId = section.getAttribute('id');
+  /* ========================================================================
+     6. "BOOK A CALL" PLACEHOLDER CTA INTERACTION
+     ======================================================================== */
+  const bookCallBtn = document.getElementById('bookCallBtn');
+  const bookCallToast = document.getElementById('bookCallToast');
+  let toastTimeout = null;
+
+  if (bookCallBtn && bookCallToast) {
+    bookCallBtn.addEventListener('click', () => {
+      bookCallToast.classList.add('is-visible');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        bookCallToast.classList.remove('is-visible');
+      }, 2400);
+    });
+  }
+
+  /* ========================================================================
+     7. SCROLL REVEAL ENGINE (ABOUT CONTENT, 3D GALLERY WALL & FALLING FRAMES)
+     ======================================================================== */
+  const revealTargets = document.querySelectorAll('.reveal, .reveal-wall');
+  if (revealTargets.length > 0) {
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.14,
+          rootMargin: '0px 0px -8% 0px',
         }
-      });
+      );
 
-      navLinks.forEach((link) => {
-        link.classList.remove('active');
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add('revealed'));
+    }
+  }
+
+  /* ========================================================================
+     8. EXACT ALIGNMENT: LAST HANGING FRAME ENDS WITH "SEE MY WORK" BUTTON BOTTOM
+     ======================================================================== */
+  const syncLastFrameToButton = () => {
+    const gallery = document.getElementById('aboutGallery');
+    const seeWorkBtn = document.querySelector('#about .btn-premium');
+    const items = gallery ? gallery.querySelectorAll('.gallery-item') : null;
+    if (!gallery || !seeWorkBtn || !items || items.length < 4) return;
+
+    if (window.innerWidth <= 1080) {
+      items[3].style.top = '';
+      const w4 = items[3].querySelector('.hanging-wire');
+      if (w4) w4.style.height = '';
+      gallery.style.height = '';
+      return;
+    }
+
+    // Measure exact settled layout offset ignoring pre-reveal translateY transform
+    const getOffsetTopRelativeTo = (el, ancestor) => {
+      let top = 0;
+      let node = el;
+      while (node && node !== ancestor) {
+        top += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return top;
+    };
+
+    const aboutLayout = gallery.closest('.about-layout');
+    const aboutSection = document.getElementById('about');
+    const frame4Height = items[3].offsetHeight || 288;
+    const frame2Bottom = items[1].offsetTop + (items[1].offsetHeight || 288);
+
+    const btnBottomInLayout = getOffsetTopRelativeTo(seeWorkBtn, aboutLayout) + seeWorkBtn.offsetHeight;
+    const galleryTopInLayout = getOffsetTopRelativeTo(gallery, aboutLayout);
+    const targetBottom = btnBottomInLayout - galleryTopInLayout;
+
+    // Keep at least a 56px vertical gap below Frame 2
+    const desiredTop = Math.max(frame2Bottom + 56, Math.round(targetBottom - frame4Height));
+    items[3].style.top = `${desiredTop}px`;
+    gallery.style.height = `${desiredTop + frame4Height + 8}px`;
+
+    // Wire attaches straight up to the top gallery rail (26px from top of #about)
+    if (aboutSection) {
+      const galleryTopInSection = getOffsetTopRelativeTo(gallery, aboutSection);
+      const wireLen = Math.max(80, Math.round(galleryTopInSection + desiredTop - 26));
+      const w4 = items[3].querySelector('.hanging-wire');
+      if (w4) w4.style.height = `${wireLen}px`;
+    }
+  };
+
+  // Run once fonts & layout settle, and on resize
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncLastFrameToButton);
+  }
+  setTimeout(syncLastFrameToButton, 120);
+  window.addEventListener('resize', syncLastFrameToButton, { passive: true });
+
+  /* ========================================================================
+     9. HERO-ONLY INTRO GATING & DEBOUNCED SCROLL POSITION TRACKING
+     ======================================================================== */
+  let scrollSaveTimer = null;
+  const saveScrollPosNow = () => {
+    try {
+      sessionStorage.setItem('yj_scroll_y', String(Math.round(window.scrollY)));
+    } catch (e) {}
+  };
+  const saveScrollPosDebounced = () => {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(saveScrollPosNow, 250);
+  };
+  window.addEventListener('scroll', saveScrollPosDebounced, { passive: true });
+  window.addEventListener('beforeunload', saveScrollPosNow);
+  window.addEventListener('pagehide', saveScrollPosNow);
+
+  /* Pause offscreen Hero marquee animations when scrolled past Hero for silky scroll FPS */
+  const heroSectionEl = document.getElementById('hero');
+  if (heroSectionEl && 'IntersectionObserver' in window) {
+    const heroVisObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          heroSectionEl.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+      },
+      { threshold: 0 }
+    );
+    heroVisObs.observe(heroSectionEl);
+  }
+
+  /* ========================================================================
+     10. SELECTED WORKS — TRUE CURVE-FOLLOWING REALISTIC ROAD (STICKY CANVAS)
+         Flows forward & retracts strictly along the curved road centerline
+         (just like the reference video) using a viewport-sized sticky canvas
+         for locked 60-120fps scrolling with zero lag.
+     ======================================================================== */
+  const worksSection = document.getElementById('works');
+  const roadCanvas = document.getElementById('worksRoadCanvas');
+  const roadCtx = roadCanvas ? roadCanvas.getContext('2d') : null;
+  const workCards = Array.from(document.querySelectorAll('#worksList .work-card-box'));
+
+  let roadPoints = []; // [{ x, y, len }]
+  let roadTotalLen = 0;
+  let roadStartY = 0;
+  let roadEndY = 1000;
+  let roadCurrentP = 0;
+  let roadTargetP = 0;
+  let roadLoopRunning = false;
+  let canvasDpr = 1;
+
+  // Evaluate a cubic Bézier point at parameter t in [0, 1]
+  function evalCubic(p0, p1, p2, p3, t) {
+    const mt = 1 - t;
+    const mt2 = mt * mt;
+    const t2 = t * t;
+    return {
+      x: mt2 * mt * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t2 * t * p3.x,
+      y: mt2 * mt * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t2 * t * p3.y,
+    };
+  }
+
+  function resizeRoadCanvas() {
+    if (!roadCanvas) return;
+    canvasDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = roadCanvas.clientWidth || window.innerWidth;
+    const ch = roadCanvas.clientHeight || window.innerHeight;
+    roadCanvas.width = Math.round(cw * canvasDpr);
+    roadCanvas.height = Math.round(ch * canvasDpr);
+  }
+
+  function buildCurvingRoadPath() {
+    if (!worksSection || !roadCanvas || !roadCtx || workCards.length === 0) return;
+
+    resizeRoadCanvas();
+
+    const W = Math.max(320, worksSection.offsetWidth);
+    const H = Math.max(600, worksSection.offsetHeight);
+
+    // Measure exact settled layout coordinates relative to #works (immune to pre-reveal translateY)
+    const getPosInWorks = (el) => {
+      let x = 0;
+      let y = 0;
+      let node = el;
+      while (node && node !== worksSection) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+
+    const anchors = workCards.map((card, idx) => {
+      const pos = getPosInWorks(card);
+      const row = card.closest('.work-row');
+      const isLeft = row ? row.classList.contains('work-row--left') : idx % 2 === 0;
+      const cx = isLeft ? pos.x + pos.w * 0.44 : pos.x + pos.w * 0.56;
+      const cy = pos.y + pos.h * 0.5;
+      return { x: cx, y: cy, isLeft };
+    });
+
+    const first = anchors[0];
+    const last = anchors[anchors.length - 1];
+    // Exit right at W * 0.52 and the exact bottom border H so it hands off seamlessly into #github-treasury!
+    const endX = W * 0.52;
+    const endY = H;
+
+    roadStartY = first.y;
+    roadEndY = endY;
+
+    // Build sweeping cubic Bézier segments curving generously behind each alternating card
+    const segments = [];
+    for (let i = 0; i < anchors.length - 1; i++) {
+      const a = anchors[i];
+      const b = anchors[i + 1];
+      const dy = b.y - a.y;
+      const swingOutA = a.isLeft ? -Math.min(125, W * 0.09) : Math.min(125, W * 0.09);
+      const swingOutB = b.isLeft ? -Math.min(125, W * 0.09) : Math.min(125, W * 0.09);
+
+      segments.push([
+        { x: a.x, y: a.y },
+        { x: Math.max(52, Math.min(W - 52, a.x + swingOutA)), y: a.y + dy * 0.58 },
+        { x: Math.max(52, Math.min(W - 52, b.x + swingOutB)), y: b.y - dy * 0.58 },
+        { x: b.x, y: b.y },
+      ]);
+    }
+
+    // Final exit curve to bottom of #works
+    const exitDy = endY - last.y;
+    const exitSwing = last.isLeft ? -Math.min(90, W * 0.065) : Math.min(90, W * 0.065);
+    segments.push([
+      { x: last.x, y: last.y },
+      { x: Math.max(52, Math.min(W - 52, last.x + exitSwing)), y: last.y + exitDy * 0.55 },
+      { x: endX, y: endY - exitDy * 0.32 },
+      { x: endX, y: endY },
+    ]);
+
+    // Pre-sample dense arc-length-parameterized points once for <0.5ms per-frame canvas stroking
+    const STEPS_PER_SEG = 140;
+    const pts = [];
+    let accLen = 0;
+    let prev = null;
+
+    segments.forEach((seg, sIdx) => {
+      const startStep = sIdx === 0 ? 0 : 1;
+      for (let k = startStep; k <= STEPS_PER_SEG; k++) {
+        const pt = evalCubic(seg[0], seg[1], seg[2], seg[3], k / STEPS_PER_SEG);
+        if (prev) {
+          accLen += Math.hypot(pt.x - prev.x, pt.y - prev.y);
+        }
+        pts.push({ x: pt.x, y: pt.y, len: accLen });
+        prev = pt;
+      }
+    });
+
+    roadPoints = pts;
+    roadTotalLen = accLen;
+
+    updateRoadTarget();
+    roadCurrentP = roadTargetP;
+    drawCurvingRoad();
+  }
+
+  function updateRoadTarget() {
+    if (!worksSection || roadTotalLen <= 0) return;
+    const rect = worksSection.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    // Active horizon line stays smoothly around 66% down the viewport as you scroll through #works
+    const revealY = vh * 0.66 - rect.top;
+    const span = Math.max(1, roadEndY - roadStartY);
+    roadTargetP = Math.max(0, Math.min(1, (revealY - roadStartY) / span));
+  }
+
+  function drawCurvingRoad() {
+    if (!roadCtx || !roadCanvas || !worksSection || roadPoints.length < 2) return;
+
+    const cw = roadCanvas.width / canvasDpr;
+    const ch = roadCanvas.height / canvasDpr;
+
+    roadCtx.save();
+    roadCtx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
+    roadCtx.clearRect(0, 0, cw, ch);
+
+    const drawLen = roadTotalLen * roadCurrentP;
+    if (drawLen <= 2) {
+      roadCtx.restore();
+      return;
+    }
+
+    // Compute sticky canvas Y offset analytically from #works top (eliminates compositor sticky unstick jitter!)
+    const worksRect = worksSection.getBoundingClientRect();
+    const maxStickY = Math.max(0, worksSection.offsetHeight - ch);
+    const offsetY = Math.max(0, Math.min(maxStickY, -worksRect.top));
+    roadCtx.translate(0, -offsetY);
+
+    // Binary search for the exact point along the arc-length up to drawLen
+    let lo = 0;
+    let hi = roadPoints.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (roadPoints[mid].len <= drawLen) lo = mid;
+      else hi = mid - 1;
+    }
+
+    // Build exact sub-pixel curved path from start -> exact advancing tip along the curve
+    const path = new Path2D();
+    path.moveTo(roadPoints[0].x, roadPoints[0].y);
+    for (let i = 1; i <= lo; i++) {
+      path.lineTo(roadPoints[i].x, roadPoints[i].y);
+    }
+    if (lo < roadPoints.length - 1) {
+      const a = roadPoints[lo];
+      const b = roadPoints[lo + 1];
+      const segSpan = Math.max(0.0001, b.len - a.len);
+      const frac = (drawLen - a.len) / segSpan;
+      path.lineTo(a.x + (b.x - a.x) * frac, a.y + (b.y - a.y) * frac);
+    }
+
+    roadCtx.lineJoin = 'round';
+
+    // 0. Subtle soft ground shadow (flat vector, flush with advancing road tip)
+    roadCtx.lineCap = 'butt';
+    roadCtx.setLineDash([]);
+    roadCtx.strokeStyle = 'rgba(17, 17, 19, 0.08)';
+    roadCtx.lineWidth = 94;
+    roadCtx.stroke(path);
+
+    // 1. Outer black footpath kerb base
+    roadCtx.lineCap = 'butt';
+    roadCtx.strokeStyle = '#1D1D21';
+    roadCtx.lineWidth = 82;
+    roadCtx.stroke(path);
+
+    // 2. Alternating yellow blocky footpath kerb segments
+    roadCtx.strokeStyle = '#F2DC1B';
+    roadCtx.lineWidth = 82;
+    roadCtx.setLineDash([24, 24]);
+    roadCtx.stroke(path);
+
+    // 3. Dark asphalt shoulder edge
+    roadCtx.setLineDash([]);
+    roadCtx.strokeStyle = '#2B2B31';
+    roadCtx.lineWidth = 66;
+    roadCtx.stroke(path);
+
+    // 4. Asphalt grey road middle
+    roadCtx.strokeStyle = '#696B73';
+    roadCtx.lineWidth = 60;
+    roadCtx.stroke(path);
+
+    // 5. Crisp white dashed center lane divider
+    roadCtx.strokeStyle = '#FFFFFF';
+    roadCtx.lineWidth = 3.8;
+    roadCtx.setLineDash([24, 22]);
+    roadCtx.stroke(path);
+
+    roadCtx.restore();
+  }
+
+  let roadNeedsScrollPaint = false;
+
+  function animateRoadLoop() {
+    const diff = roadTargetP - roadCurrentP;
+    if (Math.abs(diff) > 0.0006) {
+      roadCurrentP += diff * 0.16;
+      roadNeedsScrollPaint = false;
+      drawCurvingRoad();
+      requestAnimationFrame(animateRoadLoop);
+    } else if (roadNeedsScrollPaint) {
+      roadCurrentP = roadTargetP;
+      roadNeedsScrollPaint = false;
+      drawCurvingRoad();
+      roadLoopRunning = false;
+    } else {
+      roadCurrentP = roadTargetP;
+      drawCurvingRoad();
+      roadLoopRunning = false;
+    }
+  }
+
+  const onRoadScroll = () => {
+    updateRoadTarget();
+    roadNeedsScrollPaint = true;
+    // Strictly paint once per animation frame (never synchronously inside scroll) to prevent end-of-section jitter
+    if (!roadLoopRunning) {
+      roadLoopRunning = true;
+      requestAnimationFrame(animateRoadLoop);
+    }
+  };
+
+  window.addEventListener('scroll', onRoadScroll, { passive: true });
+  window.addEventListener('resize', buildCurvingRoadPath, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => setTimeout(buildCurvingRoadPath, 80));
+  }
+  setTimeout(buildCurvingRoadPath, 160);
+  window.addEventListener('load', buildCurvingRoadPath);
+
+  /* ========================================================================
+     11. VIDEO CARD CONTROLS (NATIVE HTML5 PLAYER FOR THINK WITH PRASHANT)
+     ======================================================================== */
+  const videoPlayer = document.getElementById('prashantVideoPlayer');
+  const videoReloadBtn = document.getElementById('videoReloadBtn');
+  const videoFullscreenBtn = document.getElementById('videoFullscreenBtn');
+
+  if (videoReloadBtn && videoPlayer) {
+    videoReloadBtn.addEventListener('click', () => {
+      videoPlayer.currentTime = 0;
+      videoPlayer.play().catch(() => {});
+    });
+  }
+
+  if (videoFullscreenBtn && videoPlayer) {
+    videoFullscreenBtn.addEventListener('click', () => {
+      if (videoPlayer.requestFullscreen) {
+        videoPlayer.requestFullscreen();
+      } else if (videoPlayer.webkitRequestFullscreen) {
+        videoPlayer.webkitRequestFullscreen();
+      } else if (videoPlayer.webkitEnterFullscreen) {
+        videoPlayer.webkitEnterFullscreen();
+      }
+    });
+  }
+
+  /* ========================================================================
+     12. SILKY SMOOTH WHEEL SCROLL (DECREASED ANOTHER 25% -> 0.51x SPEED)
+     ======================================================================== */
+  (function initSlowSmoothScroll() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const SCROLL_MULTIPLIER = 0.51; // Additional 25% slower (0.68 * 0.75 = 0.51)
+    const LERP_FACTOR = 0.20; // Silky smooth, unhurried editorial glide
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let isTicking = false;
+    let isProgrammatic = false;
+
+    const maxScroll = () =>
+      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const stepScroll = () => {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) > 0.5) {
+        currentY += diff * LERP_FACTOR;
+        isProgrammatic = true;
+        window.scrollTo({ top: currentY, behavior: 'instant' });
+        isProgrammatic = false;
+        requestAnimationFrame(stepScroll);
+      } else {
+        currentY = targetY;
+        isProgrammatic = true;
+        window.scrollTo({ top: currentY, behavior: 'instant' });
+        isProgrammatic = false;
+        isTicking = false;
+      }
+    };
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (document.body.classList.contains('intro-active')) return;
+        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.target && e.target.closest && e.target.closest('iframe')) return;
+
+        e.preventDefault();
+
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 36;
+        else if (e.deltaMode === 2) delta *= window.innerHeight;
+
+        if (!isTicking) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+
+        targetY = Math.max(0, Math.min(maxScroll(), targetY + delta * SCROLL_MULTIPLIER));
+
+        if (!isTicking) {
+          isTicking = true;
+          requestAnimationFrame(stepScroll);
+        }
+      },
+      { passive: false }
+    );
+
+    // Smoothly handle anchor links (#works, #about, #hero) through the same scroll engine
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
         const href = link.getAttribute('href');
-        if (href === `#${currentSectionId}`) {
-          link.classList.add('active');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        const destY = Math.max(0, Math.min(maxScroll(), target.getBoundingClientRect().top + window.scrollY));
+        currentY = window.scrollY;
+        targetY = destY;
+        if (!isTicking) {
+          isTicking = true;
+          requestAnimationFrame(stepScroll);
         }
       });
-    };
-
-    window.addEventListener('scroll', debounce(highlightActiveNav), {
-      passive: true,
-    });
-    // Initial highlight on load
-    highlightActiveNav();
-  }
-
-  /* ====================================================================
-     13. TICKER PAUSE ON HOVER
-     The scrolling ticker / marquee animation pauses when the user hovers
-     over it, allowing them to read the content.
-  ==================================================================== */
-  const tickerTrack = document.querySelector('.ticker-track');
-
-  if (tickerTrack) {
-    tickerTrack.addEventListener('mouseenter', () => {
-      tickerTrack.style.animationPlayState = 'paused';
     });
 
-    tickerTrack.addEventListener('mouseleave', () => {
-      tickerTrack.style.animationPlayState = 'running';
-    });
-  }
-
-  /* ====================================================================
-     14. TYPEWRITER EFFECT
-     Dynamically types out the hero headline text over 1.2 seconds.
-  ==================================================================== */
-  const heroHeadline = document.querySelector('.hero-headline');
-  if (heroHeadline) {
-    const text = "Technology & Finance Builder";
-    heroHeadline.textContent = "";
-    let charIndex = 0;
-    const duration = 1200; // 1.2 seconds
-    const interval = duration / text.length;
-    let currentWordSpan = null;
-
-    const type = () => {
-      if (charIndex < text.length) {
-        const char = text.charAt(charIndex);
-        
-        if (char === " ") {
-          const spaceSpan = document.createElement('span');
-          spaceSpan.innerHTML = "&nbsp;";
-          spaceSpan.className = 'typewriter-char';
-          heroHeadline.appendChild(spaceSpan);
-          currentWordSpan = null;
-        } else {
-          if (!currentWordSpan) {
-            currentWordSpan = document.createElement('span');
-            currentWordSpan.className = 'typewriter-word';
-            heroHeadline.appendChild(currentWordSpan);
-          }
-          const span = document.createElement('span');
-          span.textContent = char;
-          span.className = 'typewriter-char';
-          currentWordSpan.appendChild(span);
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!isProgrammatic && !isTicking) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
         }
-        
-        charIndex++;
-        setTimeout(type, interval);
-      }
-    };
-    setTimeout(type, 300); // 300ms delay to align with fade-in
-  }
+      },
+      { passive: true }
+    );
 
-  /* ====================================================================
-     15. HERO IMAGE SLIDESHOW
-     Blends and transitions identical profile photos every 2 seconds.
-  ==================================================================== */
-  const slides = document.querySelectorAll('.hero-slideshow .hero-image');
-  if (slides.length > 0) {
-    let currentSlide = 0;
-    setInterval(() => {
-      slides[currentSlide].classList.remove('active');
-      currentSlide = (currentSlide + 1) % slides.length;
-      slides[currentSlide].classList.add('active');
-    }, 2000);
+    // Allow external keyboard driving (W / S inside GitHub City) to sync smoothly without fighting wheel inertia
+    window.__syncSmoothScroll = (y) => {
+      currentY = y;
+      targetY = y;
+      isTicking = false;
+    };
+  })();
+
+  if (window.__SKIP_INTRO__) {
+    // Reloaded while on About / lower section -> skip intro completely
+    if (introEl) introEl.classList.add('is-done');
+    document.body.classList.remove('intro-active');
+    document.body.classList.add('hero-revealed');
+    startPortraitSlideshow();
+    startNameFlicker();
+    if (window.__RESTORE_SCROLL_Y__ && window.scrollY < 50) {
+      window.scrollTo({ top: window.__RESTORE_SCROLL_Y__, behavior: 'instant' });
+    }
+  } else {
+    // On Hero section -> play smooth SaaS intro
+    runSaasIntro();
   }
-}); // end DOMContentLoaded
+});
