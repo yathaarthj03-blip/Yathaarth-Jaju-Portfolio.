@@ -913,12 +913,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     12. SILKY SMOOTH WHEEL SCROLL (DECREASED ANOTHER 25% -> 0.51x SPEED)
+     12. SILKY SMOOTH WHEEL SCROLL (DECREASED ANOTHER 20% -> 0.41x SPEED)
      ======================================================================== */
   (function initSlowSmoothScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const SCROLL_MULTIPLIER = 0.51; // Additional 25% slower (0.68 * 0.75 = 0.51)
+    const SCROLL_MULTIPLIER = 0.41; // Additional 20% slower (0.51 * 0.80 = 0.408)
     const LERP_FACTOR = 0.20; // Silky smooth, unhurried editorial glide
     let targetY = window.scrollY;
     let currentY = window.scrollY;
