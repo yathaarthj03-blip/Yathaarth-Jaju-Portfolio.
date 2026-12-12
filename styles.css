@@ -566,18 +566,19 @@ body.hero-revealed .hero-identity {
   width: 0.22em;
 }
 
-/* Individual character styling (Fraunces editorial serif + subtle crisp stroke, #3A3A40 ash) */
+/* Individual character styling (Fraunces editorial serif + thin crisp stroke, #3A3A40 ash) */
 .name-char {
   display: inline-block;
   color: var(--ink-ash);
-  -webkit-text-stroke: 0.012em var(--ink-ash);
+  -webkit-text-stroke: 0.008em var(--ink-ash);
   paint-order: stroke fill;
   will-change: color, opacity, filter;
 }
 
 /*
   Natural Low-Power Light Bulb Flicker (0.4s per letter):
-  Interior ash fill flutters smoothly while crisp #1C1C1E border stays etched.
+  Interior ash fill flutters smoothly while a crisp, thinner yellow ochre (#D4943A — exact match
+  to the top-left full stop) border illuminates around the flickering letter.
 */
 .name-char.is-flickering-a {
   animation: bulbFlickerA 0.4s ease-in-out both;
@@ -592,33 +593,33 @@ body.hero-revealed .hero-identity {
 }
 
 @keyframes bulbFlickerA {
-  0%   { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 0 transparent); }
-  14%  { color: rgba(58, 58, 64, 0.12); -webkit-text-stroke: 0.032em rgba(58, 58, 64, 0.95); filter: drop-shadow(0 0 8px rgba(244, 232, 36, 0.34)); }
-  28%  { color: rgba(58, 58, 64, 0.82); -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 2px rgba(244, 232, 36, 0.12)); }
-  46%  { color: rgba(58, 58, 64, 0.05); -webkit-text-stroke: 0.034em rgba(58, 58, 64, 0.92); filter: drop-shadow(0 0 10px rgba(244, 232, 36, 0.4)); }
-  64%  { color: rgba(58, 58, 64, 0.60); -webkit-text-stroke: 0.03em rgba(58, 58, 64, 0.96);  filter: drop-shadow(0 0 4px rgba(244, 232, 36, 0.18)); }
-  80%  { color: rgba(58, 58, 64, 0.24); -webkit-text-stroke: 0.032em rgba(58, 58, 64, 0.94); filter: drop-shadow(0 0 7px rgba(244, 232, 36, 0.28)); }
-  100% { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 0 transparent); }
+  0%   { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.008em rgba(58, 58, 64, 1);       filter: drop-shadow(0 0 0 transparent); }
+  14%  { color: rgba(58, 58, 64, 0.12); -webkit-text-stroke: 0.013em rgba(212, 148, 58, 0.96);  filter: drop-shadow(0 0 8px rgba(212, 148, 58, 0.36)); }
+  28%  { color: rgba(58, 58, 64, 0.82); -webkit-text-stroke: 0.010em rgba(212, 148, 58, 0.72);  filter: drop-shadow(0 0 2px rgba(212, 148, 58, 0.14)); }
+  46%  { color: rgba(58, 58, 64, 0.05); -webkit-text-stroke: 0.014em rgba(212, 148, 58, 0.98);  filter: drop-shadow(0 0 10px rgba(212, 148, 58, 0.42)); }
+  64%  { color: rgba(58, 58, 64, 0.60); -webkit-text-stroke: 0.011em rgba(212, 148, 58, 0.80);  filter: drop-shadow(0 0 4px rgba(212, 148, 58, 0.2)); }
+  80%  { color: rgba(58, 58, 64, 0.24); -webkit-text-stroke: 0.013em rgba(212, 148, 58, 0.94);  filter: drop-shadow(0 0 7px rgba(212, 148, 58, 0.3)); }
+  100% { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.008em rgba(58, 58, 64, 1);       filter: drop-shadow(0 0 0 transparent); }
 }
 
 @keyframes bulbFlickerB {
-  0%   { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 0 transparent); }
-  18%  { color: rgba(58, 58, 64, 0.32); -webkit-text-stroke: 0.032em rgba(58, 58, 64, 0.95); filter: drop-shadow(0 0 6px rgba(244, 232, 36, 0.26)); }
-  36%  { color: rgba(58, 58, 64, 0.07); -webkit-text-stroke: 0.034em rgba(58, 58, 64, 0.92); filter: drop-shadow(0 0 11px rgba(244, 232, 36, 0.4)); }
-  54%  { color: rgba(58, 58, 64, 0.86); -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 2px rgba(244, 232, 36, 0.1)); }
-  72%  { color: rgba(58, 58, 64, 0.14); -webkit-text-stroke: 0.032em rgba(58, 58, 64, 0.94); filter: drop-shadow(0 0 8px rgba(244, 232, 36, 0.32)); }
-  88%  { color: rgba(58, 58, 64, 0.76); -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 3px rgba(244, 232, 36, 0.14)); }
-  100% { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 0 transparent); }
+  0%   { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.008em rgba(58, 58, 64, 1);       filter: drop-shadow(0 0 0 transparent); }
+  18%  { color: rgba(58, 58, 64, 0.32); -webkit-text-stroke: 0.012em rgba(212, 148, 58, 0.92);  filter: drop-shadow(0 0 6px rgba(212, 148, 58, 0.28)); }
+  36%  { color: rgba(58, 58, 64, 0.07); -webkit-text-stroke: 0.014em rgba(212, 148, 58, 0.98);  filter: drop-shadow(0 0 10px rgba(212, 148, 58, 0.42)); }
+  54%  { color: rgba(58, 58, 64, 0.86); -webkit-text-stroke: 0.010em rgba(212, 148, 58, 0.68);  filter: drop-shadow(0 0 2px rgba(212, 148, 58, 0.12)); }
+  72%  { color: rgba(58, 58, 64, 0.14); -webkit-text-stroke: 0.013em rgba(212, 148, 58, 0.96);  filter: drop-shadow(0 0 8px rgba(212, 148, 58, 0.34)); }
+  88%  { color: rgba(58, 58, 64, 0.76); -webkit-text-stroke: 0.010em rgba(212, 148, 58, 0.64);  filter: drop-shadow(0 0 3px rgba(212, 148, 58, 0.16)); }
+  100% { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.008em rgba(58, 58, 64, 1);       filter: drop-shadow(0 0 0 transparent); }
 }
 
 @keyframes bulbFlickerC {
-  0%   { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 0 transparent); }
-  12%  { color: rgba(58, 58, 64, 0.08); -webkit-text-stroke: 0.034em rgba(58, 58, 64, 0.92); filter: drop-shadow(0 0 9px rgba(244, 232, 36, 0.36)); }
-  32%  { color: rgba(58, 58, 64, 0.54); -webkit-text-stroke: 0.03em rgba(58, 58, 64, 0.96);  filter: drop-shadow(0 0 4px rgba(244, 232, 36, 0.18)); }
-  50%  { color: rgba(58, 58, 64, 0.16); -webkit-text-stroke: 0.032em rgba(58, 58, 64, 0.94); filter: drop-shadow(0 0 8px rgba(244, 232, 36, 0.3)); }
-  68%  { color: rgba(58, 58, 64, 0.90); -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 2px rgba(244, 232, 36, 0.1)); }
-  84%  { color: rgba(58, 58, 64, 0.26); -webkit-text-stroke: 0.032em rgba(58, 58, 64, 0.94); filter: drop-shadow(0 0 6px rgba(244, 232, 36, 0.24)); }
-  100% { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.028em rgba(58, 58, 64, 1);    filter: drop-shadow(0 0 0 transparent); }
+  0%   { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.008em rgba(58, 58, 64, 1);       filter: drop-shadow(0 0 0 transparent); }
+  12%  { color: rgba(58, 58, 64, 0.08); -webkit-text-stroke: 0.014em rgba(212, 148, 58, 0.98);  filter: drop-shadow(0 0 9px rgba(212, 148, 58, 0.38)); }
+  32%  { color: rgba(58, 58, 64, 0.54); -webkit-text-stroke: 0.011em rgba(212, 148, 58, 0.82);  filter: drop-shadow(0 0 4px rgba(212, 148, 58, 0.2)); }
+  50%  { color: rgba(58, 58, 64, 0.16); -webkit-text-stroke: 0.013em rgba(212, 148, 58, 0.95);  filter: drop-shadow(0 0 8px rgba(212, 148, 58, 0.32)); }
+  68%  { color: rgba(58, 58, 64, 0.90); -webkit-text-stroke: 0.009em rgba(212, 148, 58, 0.62);  filter: drop-shadow(0 0 2px rgba(212, 148, 58, 0.12)); }
+  84%  { color: rgba(58, 58, 64, 0.26); -webkit-text-stroke: 0.012em rgba(212, 148, 58, 0.92);  filter: drop-shadow(0 0 6px rgba(212, 148, 58, 0.26)); }
+  100% { color: rgba(58, 58, 64, 1);    -webkit-text-stroke: 0.008em rgba(58, 58, 64, 1);       filter: drop-shadow(0 0 0 transparent); }
 }
 
 .hero-bio {
@@ -657,7 +658,7 @@ body.hero-revealed .hero-identity {
   display: inline-flex;
   align-items: center;
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.42rem, 1.75vw, 1.76rem);
+  font-size: clamp(1.70rem, 2.10vw, 2.11rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-ash);
@@ -700,15 +701,15 @@ body.hero-revealed .top-cta-group {
   transform: translateY(0);
 }
 
-/* "Hire me" Button — 3px yellow ochre border, +15% text size, matched box dimensions */
+/* "Hire me" Button — 3px yellow ochre border, +15% text size, sleeker narrower width */
 .hire-me-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 46px;
-  min-width: 158px;
-  padding: 0 18px;
+  min-width: 118px;
+  padding: 0 16px;
   border-radius: 9px;
   border: 3px solid var(--ochre);
   background: transparent;
@@ -1520,6 +1521,7 @@ body.hero-revealed .age-stepper {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   border-radius: 2px;
   display: block;
 }
@@ -2318,7 +2320,7 @@ a.work-card-box:hover .work-card-visit {
 /* Stage 4 GTA-Style Circular Minimap (Top-Left directly below "Yathaarth Jaju.") */
 .city-minimap-wrap {
   position: absolute;
-  top: 86px;
+  top: 92px;
   left: 28px;
   z-index: 9;
   display: flex;
