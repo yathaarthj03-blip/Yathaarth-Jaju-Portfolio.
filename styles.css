@@ -2474,37 +2474,269 @@ a.work-card-box:hover .work-card-visit {
   font-weight: 700;
 }
 
-/* Stage 6: "New Page" revealed cleanly behind swirling exhaust gas wipe */
+/* Stage 6: Seamless Sunlit Sky-Cloud Portal revealed behind swirling exhaust gas wipe */
 .new-page-reveal {
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: radial-gradient(
+    ellipse 120% 100% at 16% 12%,
+    #FFF8EC 0%,
+    #F5EFE9 34%,
+    #E2EBF3 68%,
+    #CBD9E7 100%
+  );
   opacity: 0;
   pointer-events: none;
 }
 
-.next-page-section {
+/* ==========================================================================
+   11C. VENTURES & VISIONS — 3D VOLUMETRIC CLOUD FLYTHROUGH + SPLIT REVEAL
+   ========================================================================== */
+.ventures-section {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 700vh;
+  z-index: 4;
+  background: #FFFFFF;
+}
+
+.ventures-stage {
+  --cloud-sky-opacity: 1;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
   background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 4;
+  isolation: isolate;
 }
 
-.new-page-title {
+/* Warm Golden-Peach Sunlit Sky Backdrop (matching cloud reference, fades to white as clouds part!) */
+.ventures-sky-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 120% 100% at 16% 12%,
+    #FFF8EC 0%,
+    #F5EFE9 34%,
+    #E2EBF3 68%,
+    #CBD9E7 100%
+  );
+  opacity: var(--cloud-sky-opacity);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Blender-Style 3D Volumetric Cloud Canvas (parts from center in front of split showcase!) */
+.ventures-clouds-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  display: block;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* 3D Perspective Stage for Zoom-In / Fly-Past-Camera Titles */
+.cloud-fly-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  perspective: 950px;
+  perspective-origin: 50% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud-fly-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+/* Title 1: Vision Statement centered in the sunlit clouds */
+.cloud-intro-heading {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+  font-size: clamp(2.35rem, 4.7vw, 4.45rem);
   font-weight: 600;
-  color: var(--ink-ash);
+  line-height: 1.18;
   letter-spacing: -0.025em;
+  color: #1F2026;
   text-align: center;
+  max-width: min(90vw, 1020px);
+  text-shadow:
+    0 2px 28px rgba(255, 250, 244, 0.92),
+    0 1px 10px rgba(255, 255, 255, 0.78);
+}
+
+/* Brand Lockups (Logo on Left spanning EXACT height of 2 stacked lines on Right!) */
+.venture-lockup {
+  display: inline-flex;
+  align-items: stretch;
+  gap: clamp(18px, 2.2vw, 32px);
+}
+
+.venture-lockup-logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 24px rgba(20, 20, 24, 0.12));
+}
+
+.venture-lockup--hero .venture-lockup-logo {
+  height: clamp(6.6rem, 11.4vw, 10.6rem);
+}
+
+.venture-lockup--hero .venture-lockup-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  line-height: 0.94;
+  text-align: left;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(3.2rem, 5.5vw, 5.15rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  text-shadow: 0 4px 26px rgba(255, 250, 244, 0.88);
+}
+
+.venture-word {
+  display: block;
+}
+
+.venture-word--techuilla {
+  color: #141417;
+}
+
+.venture-word--agency {
+  color: #FD6301; /* Exact Techuilla logo orange */
+}
+
+.venture-word--paradigm {
+  color: #77613E; /* Exact Paradigm logo olive-bronze */
+}
+
+.venture-word--foundation {
+  color: #1F1F24;
+}
+
+/* Stage 4: Split-Screen Ventures Reveal (Techuilla Left / Paradigm Right, 70% -> 100% slide) */
+.ventures-split-showcase {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 1280px);
+  padding: 64px 24px 32px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.ventures-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: clamp(32px, 4.8vw, 72px);
+}
+
+.venture-half {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: clamp(20px, 2.6vw, 36px);
+  will-change: transform;
+}
+
+.venture-lockup--split {
+  gap: clamp(14px, 1.5vw, 22px);
+}
+
+.venture-lockup--split .venture-lockup-logo {
+  height: clamp(4.6rem, 6.2vw, 6.2rem);
+}
+
+.venture-lockup--split .venture-lockup-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  line-height: 0.96;
+  text-align: left;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.15rem, 3.0vw, 3.05rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.venture-accent-rule {
+  width: 68px;
+  height: 3.5px;
+  border-radius: 999px;
+}
+
+.venture-accent-rule--techuilla {
+  background: linear-gradient(90deg, #141417 0%, #FD6301 100%);
+}
+
+.venture-accent-rule--paradigm {
+  background: linear-gradient(90deg, #77613E 0%, #B89A68 100%);
+}
+
+.venture-copy {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 1.14vw, 1.13rem);
+  font-weight: 450;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+  max-width: 520px;
+}
+
+.venture-center-divider {
+  width: 1px;
+  height: clamp(240px, 38vh, 360px);
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(58, 58, 64, 0.22) 22%,
+    rgba(212, 148, 58, 0.45) 50%,
+    rgba(58, 58, 64, 0.22) 78%,
+    transparent 100%
+  );
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 900px) {
+  .ventures-split-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .venture-center-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .venture-half {
+    padding: 12px 6px;
+    gap: 16px;
+  }
 }
 
 /* ==========================================================================

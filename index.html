@@ -890,10 +890,8 @@
           </div>
         </aside>
 
-        <!-- Stage 6 Revealed Canvas behind swirling exhaust gas wipe -->
-        <div id="newPageReveal" class="new-page-reveal" aria-label="New Page">
-          <h2 class="new-page-title">New Page</h2>
-        </div>
+        <!-- Stage 6 Seamless Sunlit Cloud Sky Portal behind swirling exhaust gas wipe -->
+        <div id="newPageReveal" class="new-page-reveal" aria-hidden="true"></div>
 
         <!-- Stage 5-6 Volumetric Swirling Silvery-White Exhaust Gas VFX Overlay -->
         <canvas id="exhaustSmokeCanvas" class="treasury-canvas treasury-canvas--smoke" aria-hidden="true"></canvas>
@@ -902,14 +900,97 @@
     </section>
 
     <!-- ========================================================
-         NEW PAGE SECTION — POST-EXHAUST TRANSITION LANDING
+         VENTURES & VISIONS — 3D VOLUMETRIC CLOUDS + SPLIT REVEAL
          ======================================================== -->
-    <section id="next-page" class="next-page-section" aria-label="New Page">
-      <h2 class="new-page-title">New Page</h2>
+    <section id="ventures-clouds" class="ventures-section" aria-label="Ventures and Visions">
+      <div id="venturesStage" class="ventures-stage">
+
+        <!-- Warm Sunlit Sky Backdrop (fades to clean white as clouds part in Stage 4) -->
+        <div class="ventures-sky-bg" aria-hidden="true"></div>
+
+        <!-- Stage 4: Split-Screen Ventures Reveal (Behind parting 3D clouds! Starts 70% inside -> 100% on scroll) -->
+        <div id="venturesSplitShowcase" class="ventures-split-showcase">
+          <div class="ventures-split-grid">
+
+            <!-- Left Half: Techuilla Agency (moves left -> right from 70% inside) -->
+            <article id="ventureLeftHalf" class="venture-half venture-half--left">
+              <div class="venture-lockup venture-lockup--split">
+                <img class="venture-lockup-logo" src="assets/logo-techuilla.png" alt="Techuilla Agency Logo" />
+                <h3 class="venture-lockup-title">
+                  <span class="venture-word venture-word--techuilla">Techuilla</span>
+                  <span class="venture-word venture-word--agency">Agency</span>
+                </h3>
+              </div>
+              <div class="venture-accent-rule venture-accent-rule--techuilla" aria-hidden="true"></div>
+              <p class="venture-copy">
+                Techuilla is a creative technology and digital marketing agency combining innovation, technology, and creativity to build brands and digital experiences. From web development and AI solutions to branding, media production, and performance marketing, we help businesses turn ideas into impact.
+              </p>
+            </article>
+
+            <!-- Subtle Center Architectural Divider -->
+            <div id="ventureCenterDivider" class="venture-center-divider" aria-hidden="true"></div>
+
+            <!-- Right Half: Paradigm Foundation (moves right -> left from 70% inside) -->
+            <article id="ventureRightHalf" class="venture-half venture-half--right">
+              <div class="venture-lockup venture-lockup--split">
+                <img class="venture-lockup-logo" src="assets/logo-paradigm.png?v=2" alt="Paradigm Foundation Logo" />
+                <h3 class="venture-lockup-title">
+                  <span class="venture-word venture-word--paradigm">Paradigm</span>
+                  <span class="venture-word venture-word--foundation">Foundation</span>
+                </h3>
+              </div>
+              <div class="venture-accent-rule venture-accent-rule--paradigm" aria-hidden="true"></div>
+              <p class="venture-copy">
+                Paradigm Foundation is a youth-led organization bringing ambitious minds together through MUNs, youth parliaments, hackathons, and hyperthons. We create opportunities for students to develop leadership, innovation, critical thinking, and collaboration while turning ideas into meaningful impact.
+              </p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Blender-Grade 3D Volumetric Cloud Simulation (Flies forward & parts cleanly from center into 2 halves!) -->
+        <canvas id="cloudsWebGL" class="ventures-clouds-canvas" aria-hidden="true"></canvas>
+
+        <!-- Stages 1-3: Sequential 3D Zoom-In & Fly-Through-Camera Titles -->
+        <div class="cloud-fly-stage">
+
+          <!-- Title 1: Centered Vision Statement -->
+          <div id="cloudTitleIntro" class="cloud-fly-item cloud-fly-item--intro">
+            <h2 class="cloud-intro-heading">
+              A look at the ideas, ventures, and<br />
+              visions I&rsquo;m bringing to life.
+            </h2>
+          </div>
+
+          <!-- Title 2: Techuilla Agency (Logo spanning both lines on left; Techuilla [black] / Agency [orange]) -->
+          <div id="cloudTitleTechuilla" class="cloud-fly-item cloud-fly-item--brand">
+            <div class="venture-lockup venture-lockup--hero">
+              <img class="venture-lockup-logo" src="assets/logo-techuilla.png" alt="Techuilla Agency Logo" />
+              <h2 class="venture-lockup-title">
+                <span class="venture-word venture-word--techuilla">Techuilla</span>
+                <span class="venture-word venture-word--agency">Agency</span>
+              </h2>
+            </div>
+          </div>
+
+          <!-- Title 3: Paradigm Foundation (Logo spanning both lines on left; Paradigm [olive-bronze] / Foundation) -->
+          <div id="cloudTitleParadigm" class="cloud-fly-item cloud-fly-item--brand">
+            <div class="venture-lockup venture-lockup--hero">
+              <img class="venture-lockup-logo" src="assets/logo-paradigm.png?v=2" alt="Paradigm Foundation Logo" />
+              <h2 class="venture-lockup-title">
+                <span class="venture-word venture-word--paradigm">Paradigm</span>
+                <span class="venture-word venture-word--foundation">Foundation</span>
+              </h2>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
     </section>
   </main>
 
-  <!-- PERSISTENT FLOATING UI: Top-Left Fixed Brand Mark ("Anton" font matching Hero Name) -->
+  <!-- PERSISTENT FLOATING UI: Top-Left Fixed Brand Mark ("Fraunces" font matching Hero Name) -->
   <a href="#hero" class="hero-brand-mark" aria-label="Yathaarth Jaju">
     Yathaarth Jaju<span class="brand-dot">.</span>
   </a>
@@ -943,5 +1024,6 @@
 
   <script src="script.js"></script>
   <script type="module" src="js/github-treasury.js"></script>
+  <script type="module" src="js/ventures-clouds.js"></script>
 </body>
 </html>
