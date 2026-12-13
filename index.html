@@ -929,8 +929,11 @@
               </p>
             </article>
 
-            <!-- Subtle Center Architectural Divider -->
-            <div id="ventureCenterDivider" class="venture-center-divider" aria-hidden="true"></div>
+            <!-- Brushed Calligraphic Cross Between Titles + Subtle Center Divider -->
+            <div class="venture-center-column" aria-hidden="true">
+              <img id="ventureCenterCross" class="venture-center-cross" src="assets/venture-cross.png" alt="" />
+              <div id="ventureCenterDivider" class="venture-center-divider"></div>
+            </div>
 
             <!-- Right Half: Paradigm Foundation (moves right -> left from 70% inside) -->
             <article id="ventureRightHalf" class="venture-half venture-half--right">
@@ -992,6 +995,201 @@
 
       </div>
     </section>
+
+    <!-- ========================================================
+         TESTIMONIALS — ORBITAL 3D CAROUSEL + LIQUID WAVE THEMES
+         ======================================================== -->
+    <section id="testimonials" class="testimonials-section" data-theme="0" aria-label="Client Testimonials">
+      <!-- Dynamic Base Background + Curved Liquid Wave Color Wipe Layer -->
+      <div id="tBgBase" class="t-bg-base" aria-hidden="true"></div>
+      <div id="tWaveLayer" class="t-wave-layer" aria-hidden="true">
+        <svg class="t-wave-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path id="tWavePath" d="M 0,0 L 1440,0 L 1440,900 L 0,900 Z" />
+        </svg>
+      </div>
+
+      <!-- Subtle Giant Editorial Watermark Behind the Orbital Portraits -->
+      <div id="tWatermark" class="t-watermark" aria-hidden="true">RAMA</div>
+
+      <!-- Extreme Left & Right Creative Arrow Controls -->
+      <button type="button" id="tPrevBtn" class="t-nav-arrow t-nav-arrow--left" aria-label="Previous testimonial">
+        <span class="t-arrow-ring" aria-hidden="true"></span>
+        <svg class="t-arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <button type="button" id="tNextBtn" class="t-nav-arrow t-nav-arrow--right" aria-label="Next testimonial">
+        <span class="t-arrow-ring" aria-hidden="true"></span>
+        <svg class="t-arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <div class="t-stage">
+        <div class="t-eyebrow">
+          <span class="t-eyebrow-line" aria-hidden="true"></span>
+          <span>VOICES &amp; TRUST</span>
+          <span class="t-eyebrow-line" aria-hidden="true"></span>
+        </div>
+
+        <!-- Elliptical Orbital Portrait Stage (Left Tilted -> Center Active -> Right Tilted) -->
+        <div class="t-orbit-wrap" id="tOrbitWrap">
+          <svg class="t-orbit-track" viewBox="0 0 1100 280" fill="none" aria-hidden="true">
+            <ellipse cx="550" cy="148" rx="470" ry="96" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 6" />
+          </svg>
+          <div class="t-orbit-cards" id="tOrbitCards" role="list"></div>
+        </div>
+
+        <!-- Below Image: 5 Stars -> Name -> Role -> Italic Fraunces Review with Creative Double Quotes -->
+        <div class="t-content-panel" id="tContentPanel">
+          <div class="t-stars" id="tStars" aria-label="5 out of 5 stars"></div>
+          <h3 class="t-client-name" id="tClientName">Ritesh Safariya</h3>
+          <p class="t-client-role" id="tClientRole">Owner | Rama Hair Clinic</p>
+
+          <blockquote class="t-quote-block">
+            <span class="t-quote-mark t-quote-mark--open" aria-hidden="true">&ldquo;</span>
+            <p class="t-quote-text" id="tQuoteText">
+              Smart, on-time n organised guy, I highly recommend him for work. Good luck buddy!
+            </p>
+            <span class="t-quote-mark t-quote-mark--close" aria-hidden="true">&rdquo;</span>
+          </blockquote>
+        </div>
+
+        <!-- Subtle Slide Progress Indicators -->
+        <div class="t-dots" id="tDots" role="tablist" aria-label="Select testimonial"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CONTACT — CREATIVE COLLABORATION STUDIO & FOOTER
+         ======================================================== -->
+    <section id="contact" class="contact-section" aria-label="Contact Yathaarth Jaju">
+      <!-- Subtle Continuing Geometric Background Accents (Full-Circle Brand Continuity) -->
+      <div class="contact-bg-graphics" aria-hidden="true">
+        <svg class="contact-geo contact-geo--ring rotate-clockwise" viewBox="0 0 260 260" fill="none">
+          <circle cx="130" cy="130" r="118" stroke="#EAB308" stroke-width="1.5" stroke-dasharray="8 10" opacity="0.45" />
+          <circle cx="130" cy="130" r="76" stroke="#EAB308" stroke-width="1.2" opacity="0.32" />
+        </svg>
+        <svg class="contact-geo contact-geo--arc rotate-counter" viewBox="0 0 220 220" fill="none">
+          <path d="M 30 110 A 80 80 0 1 1 190 110" stroke="#D4943A" stroke-width="2" stroke-linecap="round" opacity="0.38" />
+          <rect x="96" y="96" width="28" height="28" rx="4" stroke="#EAB308" stroke-width="1.6" opacity="0.35" transform="rotate(45 110 110)" />
+        </svg>
+      </div>
+
+      <div class="contact-container">
+        <div class="contact-grid">
+
+          <!-- Left Column: Editorial Headline, Direct Contact, Live IST Clock & Socials -->
+          <div class="contact-info">
+            <div class="contact-availability">
+              <span class="contact-avail-dot" aria-hidden="true"></span>
+              <span>Available for ambitious builds &amp; creative collaborations</span>
+            </div>
+
+            <h2 class="contact-heading">
+              Let&rsquo;s craft something<br />
+              <span class="contact-heading-accent">unforgettable</span><span class="contact-heading-dot">.</span>
+            </h2>
+
+            <p class="contact-lead">
+              Whether it&rsquo;s a high-converting web experience, an AI-powered product, cinematic video storytelling, or building a brand from zero — let&rsquo;s turn your vision into reality.
+            </p>
+
+            <!-- Direct Email + One-Click Copy Card -->
+            <div class="contact-email-card">
+              <div class="contact-email-meta">
+                <span class="contact-meta-label">DIRECT MAIL</span>
+                <a href="mailto:yathaarthj03@gmail.com" class="contact-email-link">yathaarthj03@gmail.com</a>
+              </div>
+              <button type="button" id="copyEmailBtn" class="contact-copy-btn" aria-label="Copy email address">
+                <span id="copyEmailText">Copy</span>
+              </button>
+            </div>
+
+            <!-- Live Location / IST Clock + Ventures Row -->
+            <div class="contact-meta-row">
+              <div class="contact-meta-pill">
+                <span class="contact-meta-label">LOCAL TIME · INDIA</span>
+                <span id="contactLiveClock" class="contact-meta-value">--:--:-- IST</span>
+              </div>
+              <div class="contact-meta-pill">
+                <span class="contact-meta-label">VENTURES</span>
+                <span class="contact-meta-value">Techuilla Agency &times; Paradigm</span>
+              </div>
+            </div>
+
+            <!-- Socials Matching Hero -->
+            <div class="contact-socials" aria-label="Social profiles">
+              <a href="https://www.instagram.com/yathaarth_3/" target="_blank" rel="noopener noreferrer" class="contact-social-pill">Instagram <span>&nearr;</span></a>
+              <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" target="_blank" rel="noopener noreferrer" class="contact-social-pill">LinkedIn <span>&nearr;</span></a>
+              <a href="https://wa.me/917700014486" target="_blank" rel="noopener noreferrer" class="contact-social-pill">WhatsApp <span>&nearr;</span></a>
+              <a href="https://github.com/yathaarthj03-blip" target="_blank" rel="noopener noreferrer" class="contact-social-pill">GitHub <span>&nearr;</span></a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Project Brief Card -->
+          <div class="contact-form-card">
+            <div class="contact-form-header">
+              <h3 class="contact-form-title">Start a Conversation</h3>
+              <p class="contact-form-sub">Pick what you&rsquo;re building &amp; drop a quick note — replies within 24 hours.</p>
+            </div>
+
+            <form id="contactBriefForm" class="contact-form" novalidate>
+              <div class="contact-field-group">
+                <span class="contact-field-label">WHAT ARE WE BUILDING?</span>
+                <div class="contact-service-pills" id="contactServicePills" role="group" aria-label="Project services">
+                  <button type="button" class="service-pill is-active" data-service="Web Development">Web Development</button>
+                  <button type="button" class="service-pill" data-service="AI Engineering">AI Engineering</button>
+                  <button type="button" class="service-pill" data-service="Video Editing">Video Editing</button>
+                  <button type="button" class="service-pill" data-service="Creative Direction">Creative Direction</button>
+                  <button type="button" class="service-pill" data-service="Brand + Tech">Brand + Tech</button>
+                </div>
+              </div>
+
+              <div class="contact-input-row">
+                <label class="contact-input-wrap">
+                  <span class="contact-field-label">YOUR NAME</span>
+                  <input type="text" id="contactName" name="name" placeholder="Alex Rivera" required autocomplete="name" />
+                </label>
+                <label class="contact-input-wrap">
+                  <span class="contact-field-label">YOUR EMAIL</span>
+                  <input type="email" id="contactEmail" name="email" placeholder="alex@company.com" required autocomplete="email" />
+                </label>
+              </div>
+
+              <label class="contact-input-wrap">
+                <span class="contact-field-label">PROJECT VISION</span>
+                <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about your idea, timeline, and goals..." required></textarea>
+              </label>
+
+              <div class="contact-form-footer">
+                <button type="submit" class="contact-submit-btn">
+                  <span>Send Project Brief</span>
+                  <span class="contact-submit-arrow" aria-hidden="true">&nearr;</span>
+                </button>
+                <span id="contactFormStatus" class="contact-form-status" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Minimal Editorial Footer Strip -->
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <span class="footer-wordmark">Yathaarth Jaju<span class="brand-dot">.</span></span>
+            <span class="footer-copy">&copy; 2026 &middot; Built with code, AI &amp; cinema.</span>
+          </div>
+          <button type="button" id="backToTopBtn" class="footer-top-btn" aria-label="Back to top">
+            <span>Back to top</span>
+            <span class="footer-top-arrow" aria-hidden="true">&uarr;</span>
+          </button>
+        </footer>
+      </div>
+    </section>
   </main>
 
   <!-- PERSISTENT FLOATING UI: Top-Left Fixed Brand Mark ("Fraunces" font matching Hero Name) -->
@@ -1029,5 +1227,6 @@
   <script src="script.js"></script>
   <script type="module" src="js/github-treasury.js"></script>
   <script type="module" src="js/ventures-clouds.js"></script>
+  <script src="js/testimonials-contact.js"></script>
 </body>
 </html>

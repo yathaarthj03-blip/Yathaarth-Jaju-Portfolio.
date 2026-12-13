@@ -138,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const splitShowcaseEl = document.getElementById('venturesSplitShowcase');
   const splitLeftEl = document.getElementById('ventureLeftHalf');
   const splitRightEl = document.getElementById('ventureRightHalf');
+  const splitCrossEl = document.getElementById('ventureCenterCross');
   const splitDividerEl = document.getElementById('ventureCenterDivider');
 
   if (!section || !stage || !canvas) return;
@@ -418,6 +419,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // Already 70% inside at start (+28% offset), gliding smoothly right -> left into 0%!
       const txR = lerp(28, 0, slideT);
       splitRightEl.style.transform = `translate3d(${txR.toFixed(2)}%, 0, 0)`;
+    }
+    if (splitCrossEl) {
+      const crossT = smoothstep(0.78, 0.95, P);
+      const sc = lerp(0.55, 1.0, crossT);
+      const rot = lerp(-16, 0, crossT);
+      splitCrossEl.style.opacity = crossT.toFixed(3);
+      splitCrossEl.style.transform = `scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
     }
     if (splitDividerEl) {
       splitDividerEl.style.transform = `scaleY(${smoothstep(0.78, 0.96, P).toFixed(3)})`;
