@@ -2492,13 +2492,17 @@ a.work-card-box:hover .work-card-visit {
 
 /* ==========================================================================
    11C. VENTURES & VISIONS — 3D VOLUMETRIC CLOUD FLYTHROUGH + SPLIT REVEAL
+   Overlaps -100vh onto the end of #github-treasury so exhaust smoke morphs
+   DIRECTLY into sunlit 3D clouds with ZERO scroll seam or page break!
    ========================================================================== */
 .ventures-section {
   position: relative;
   width: 100%;
   height: 700vh;
-  z-index: 4;
-  background: #FFFFFF;
+  margin-top: -100vh;
+  z-index: 6;
+  background: transparent;
+  pointer-events: none;
 }
 
 .ventures-stage {
@@ -2513,6 +2517,9 @@ a.work-card-box:hover .work-card-visit {
   align-items: center;
   justify-content: center;
   isolation: isolate;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
 }
 
 /* Warm Golden-Peach Sunlit Sky Backdrop (matching cloud reference, fades to white as clouds part!) */
@@ -2567,7 +2574,7 @@ a.work-card-box:hover .work-card-visit {
   opacity: 0;
   visibility: hidden;
   transform-origin: center center;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 /* Title 1: Vision Statement centered in the sunlit clouds */
@@ -2589,7 +2596,7 @@ a.work-card-box:hover .work-card-visit {
 .venture-lockup {
   display: inline-flex;
   align-items: stretch;
-  gap: clamp(18px, 2.2vw, 32px);
+  gap: clamp(20px, 2.4vw, 36px);
 }
 
 .venture-lockup-logo {
@@ -2601,7 +2608,7 @@ a.work-card-box:hover .work-card-visit {
 }
 
 .venture-lockup--hero .venture-lockup-logo {
-  height: clamp(6.6rem, 11.4vw, 10.6rem);
+  height: clamp(8.25rem, 14.2vw, 13.25rem);
 }
 
 .venture-lockup--hero .venture-lockup-title {
@@ -2611,7 +2618,7 @@ a.work-card-box:hover .work-card-visit {
   line-height: 0.94;
   text-align: left;
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(3.2rem, 5.5vw, 5.15rem);
+  font-size: clamp(4.0rem, 6.85vw, 6.45rem);
   font-weight: 700;
   letter-spacing: -0.028em;
   text-shadow: 0 4px 26px rgba(255, 250, 244, 0.88);
@@ -2641,8 +2648,8 @@ a.work-card-box:hover .work-card-visit {
 .ventures-split-showcase {
   position: relative;
   z-index: 2;
-  width: min(92vw, 1280px);
-  padding: 64px 24px 32px;
+  width: min(94vw, 1360px);
+  padding: 64px 20px 32px;
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
@@ -2652,7 +2659,7 @@ a.work-card-box:hover .work-card-visit {
   display: grid;
   grid-template-columns: 1fr 1px 1fr;
   align-items: center;
-  gap: clamp(32px, 4.8vw, 72px);
+  gap: clamp(28px, 3.8vw, 56px);
 }
 
 .venture-half {
@@ -2660,32 +2667,46 @@ a.work-card-box:hover .work-card-visit {
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding: clamp(20px, 2.6vw, 36px);
+  padding: clamp(18px, 2.2vw, 32px);
   will-change: transform;
 }
 
 .venture-lockup--split {
-  gap: clamp(14px, 1.5vw, 22px);
+  align-items: flex-start;
+  gap: clamp(16px, 1.8vw, 26px);
+}
+
+/* Dedicated Logo + Centered Accent Underline Stack directly beneath the logo */
+.venture-logo-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .venture-lockup--split .venture-lockup-logo {
-  height: clamp(4.6rem, 6.2vw, 6.2rem);
+  height: clamp(5.75rem, 7.75vw, 7.75rem);
 }
 
 .venture-lockup--split .venture-lockup-title {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  line-height: 0.96;
+  height: clamp(5.75rem, 7.75vw, 7.75rem);
+  line-height: 0.94;
   text-align: left;
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(2.15rem, 3.0vw, 3.05rem);
+  font-size: clamp(2.68rem, 3.75vw, 3.82rem);
   font-weight: 700;
   letter-spacing: -0.025em;
 }
 
 .venture-accent-rule {
-  width: 68px;
+  display: block;
+  width: 68%;
+  min-width: 58px;
+  max-width: 96px;
   height: 3.5px;
   border-radius: 999px;
 }
@@ -2700,11 +2721,11 @@ a.work-card-box:hover .work-card-visit {
 
 .venture-copy {
   font-family: 'Inter', sans-serif;
-  font-size: clamp(1rem, 1.14vw, 1.13rem);
+  font-size: clamp(1.2rem, 1.37vw, 1.36rem);
   font-weight: 450;
-  line-height: 1.78;
+  line-height: 1.72;
   color: var(--ink-secondary);
-  max-width: 520px;
+  max-width: 570px;
 }
 
 .venture-center-divider {

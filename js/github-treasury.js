@@ -1664,8 +1664,8 @@ document.addEventListener('DOMContentLoaded', () => {
     smokeCtx.clearRect(0, 0, W, H);
 
     const buildIn = smoothstep(0.905, 0.958, p);
-    const wipeOut = smoothstep(0.964, 1.0, p);
-    if (buildIn <= 0.005 || wipeOut >= 0.995) {
+    const wipeOut = smoothstep(0.968, 1.0, p);
+    if (buildIn <= 0.005) {
       smokeCtx.restore();
       return;
     }
@@ -1728,6 +1728,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateMasterTimeline(dt, elapsed) {
     const rect = section.getBoundingClientRect();
     const vh = window.innerHeight || 900;
+    // Mutual-exclusion GPU guard: once #ventures-clouds overlaps at top:0 (rect.bottom <= vh - 2),
+    // pause heavy 3D night-city rendering so #ventures-clouds runs at a silky 60fps forward & backward!
+    if (rect.bottom <= vh - 2) {
+      if (brandMarkEl) brandMarkEl.classList.remove('is-on-dark');
+      sectionProgress = 1;
+      targetProgress = 1;
+      return;
+    }
+
     const scrollable = Math.max(1, section.offsetHeight - vh);
     targetProgress = clamp(-rect.top / scrollable, 0, 1);
     const entryProgress = clamp((vh * 0.72 - rect.top) / (vh * 0.72), 0, 1);
@@ -2160,9 +2169,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderExhaustSmokeVFX(P, dt, elapsed);
 
     if (newPageOverlayEl) {
-      const newPageShow = smoothstep(0.952, 0.968, P);
+      const newPageShow = smoothstep(0.950, 0.975, P);
       newPageOverlayEl.style.opacity = String(newPageShow);
-      newPageOverlayEl.style.pointerEvents = newPageShow > 0.5 ? 'auto' : 'none';
+      newPageOverlayEl.style.pointerEvents = 'none';
     }
   }
 

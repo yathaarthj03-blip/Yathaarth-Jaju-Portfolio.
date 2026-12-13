@@ -159,11 +159,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function initCloudWorld() {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: false,
       alpha: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(stage.clientWidth || window.innerWidth, stage.clientHeight || window.innerHeight, false);
 
     scene = new THREE.Scene();
@@ -195,10 +195,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return seed / 2147483647;
     };
 
-    // Populate 128 sculpted cumulus clouds arranged into Left & Right parting halves!
-    // Dense billowing cloud floor + towering left/right cumulus walls keep the center sky crisp
-    // for the 3D titles while delivering unmistakable puffy Blender cumulus depth!
-    const TOTAL_PUFFS = 128;
+    // Populate 84 sculpted cumulus clouds (optimized fill-rate for silky 60fps forward & backward scroll!)
+    const TOTAL_PUFFS = 84;
     for (let i = 0; i < TOTAL_PUFFS; i++) {
       const side = i % 2 === 0 ? -1 : 1; // -1 = Left half, +1 = Right half
       const layer = i % 5; // 0,1 = lush lower sea of clouds, 2,3 = towering flanking walls, 4 = high wisps
@@ -258,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!renderer || !camera) return;
     const w = stage.clientWidth || window.innerWidth;
     const h = stage.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -266,18 +264,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ========================================================================
      2. HELPER: 3D ZOOM-IN & FLY-OUT-OF-FRAME TITLE CHOREOGRAPHY
-        Fade in from distance -> cruise smoothly toward camera -> accelerate
-        into 3D zoom-out right past the viewport borders!
+        Pure GPU transform + opacity (ZERO per-frame CSS filter:blur lag!)
      ======================================================================== */
   function apply3DFlyThroughTitle(el, p, tStart, tPeakIn, tZoomStart, tEnd) {
     if (!el) return;
     if (p <= tStart - 0.01 || p >= tEnd + 0.01) {
-      el.style.opacity = '0';
-      el.style.visibility = 'hidden';
+      if (el.style.visibility !== 'hidden') {
+        el.style.opacity = '0';
+        el.style.visibility = 'hidden';
+      }
       return;
     }
 
-    el.style.visibility = 'visible';
+    if (el.style.visibility !== 'visible') {
+      el.style.visibility = 'visible';
+    }
 
     // Phase 1: Smooth fade-in emerging from the clouds ahead
     const fadeIn = smoothstep(tStart, tPeakIn, p);
@@ -289,7 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const scale = lerp(0.74, 1.0, fadeIn) + holdT * 0.14 + zoomCurve * 3.85;
     const tz = lerp(-260, 0, fadeIn) + holdT * 55 + zoomCurve * 440;
-    const blurPx = (1 - fadeIn) * 6 + smoothstep(0.55, 1.0, zoomOut) * 5;
 
     // Keep text crisp & solid while zooming toward the viewer, dissolving only as it passes the lens
     const exitAlpha = 1 - smoothstep(0.62, 0.98, zoomOut);
@@ -297,7 +297,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     el.style.opacity = opacity.toFixed(3);
     el.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) scale(${scale.toFixed(4)})`;
-    el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
   }
 
   /* ========================================================================
@@ -306,10 +305,35 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateVenturesTimeline(dt, elapsed) {
     const rect = section.getBoundingClientRect();
     const vh = window.innerHeight || 900;
+
+    // Seamless -100vh handoff from #github-treasury exhaust smoke!
+    // While rect.top > 1, user is still inside #github-treasury's smoke climax -> keep stage hidden & GPU idle!
+    if (rect.top > 1 || rect.bottom <= 0) {
+      if (stage.style.opacity !== '0') {
+        stage.style.opacity = '0';
+        stage.style.pointerEvents = 'none';
+      }
+      sectionProgress = rect.top > 1 ? 0 : 1;
+      targetProgress = sectionProgress;
+      return;
+    }
+
+    // Active inside #ventures-clouds: immediately visible at top:0 with ZERO scroll seam!
+    if (stage.style.opacity !== '1') {
+      stage.style.opacity = '1';
+      stage.style.pointerEvents = 'auto';
+    }
+
     const scrollable = Math.max(1, section.offsetHeight - vh);
     targetProgress = clamp(-rect.top / scrollable, 0, 1);
 
-    sectionProgress += (targetProgress - sectionProgress) * Math.min(1, dt * 10);
+    // Responsive damping (snaps cleanly on small deltas so backward scroll never lags!)
+    const diff = targetProgress - sectionProgress;
+    if (Math.abs(diff) < 0.0005) {
+      sectionProgress = targetProgress;
+    } else {
+      sectionProgress += diff * Math.min(1, dt * 18);
+    }
     const P = sectionProgress;
 
     /* ---- A. FORWARD 3D CLOUD FLIGHT + 2-HALF CENTER PARTING ---- */
@@ -327,22 +351,24 @@ document.addEventListener('DOMContentLoaded', () => {
       rightCloudGroup.position.y = partEase * 3.5;
     }
 
-    // Recycle clouds smoothly along Z so the forward flight feels infinite & lush!
-    const cloudFadeOut = 1 - smoothstep(0.84, 0.98, P);
+    // Smooth entry bloom right out of the exhaust smoke mist (P: 0 -> 0.035) + exit fade (P: 0.84 -> 0.98)
+    const cloudSmokeBloom = lerp(0.38, 1.0, smoothstep(0.0, 0.035, P));
+    const cloudFadeOut = (1 - smoothstep(0.84, 0.98, P)) * cloudSmokeBloom;
+    const span = TUNNEL_DEPTH;
+    const minZ = 14 - span;
+
     for (let i = 0; i < cloudPuffs.length; i++) {
       const cp = cloudPuffs[i];
-      let z = cp.baseZ + flightDist;
-      // Wrap clouds that pass behind the camera smoothly back into the far horizon
-      const span = TUNNEL_DEPTH;
-      while (z > 14) z -= span;
-      while (z < 14 - span) z += span;
+      // O(1) modulo Z-wrap (zero while-loop overhead in either forward or backward scroll!)
+      const rel = (((cp.baseZ + flightDist - minZ) % span) + span) % span;
+      const z = minZ + rel;
 
       const bobY = Math.sin(elapsed * cp.bobSpeed + cp.bobPhase) * 0.45;
       cp.sprite.position.set(cp.baseX, cp.baseY + bobY, z);
 
       // Softly fade clouds right as they brush past the camera lens (no harsh pop!) & at far horizon
       const nearFade = 1 - smoothstep(4.5, 12.5, z);
-      const farFade = smoothstep(14 - span, 14 - span + 24, z);
+      const farFade = smoothstep(minZ, minZ + 24, z);
       cp.sprite.material.opacity = cp.baseOpacity * nearFade * farFade * cloudFadeOut;
     }
 
