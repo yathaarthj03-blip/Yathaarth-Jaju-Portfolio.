@@ -2796,15 +2796,49 @@ a.work-card-box:hover .work-card-visit {
   --t-quote-accent: #136099;
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  min-height: 780px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(82px, 9vh, 114px) clamp(24px, 6vw, 96px) clamp(56px, 7vh, 84px);
+  padding: clamp(76px, 8vh, 102px) clamp(24px, 6vw, 96px) clamp(52px, 6vh, 72px);
   isolation: isolate;
   color: var(--t-ink);
   transition: color 0.45s ease;
+}
+
+/* Smooth Faded Top & Bottom Separation to Adjacent Sections (Zero Abrupt Cut!) */
+.testimonials-section::before,
+.testimonials-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.testimonials-section::before {
+  top: 0;
+  height: 118px;
+  background: linear-gradient(
+    to bottom,
+    #FFFFFF 0%,
+    rgba(255, 255, 255, 0.72) 34%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.testimonials-section::after {
+  bottom: 0;
+  height: 128px;
+  background: linear-gradient(
+    to top,
+    #FAF8F4 0%,
+    rgba(250, 248, 244, 0.74) 36%,
+    rgba(250, 248, 244, 0) 100%
+  );
 }
 
 .t-bg-base {
@@ -2874,7 +2908,7 @@ a.work-card-box:hover .work-card-visit {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--t-sub-ink);
-  margin-bottom: clamp(14px, 2vh, 24px);
+  margin-bottom: clamp(12px, 1.8vh, 22px);
   opacity: 0.85;
 }
 
@@ -2885,25 +2919,15 @@ a.work-card-box:hover .work-card-visit {
   opacity: 0.55;
 }
 
-/* Elliptical 3D Orbital Portrait Carousel Stage */
+/* Elliptical 3D Orbital Portrait Carousel Stage (No Dotted Ring!) */
 .t-orbit-wrap {
   position: relative;
-  width: min(94vw, 940px);
-  height: clamp(238px, 31vh, 286px);
+  width: min(94vw, 960px);
+  height: clamp(246px, 31vh, 290px);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
-}
-
-.t-orbit-track {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--t-ink);
-  opacity: 0.16;
-  pointer-events: none;
+  margin-bottom: 12px;
 }
 
 .t-orbit-cards {
@@ -2916,10 +2940,10 @@ a.work-card-box:hover .work-card-visit {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: clamp(178px, 16vw, 224px);
-  height: clamp(202px, 24vh, 248px);
-  margin-left: calc(clamp(178px, 16vw, 224px) * -0.5);
-  margin-top: calc(clamp(202px, 24vh, 248px) * -0.5);
+  width: clamp(192px, 17vw, 236px);
+  height: clamp(214px, 25vh, 260px);
+  margin-left: calc(clamp(192px, 17vw, 236px) * -0.5);
+  margin-top: calc(clamp(214px, 25vh, 260px) * -0.5);
   padding: 0;
   border: none;
   background: transparent;
@@ -2938,7 +2962,7 @@ a.work-card-box:hover .work-card-visit {
   border-radius: 26px;
   overflow: hidden;
   background: var(--card-bg, #ffffff);
-  border: 3.5px solid rgba(255, 255, 255, 0.85);
+  border: 3.5px solid rgba(255, 255, 255, 0.88);
   box-shadow:
     0 24px 52px rgba(10, 18, 30, 0.22),
     0 6px 16px rgba(10, 18, 30, 0.12);
@@ -2951,7 +2975,7 @@ a.work-card-box:hover .work-card-visit {
   display: block;
 }
 
-/* Active Center Slot: Upright, Bold, Front-Center */
+/* Active Center Slot: 25% Bigger Than Side Cards (1.0 / 0.80 = 1.25x) */
 .t-orbit-card[data-slot="0"] {
   transform: translate3d(0, -10px, 0) scale(1) rotate(0deg);
   opacity: 1;
@@ -2959,30 +2983,30 @@ a.work-card-box:hover .work-card-visit {
   cursor: default;
 }
 
-/* Left Orbital Slot: Tilted Counter-Clockwise on Left Arc */
+/* Left Orbital Slot: 0.80x Scale + Slighter Fade */
 .t-orbit-card[data-slot="-1"] {
-  transform: translate3d(clamp(-310px, -25vw, -220px), 26px, 0) scale(0.68) rotate(-20deg);
-  opacity: 0.88;
+  transform: translate3d(clamp(-330px, -26.5vw, -236px), 26px, 0) scale(0.80) rotate(-18deg);
+  opacity: 0.62;
   z-index: 3;
-  filter: saturate(0.88);
+  filter: saturate(0.82);
 }
 
 .t-orbit-card[data-slot="-1"]:hover {
-  transform: translate3d(clamp(-304px, -24.5vw, -214px), 18px, 0) scale(0.73) rotate(-17deg);
-  opacity: 1;
+  transform: translate3d(clamp(-324px, -26vw, -230px), 18px, 0) scale(0.84) rotate(-15deg);
+  opacity: 0.84;
 }
 
-/* Right Orbital Slot: Tilted Clockwise on Right Arc */
+/* Right Orbital Slot: 0.80x Scale + Slighter Fade */
 .t-orbit-card[data-slot="1"] {
-  transform: translate3d(clamp(220px, 25vw, 310px), 26px, 0) scale(0.68) rotate(20deg);
-  opacity: 0.88;
+  transform: translate3d(clamp(236px, 26.5vw, 330px), 26px, 0) scale(0.80) rotate(18deg);
+  opacity: 0.62;
   z-index: 3;
-  filter: saturate(0.88);
+  filter: saturate(0.82);
 }
 
 .t-orbit-card[data-slot="1"]:hover {
-  transform: translate3d(clamp(214px, 24.5vw, 304px), 18px, 0) scale(0.73) rotate(17deg);
-  opacity: 1;
+  transform: translate3d(clamp(230px, 26vw, 324px), 18px, 0) scale(0.84) rotate(15deg);
+  opacity: 0.84;
 }
 
 /* Hidden Back-of-Orbit Staging Slots (for seamless 5-item infinite loop) */
@@ -3000,9 +3024,10 @@ a.work-card-box:hover .work-card-visit {
   pointer-events: none;
 }
 
-/* Content Below Image: 5 Stars -> Name -> Role -> Italic Fraunces Review */
+/* Content Below Image: Constant Height Container So Page Never Jumps Between Reviews! */
 .t-content-panel {
   max-width: min(88vw, 840px);
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3018,7 +3043,7 @@ a.work-card-box:hover .work-card-visit {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: #F5A623;
   filter: drop-shadow(0 2px 6px rgba(245, 166, 35, 0.38));
 }
@@ -3047,7 +3072,7 @@ a.work-card-box:hover .work-card-visit {
 
 .t-client-name {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  font-size: clamp(1.85rem, 3.1vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -3061,16 +3086,18 @@ a.work-card-box:hover .work-card-visit {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--t-sub-ink);
-  margin-bottom: clamp(18px, 2.4vh, 26px);
+  margin-bottom: 14px;
 }
 
-/* Creative Bold Double Quotes + Italic Fraunces Review (matching Hero Title Font!) */
+/* Constant-Height Quote Box So Every Review Keeps Identical Section Height */
 .t-quote-block {
   position: relative;
   margin: 0;
-  padding: 6px clamp(32px, 4.8vw, 62px);
+  width: 100%;
+  min-height: 178px;
+  padding: 10px clamp(34px, 4.8vw, 62px);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
 }
 
@@ -3213,358 +3240,291 @@ a.work-card-box:hover .work-card-visit {
 }
 
 /* ==========================================================================
-   11E. CONTACT SECTION — CREATIVE COLLABORATION STUDIO & FOOTER
+   11E. CONTACT SECTION — LIGHT ARCHITECTURAL LAYOUT (REFERENCE-MATCHED)
    ========================================================================== */
 .contact-section {
   position: relative;
   width: 100%;
-  background: #FAF8F4;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 24%, rgba(234, 179, 8, 0.08) 0%, rgba(250, 248, 244, 0) 70%),
+    #FAF8F4;
   color: var(--ink-ash);
-  padding: clamp(72px, 8vh, 96px) clamp(24px, 5vw, 72px) 28px;
+  padding: clamp(92px, 11vh, 134px) clamp(24px, 5vw, 72px) 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
-  border-top: 1px solid rgba(58, 58, 64, 0.08);
+  isolation: isolate;
 }
 
-.contact-bg-graphics {
+/* Subtle Architectural Corner Trace Lines */
+.contact-bg-traces {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
-  overflow: hidden;
+  pointer-events: none;
+  color: #3A3A40;
 }
 
-.contact-geo {
+.contact-trace {
   position: absolute;
+  width: clamp(180px, 20vw, 270px);
+  height: auto;
 }
 
-.contact-geo--ring {
-  width: 340px;
-  height: 340px;
-  top: -110px;
-  right: -80px;
+.contact-trace--left {
+  top: 12%;
+  left: 0;
 }
 
-.contact-geo--arc {
-  width: 260px;
-  height: 260px;
-  bottom: 40px;
-  left: -90px;
+.contact-trace--right {
+  top: 20%;
+  right: 0;
+}
+
+/* Giant Centered Background Watermark ("CONTACT") */
+.contact-watermark {
+  position: absolute;
+  top: clamp(58px, 8.5vh, 96px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  font-family: 'Syne', 'Inter', sans-serif;
+  font-size: clamp(5.4rem, 15.5vw, 14.5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 0.88;
+  color: rgba(28, 28, 34, 0.068);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
 
 .contact-container {
   position: relative;
   z-index: 2;
-  width: min(100%, 1260px);
-  margin: 0 auto;
+  width: min(100%, 1180px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 6vh, 64px);
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
-  gap: clamp(40px, 5.5vw, 84px);
-  align-items: start;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: clamp(32px, 4.5vw, 60px);
+  align-items: end;
+  padding-top: clamp(46px, 7vh, 84px);
 }
 
-.contact-availability {
+/* Left Column: Pill Badge, Heading, Subtitle, 3 Stacked Info Cards */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-pill-badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 16px;
+  gap: 8px;
+  padding: 7px 16px 7px 10px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid rgba(58, 58, 64, 0.12);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.76rem;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(58, 58, 64, 0.14);
+  box-shadow: 0 6px 18px rgba(20, 20, 24, 0.05);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink-ash);
-  margin-bottom: 24px;
-  box-shadow: 0 6px 18px rgba(20, 20, 24, 0.04);
+  margin-bottom: 18px;
 }
 
-.contact-avail-dot {
-  width: 8px;
-  height: 8px;
+.contact-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #22C55E;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+  background: rgba(212, 148, 58, 0.16);
+  color: var(--ochre);
 }
 
 .contact-heading {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(2.85rem, 5.2vw, 4.65rem);
+  font-size: clamp(2.45rem, 4vw, 3.45rem);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--ink-ash);
-  margin-bottom: 20px;
-}
-
-.contact-heading-accent {
-  font-style: italic;
-  font-weight: 600;
-}
-
-.contact-heading-dot {
-  color: var(--ochre);
+  margin-bottom: 12px;
 }
 
 .contact-lead {
   font-family: 'Inter', sans-serif;
-  font-size: clamp(1.02rem, 1.18vw, 1.15rem);
-  line-height: 1.72;
+  font-size: clamp(0.95rem, 1.08vw, 1.05rem);
+  line-height: 1.6;
   color: var(--ink-secondary);
-  max-width: 520px;
-  margin-bottom: 30px;
+  max-width: 420px;
+  margin-bottom: 28px;
 }
 
-.contact-email-card {
+.contact-cards-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-info-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  padding: 18px 22px;
+  width: 100%;
+  padding: 16px 18px;
   border-radius: 18px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(212, 148, 58, 0.42);
-  box-shadow: 0 12px 28px rgba(20, 20, 24, 0.05);
-  margin-bottom: 18px;
-  max-width: 510px;
-}
-
-.contact-email-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.contact-meta-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ochre);
-}
-
-.contact-email-link {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.12rem, 1.5vw, 1.38rem);
-  font-weight: 600;
-  color: var(--ink-ash);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(58, 58, 64, 0.11);
+  box-shadow: 0 10px 26px rgba(20, 20, 24, 0.045);
   text-decoration: none;
-  transition: color 0.22s ease;
+  color: var(--ink-ash);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.contact-email-link:hover {
-  color: var(--ochre);
+.contact-info-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 148, 58, 0.55);
+  box-shadow: 0 16px 34px rgba(20, 20, 24, 0.08);
 }
 
-.contact-copy-btn {
-  padding: 9px 18px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(58, 58, 64, 0.18);
+.contact-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
   background: #FAF8F4;
-  color: var(--ink-ash);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
-}
-
-.contact-copy-btn:hover,
-.contact-copy-btn.is-copied {
-  background: #141417;
-  color: #F4CE3B;
-  border-color: #141417;
-}
-
-.contact-meta-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  max-width: 510px;
-  margin-bottom: 24px;
-}
-
-.contact-meta-pill {
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: #FFFFFF;
   border: 1px solid rgba(58, 58, 64, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.contact-meta-value {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-ash);
-}
-
-.contact-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.contact-social-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(58, 58, 64, 0.14);
+  justify-content: center;
   color: var(--ink-ash);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.24s ease, background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.contact-social-pill:hover {
+.contact-info-card:hover .contact-card-icon {
   background: #141417;
   color: #F4CE3B;
-  border-color: #141417;
-  transform: translateY(-2px);
 }
 
-/* Right Column: Architectural Project Brief Card */
-.contact-form-card {
-  background: #FFFFFF;
-  border-radius: 26px;
-  padding: clamp(26px, 3.2vw, 40px);
-  border: 1.5px solid rgba(58, 58, 64, 0.1);
-  box-shadow: 0 24px 60px rgba(20, 20, 24, 0.07);
+.contact-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
-.contact-form-header {
-  margin-bottom: 24px;
-}
-
-.contact-form-title {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.55rem, 2.2vw, 2rem);
+.contact-card-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ink-ash);
-  margin-bottom: 6px;
 }
 
-.contact-form-sub {
+.contact-card-sub {
   font-family: 'Inter', sans-serif;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-card-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #F4F1EA;
+  border: 1px solid rgba(58, 58, 64, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-ash);
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.contact-info-card:hover .contact-card-arrow {
+  background: #141417;
+  color: #F4CE3B;
+  transform: translate(2px, -2px);
+}
+
+/* Right Column: Reference-Matched Elevated Light Form Card */
+.contact-form-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: clamp(20px, 2.2vw, 28px);
+  border: 1.5px solid rgba(58, 58, 64, 0.12);
+  box-shadow: 0 24px 56px rgba(20, 20, 24, 0.065);
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.contact-field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.contact-field-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ink-secondary);
-}
-
-.contact-service-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.service-pill {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(58, 58, 64, 0.16);
-  background: #FAF8F4;
-  color: var(--ink-ash);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.22s ease;
-}
-
-.service-pill:hover {
-  border-color: var(--ochre);
-}
-
-.service-pill.is-active {
-  background: #141417;
-  color: #F4CE3B;
-  border-color: #141417;
-}
-
-.contact-input-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
 
-.contact-input-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.contact-input-wrap input,
-.contact-input-wrap textarea {
+.contact-field-input,
+.contact-field-textarea {
   width: 100%;
-  padding: 13px 15px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(58, 58, 64, 0.15);
+  padding: 15px 18px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(58, 58, 64, 0.13);
   background: #FAF8F4;
   color: var(--ink-ash);
   font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   outline: none;
   transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.contact-field-textarea {
+  min-height: 220px;
   resize: vertical;
 }
 
-.contact-input-wrap input:focus,
-.contact-input-wrap textarea:focus {
+.contact-field-input::placeholder,
+.contact-field-textarea::placeholder {
+  color: #7D7E87;
+}
+
+.contact-field-input:focus,
+.contact-field-textarea:focus {
   border-color: var(--ochre);
   background: #FFFFFF;
   box-shadow: 0 0 0 4px rgba(212, 148, 58, 0.14);
 }
 
-.contact-form-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 4px;
-}
-
 .contact-submit-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 26px;
-  border-radius: 12px;
+  width: 100%;
+  padding: 15px 24px;
+  border-radius: 13px;
   border: none;
   background: #141417;
-  color: #F4CE3B;
+  color: #FFFFFF;
   font-family: 'Inter', sans-serif;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.24s ease, background-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .contact-submit-btn:hover {
@@ -3575,10 +3535,13 @@ a.work-card-box:hover .work-card-visit {
 }
 
 .contact-form-status {
+  display: block;
+  min-height: 18px;
   font-family: 'Inter', sans-serif;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: #15803D;
+  text-align: center;
 }
 
 .contact-form-status.is-error {
@@ -3587,9 +3550,8 @@ a.work-card-box:hover .work-card-visit {
 
 /* Minimal Editorial Footer Strip */
 .site-footer {
-  margin-top: clamp(36px, 5vh, 52px);
   padding-top: 22px;
-  border-top: 1px solid rgba(58, 58, 64, 0.12);
+  border-top: 1px solid rgba(58, 58, 64, 0.11);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3606,28 +3568,54 @@ a.work-card-box:hover .work-card-visit {
 
 .footer-wordmark {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: 1.32rem;
+  font-size: 1.28rem;
   font-weight: 700;
   color: var(--ink-ash);
 }
 
 .footer-copy {
   font-family: 'Inter', sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--ink-secondary);
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-socials a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-socials a:hover {
+  color: var(--ink-ash);
 }
 
 .footer-top-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
+  gap: 6px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1.5px solid rgba(58, 58, 64, 0.16);
   background: #FFFFFF;
   color: var(--ink-ash);
   font-family: 'Inter', sans-serif;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.24s ease, background-color 0.24s ease, color 0.24s ease;
@@ -3642,21 +3630,22 @@ a.work-card-box:hover .work-card-visit {
 @media (max-width: 960px) {
   .contact-grid {
     grid-template-columns: 1fr;
+    padding-top: 28px;
   }
 
   .t-orbit-card[data-slot="-1"] {
-    transform: translate3d(-155px, 24px, 0) scale(0.58) rotate(-18deg);
+    transform: translate3d(-165px, 24px, 0) scale(0.66) rotate(-16deg);
   }
 
   .t-orbit-card[data-slot="1"] {
-    transform: translate3d(155px, 24px, 0) scale(0.58) rotate(18deg);
+    transform: translate3d(165px, 24px, 0) scale(0.66) rotate(16deg);
   }
 }
 
 @media (max-width: 640px) {
-  .contact-input-row,
-  .contact-meta-row {
-    grid-template-columns: 1fr;
+  .testimonials-section {
+    height: auto;
+    min-height: 760px;
   }
 
   .t-nav-arrow {
@@ -3667,7 +3656,7 @@ a.work-card-box:hover .work-card-visit {
 
   .t-orbit-card[data-slot="-1"],
   .t-orbit-card[data-slot="1"] {
-    opacity: 0.45;
+    opacity: 0.42;
   }
 }
 

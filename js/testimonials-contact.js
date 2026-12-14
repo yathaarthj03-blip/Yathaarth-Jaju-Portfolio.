@@ -49,13 +49,13 @@ document.addEventListener('DOMContentLoaded', () => {
       image: 'assets/testimonial_drashti.jpg',
       imgPos: '50% 18%',
       imgFit: 'cover',
-      bg: '#D4EEDB',          // Light green
-      ink: '#133120',
-      subInk: '#2D593E',
-      quoteAccent: '#1C7C4B',
+      bg: '#9ED4B2',          // Richer, slightly darker sage-emerald green
+      ink: '#0D2919',
+      subInk: '#1D4B31',
+      quoteAccent: '#115E35',
       watermark: 'HEALTH STREAK',
       darkTheme: false,
-      cardBg: '#EDF8F0',
+      cardBg: '#CBEAD6',
     },
     {
       name: 'Dr Kushal Gangwani',
@@ -332,16 +332,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 4000); // Exact 4s iteration delay
     }
 
+    // Left arrow moves the carousel toward the LEFT; Right arrow moves the carousel toward the RIGHT!
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        stepRightToLeft();
+        stepLeftToRight();
         restartAutoCycle();
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        stepLeftToRight();
+        stepRightToLeft();
         restartAutoCycle();
       });
     }

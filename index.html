@@ -1037,9 +1037,6 @@
 
         <!-- Elliptical Orbital Portrait Stage (Left Tilted -> Center Active -> Right Tilted) -->
         <div class="t-orbit-wrap" id="tOrbitWrap">
-          <svg class="t-orbit-track" viewBox="0 0 1100 280" fill="none" aria-hidden="true">
-            <ellipse cx="550" cy="148" rx="470" ry="96" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 6" />
-          </svg>
           <div class="t-orbit-cards" id="tOrbitCards" role="list"></div>
         </div>
 
@@ -1064,114 +1061,118 @@
     </section>
 
     <!-- ========================================================
-         CONTACT — CREATIVE COLLABORATION STUDIO & FOOTER
+         CONTACT — LIGHT ARCHITECTURAL CONTACT SECTION & FOOTER
          ======================================================== -->
     <section id="contact" class="contact-section" aria-label="Contact Yathaarth Jaju">
-      <!-- Subtle Continuing Geometric Background Accents (Full-Circle Brand Continuity) -->
-      <div class="contact-bg-graphics" aria-hidden="true">
-        <svg class="contact-geo contact-geo--ring rotate-clockwise" viewBox="0 0 260 260" fill="none">
-          <circle cx="130" cy="130" r="118" stroke="#EAB308" stroke-width="1.5" stroke-dasharray="8 10" opacity="0.45" />
-          <circle cx="130" cy="130" r="76" stroke="#EAB308" stroke-width="1.2" opacity="0.32" />
+      <!-- Subtle Architectural Corner Trace Lines (Matching Reference in Light Theme) -->
+      <div class="contact-bg-traces" aria-hidden="true">
+        <svg class="contact-trace contact-trace--left" viewBox="0 0 260 220" fill="none">
+          <path d="M 0 18 L 62 18 L 118 96 L 166 96" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.22" />
+          <circle cx="170" cy="96" r="4" stroke="currentColor" stroke-width="1.4" opacity="0.32" />
+          <path d="M 0 124 L 44 124 L 88 184 L 220 184" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.34" />
+          <circle cx="225" cy="184" r="4.5" stroke="currentColor" stroke-width="1.6" opacity="0.45" />
         </svg>
-        <svg class="contact-geo contact-geo--arc rotate-counter" viewBox="0 0 220 220" fill="none">
-          <path d="M 30 110 A 80 80 0 1 1 190 110" stroke="#D4943A" stroke-width="2" stroke-linecap="round" opacity="0.38" />
-          <rect x="96" y="96" width="28" height="28" rx="4" stroke="#EAB308" stroke-width="1.6" opacity="0.35" transform="rotate(45 110 110)" />
+        <svg class="contact-trace contact-trace--right" viewBox="0 0 260 220" fill="none">
+          <path d="M 260 110 L 196 110 L 146 58 L 36 58" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.32" />
+          <circle cx="31" cy="58" r="4.5" stroke="currentColor" stroke-width="1.6" opacity="0.42" />
+          <path d="M 260 190 L 190 190 L 148 142 L 96 142" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.22" />
+          <circle cx="91" cy="142" r="4" stroke="currentColor" stroke-width="1.3" opacity="0.3" />
         </svg>
       </div>
+
+      <!-- Giant Centered Background Watermark ("CONTACT") -->
+      <div class="contact-watermark" aria-hidden="true">CONTACT</div>
 
       <div class="contact-container">
         <div class="contact-grid">
 
-          <!-- Left Column: Editorial Headline, Direct Contact, Live IST Clock & Socials -->
+          <!-- Left Column: Pill Badge, Heading, Subtitle & 3 Stacked Info Cards -->
           <div class="contact-info">
-            <div class="contact-availability">
-              <span class="contact-avail-dot" aria-hidden="true"></span>
-              <span>Available for ambitious builds &amp; creative collaborations</span>
+            <div class="contact-pill-badge">
+              <span class="contact-pill-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </span>
+              <span>Contact</span>
             </div>
 
-            <h2 class="contact-heading">
-              Let&rsquo;s craft something<br />
-              <span class="contact-heading-accent">unforgettable</span><span class="contact-heading-dot">.</span>
-            </h2>
+            <h2 class="contact-heading">Get in touch</h2>
 
             <p class="contact-lead">
-              Whether it&rsquo;s a high-converting web experience, an AI-powered product, cinematic video storytelling, or building a brand from zero — let&rsquo;s turn your vision into reality.
+              Have questions or ready to build your next digital experience, AI solution, or brand?
             </p>
 
-            <!-- Direct Email + One-Click Copy Card -->
-            <div class="contact-email-card">
-              <div class="contact-email-meta">
-                <span class="contact-meta-label">DIRECT MAIL</span>
-                <a href="mailto:yathaarthj03@gmail.com" class="contact-email-link">yathaarthj03@gmail.com</a>
-              </div>
-              <button type="button" id="copyEmailBtn" class="contact-copy-btn" aria-label="Copy email address">
-                <span id="copyEmailText">Copy</span>
-              </button>
-            </div>
+            <!-- 3 Stacked Reference-Style Interactive Contact Cards -->
+            <div class="contact-cards-stack">
+              <a href="mailto:yathaarthj03@gmail.com" class="contact-info-card">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span class="contact-card-text">
+                  <span class="contact-card-title">Email me</span>
+                  <span class="contact-card-sub">yathaarthj03@gmail.com</span>
+                </span>
+                <span class="contact-card-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
 
-            <!-- Live Location / IST Clock + Ventures Row -->
-            <div class="contact-meta-row">
-              <div class="contact-meta-pill">
-                <span class="contact-meta-label">LOCAL TIME · INDIA</span>
-                <span id="contactLiveClock" class="contact-meta-value">--:--:-- IST</span>
-              </div>
-              <div class="contact-meta-pill">
-                <span class="contact-meta-label">VENTURES</span>
-                <span class="contact-meta-value">Techuilla Agency &times; Paradigm</span>
-              </div>
-            </div>
+              <a href="https://wa.me/917700014486" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span class="contact-card-text">
+                  <span class="contact-card-title">Call / WhatsApp</span>
+                  <span class="contact-card-sub">+91 77000 14486</span>
+                </span>
+                <span class="contact-card-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
 
-            <!-- Socials Matching Hero -->
-            <div class="contact-socials" aria-label="Social profiles">
-              <a href="https://www.instagram.com/yathaarth_3/" target="_blank" rel="noopener noreferrer" class="contact-social-pill">Instagram <span>&nearr;</span></a>
-              <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" target="_blank" rel="noopener noreferrer" class="contact-social-pill">LinkedIn <span>&nearr;</span></a>
-              <a href="https://wa.me/917700014486" target="_blank" rel="noopener noreferrer" class="contact-social-pill">WhatsApp <span>&nearr;</span></a>
-              <a href="https://github.com/yathaarthj03-blip" target="_blank" rel="noopener noreferrer" class="contact-social-pill">GitHub <span>&nearr;</span></a>
+              <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="contact-card-text">
+                  <span class="contact-card-title">Location</span>
+                  <span class="contact-card-sub">Mumbai, India &middot; <span id="contactLiveClock">IST</span></span>
+                </span>
+                <span class="contact-card-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
             </div>
           </div>
 
-          <!-- Right Column: Interactive Project Brief Card -->
+          <!-- Right Column: Clean Reference-Matched Form Card (Name, Email, Message, Submit) -->
           <div class="contact-form-card">
-            <div class="contact-form-header">
-              <h3 class="contact-form-title">Start a Conversation</h3>
-              <p class="contact-form-sub">Pick what you&rsquo;re building &amp; drop a quick note — replies within 24 hours.</p>
-            </div>
-
             <form id="contactBriefForm" class="contact-form" novalidate>
-              <div class="contact-field-group">
-                <span class="contact-field-label">WHAT ARE WE BUILDING?</span>
-                <div class="contact-service-pills" id="contactServicePills" role="group" aria-label="Project services">
-                  <button type="button" class="service-pill is-active" data-service="Web Development">Web Development</button>
-                  <button type="button" class="service-pill" data-service="AI Engineering">AI Engineering</button>
-                  <button type="button" class="service-pill" data-service="Video Editing">Video Editing</button>
-                  <button type="button" class="service-pill" data-service="Creative Direction">Creative Direction</button>
-                  <button type="button" class="service-pill" data-service="Brand + Tech">Brand + Tech</button>
-                </div>
-              </div>
-
-              <div class="contact-input-row">
-                <label class="contact-input-wrap">
-                  <span class="contact-field-label">YOUR NAME</span>
-                  <input type="text" id="contactName" name="name" placeholder="Alex Rivera" required autocomplete="name" />
-                </label>
-                <label class="contact-input-wrap">
-                  <span class="contact-field-label">YOUR EMAIL</span>
-                  <input type="email" id="contactEmail" name="email" placeholder="alex@company.com" required autocomplete="email" />
-                </label>
-              </div>
-
-              <label class="contact-input-wrap">
-                <span class="contact-field-label">PROJECT VISION</span>
-                <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about your idea, timeline, and goals..." required></textarea>
-              </label>
-
-              <div class="contact-form-footer">
-                <button type="submit" class="contact-submit-btn">
-                  <span>Send Project Brief</span>
-                  <span class="contact-submit-arrow" aria-hidden="true">&nearr;</span>
-                </button>
-                <span id="contactFormStatus" class="contact-form-status" role="status" aria-live="polite"></span>
-              </div>
+              <input type="text" id="contactName" name="name" class="contact-field-input" placeholder="Name" aria-label="Name" required autocomplete="name" />
+              <input type="email" id="contactEmail" name="email" class="contact-field-input" placeholder="Email" aria-label="Email" required autocomplete="email" />
+              <textarea id="contactMessage" name="message" class="contact-field-textarea" placeholder="Message" aria-label="Message" rows="8" required></textarea>
+              <button type="submit" class="contact-submit-btn">Submit</button>
+              <span id="contactFormStatus" class="contact-form-status" role="status" aria-live="polite"></span>
             </form>
           </div>
 
@@ -1183,10 +1184,18 @@
             <span class="footer-wordmark">Yathaarth Jaju<span class="brand-dot">.</span></span>
             <span class="footer-copy">&copy; 2026 &middot; Built with code, AI &amp; cinema.</span>
           </div>
-          <button type="button" id="backToTopBtn" class="footer-top-btn" aria-label="Back to top">
-            <span>Back to top</span>
-            <span class="footer-top-arrow" aria-hidden="true">&uarr;</span>
-          </button>
+          <div class="footer-right">
+            <div class="footer-socials" aria-label="Social links">
+              <a href="https://www.instagram.com/yathaarth_3/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.linkedin.com/in/yathaarth-jaju-8416ba34b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://wa.me/917700014486" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a href="https://github.com/yathaarthj03-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            <button type="button" id="backToTopBtn" class="footer-top-btn" aria-label="Back to top">
+              <span>Top</span>
+              <span aria-hidden="true">&uarr;</span>
+            </button>
+          </div>
         </footer>
       </div>
     </section>
