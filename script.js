@@ -1055,8 +1055,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { passive: true }
     );
 
-    // Mobile-only touch scroll speed (0.94x smooth inertia, skipping form inputs & video controls)
-    const TOUCH_MULTIPLIER = 0.94;
+    // Mobile-only touch scroll speed (1.08x smooth inertia, skipping form inputs & video controls)
+    const TOUCH_MULTIPLIER = 1.08;
     let touchLastY = 0;
     let touchActive = false;
 

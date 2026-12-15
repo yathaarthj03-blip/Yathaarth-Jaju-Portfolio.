@@ -4011,12 +4011,13 @@ a.work-card-box:hover .work-card-visit {
   }
 
   .hero-name {
-    font-size: clamp(2.82rem, 12.2vw, 3.96rem) !important;
-    line-height: 1.04 !important;
+    font-size: clamp(3.38rem, 14.2vw, 4.75rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.03em !important;
   }
 
   .hero-bio {
-    width: calc(100% - 108px) !important;
+    width: calc(100% - 122px) !important;
     margin: 0 auto !important;
     font-size: 0.82rem !important;
     line-height: 1.44 !important;
@@ -4035,13 +4036,13 @@ a.work-card-box:hover .work-card-visit {
   }
 
   .social-sidebar a {
-    width: 36px !important;
-    height: 36px !important;
+    width: 43px !important;
+    height: 43px !important;
   }
 
   .social-sidebar svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 19px !important;
+    height: 19px !important;
   }
 
   /* ---- 3. HORIZONTAL CALENDAR AGE STEPPER BELOW CAPTIONS (MASKS PORTRAIT BOTTOM) ---- */
