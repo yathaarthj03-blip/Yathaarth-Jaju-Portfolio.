@@ -188,13 +188,13 @@ button {
   will-change: transform;
 }
 
-/* Bottom loading rail + tiny percentage riding right at the advancing tip */
+/* Bottom loading rail + percentage riding right at the advancing tip (+20% larger on desktop & mobile) */
 .intro-progress-wrap {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 3px;
+  height: 4px;
   background: rgba(17, 17, 19, 0.1);
 }
 
@@ -207,10 +207,10 @@ button {
 
 .intro-progress-pct {
   position: absolute;
-  bottom: 8px;
+  bottom: 10px;
   left: 0;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -3986,16 +3986,27 @@ a.work-card-box:hover .work-card-visit {
     color: #F4CE3B;
   }
 
-  /* ---- 1 & 2. HERO: CENTER-UPWARDS PORTRAIT/NAME/BIO + NON-OVERLAPPING SOCIALS ---- */
+  /* ---- 1 & 2. HERO: MAIN IMAGE AT 20% FROM TOP + ALL CONTENT MOVED UPWARDS ---- */
+  .hero {
+    height: 86vh !important;
+    min-height: 640px !important;
+  }
+
+  .hero-marquee-stage {
+    top: 38% !important;
+  }
+
   .hero-portrait-stage {
-    height: clamp(390px, 64vh, 540px) !important;
-    bottom: 13vh !important;
+    top: 20vh !important;
+    bottom: auto !important;
+    height: 50vh !important;
   }
 
   .hero-identity {
     width: 100% !important;
-    bottom: 106px !important;
-    gap: 10px !important;
+    top: 50vh !important;
+    bottom: auto !important;
+    gap: 8px !important;
     padding: 0 12px !important;
   }
 
@@ -4012,11 +4023,12 @@ a.work-card-box:hover .work-card-visit {
     padding: 6px 10px !important;
   }
 
-  /* Left vertical socials positioned STRICTLY LOWER than the name title, clear of the crisped bio! */
+  /* Left vertical socials positioned STRICTLY LOWER than the name title, clear of the crisped bio & stepper! */
   .social-sidebar {
     left: 10px !important;
-    top: auto !important;
-    bottom: 84px !important;
+    top: 57vh !important;
+    bottom: auto !important;
+    height: auto !important;
     transform: none !important;
     gap: 6px !important;
     z-index: 26 !important;
@@ -4046,7 +4058,7 @@ a.work-card-box:hover .work-card-visit {
     justify-content: center !important;
     flex-wrap: nowrap !important;
     gap: 4px !important;
-    padding: 26px 8px 14px !important;
+    padding: 20px 8px 12px !important;
     background: linear-gradient(to top, #FFFFFF 70%, rgba(255, 255, 255, 0.85) 84%, rgba(255, 255, 255, 0) 100%) !important;
     z-index: 25 !important;
   }
@@ -4078,9 +4090,13 @@ a.work-card-box:hover .work-card-visit {
     min-width: auto !important;
   }
 
-  /* ---- 4. DECREASE GAP BETWEEN HERO & ABOUT BY 50% ---- */
+  /* ---- 4. DECREASE GAP BETWEEN HERO & ABOUT BY 50% + ABOUT CTA GAP BY 50% ---- */
   .about {
-    padding-top: 38px !important;
+    padding-top: 16px !important;
+  }
+
+  .about-cta-card {
+    margin-top: 26px !important;
   }
 
   .section-container {
@@ -4257,17 +4273,17 @@ a.work-card-box:hover .work-card-visit {
     display: none !important;
   }
 
-  /* ---- 8, 9, 10. GITHUB TREASURY: FITS FRAME, LOWERED 15%, CENTERED PILL + 1-LINE STATS ---- */
+  /* ---- 8, 9, 10. GITHUB TREASURY: TITLE +20%, BAR +20% SIZE & +15% HEIGHT ---- */
   .treasury-ui-layer {
     width: 100% !important;
-    padding: 14vh 12px 16px !important;
+    padding: 13vh 12px 16px !important;
     gap: 12px !important;
   }
 
   .treasury-title {
-    font-size: clamp(1.75rem, 7.6vw, 2.3rem) !important;
+    font-size: clamp(2.1rem, 9.1vw, 2.75rem) !important;
     white-space: normal !important;
-    line-height: 1.1 !important;
+    line-height: 1.08 !important;
   }
 
   .treasury-subtitle {
@@ -4284,7 +4300,7 @@ a.work-card-box:hover .work-card-visit {
 
   .gh-plate-aperture {
     order: 1 !important;
-    height: clamp(148px, 23vh, 196px) !important;
+    height: clamp(198px, 30vh, 255px) !important;
   }
 
   .gh-board-legend {
@@ -4328,7 +4344,7 @@ a.work-card-box:hover .work-card-visit {
   .city-speedo-wrap {
     left: 12px !important;
     right: auto !important;
-    bottom: 12px !important;
+    bottom: 25vh !important;
     transform: scale(0.70) !important;
     transform-origin: bottom left !important;
   }
@@ -4389,12 +4405,12 @@ a.work-card-box:hover .work-card-visit {
   }
 
   .venture-lockup--split .venture-lockup-logo {
-    height: 3.1rem !important;
+    height: 3.88rem !important;
   }
 
   .venture-lockup--split .venture-lockup-title {
-    font-size: clamp(1.42rem, 6.2vw, 1.75rem) !important;
-    height: 3.1rem !important;
+    font-size: clamp(1.78rem, 7.75vw, 2.18rem) !important;
+    height: 3.88rem !important;
   }
 
   .venture-copy {

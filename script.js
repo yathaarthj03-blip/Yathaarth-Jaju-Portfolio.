@@ -1055,6 +1055,55 @@ document.addEventListener('DOMContentLoaded', () => {
       { passive: true }
     );
 
+    // Mobile-only touch scroll speed reduced by 15% (0.85x smooth inertia, skipping form inputs & video controls)
+    const TOUCH_MULTIPLIER = 0.85;
+    let touchLastY = 0;
+    let touchActive = false;
+
+    window.addEventListener(
+      'touchstart',
+      (e) => {
+        if (window.innerWidth > 768 || e.touches.length !== 1) return;
+        if (document.body.classList.contains('intro-active')) return;
+        if (e.target && e.target.closest && e.target.closest('input, textarea, select, video, button, a')) {
+          touchActive = false;
+          return;
+        }
+        touchActive = true;
+        touchLastY = e.touches[0].clientY;
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!touchActive || window.innerWidth > 768 || e.touches.length !== 1) return;
+        const currTouchY = e.touches[0].clientY;
+        const delta = touchLastY - currTouchY;
+        touchLastY = currTouchY;
+        if (Math.abs(delta) < 0.5) return;
+
+        e.preventDefault();
+        targetY = Math.max(0, Math.min(maxScroll(), targetY + delta * TOUCH_MULTIPLIER));
+        if (!isTicking) {
+          isTicking = true;
+          requestAnimationFrame(stepScroll);
+        }
+      },
+      { passive: false }
+    );
+
+    window.addEventListener(
+      'touchend',
+      () => {
+        touchActive = false;
+      },
+      { passive: true }
+    );
+
     // Allow external keyboard driving (W / S inside GitHub City) to sync smoothly without fighting wheel inertia
     window.__syncSmoothScroll = (y) => {
       currentY = y;

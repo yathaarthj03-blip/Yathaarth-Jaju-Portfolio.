@@ -2062,16 +2062,18 @@ document.addEventListener('DOMContentLoaded', () => {
       /* ---- F. C¹-CONTINUOUS ZERO-CLIP CAMERA CHOREOGRAPHY ---- */
       // Exact Stage 1 -> Stage 2 -> Stage 3 -> Stage 4 -> Stage 5 mathematical continuity!
       if (P < 0.312) {
-        // Stage 1 (Flat Top-Down +25% Taller 2D Plate) -> Stage 2 (3D Isometric Hero View) of EXACT SAME plate!
-        // On portrait mobile screens (<= 768px), pull back slightly so the entire 53x7 plate fits centered in view!
+        // Stage 1 (Flat Top-Down 2D Plate) -> Stage 2 (3D Isometric Hero View) of EXACT SAME plate!
+        // On portrait mobile (<= 768px): +20% bigger bar (radius 98) + extra +15% vertical height (scaleY 1.15 -> 1.0)!
         const isMobileView = window.innerWidth <= 768;
         const elev = lerp(Math.PI * 0.498, 0.48, tilt3DT);
-        const radius = isMobileView ? lerp(118.0, 48.0, tilt3DT) : lerp(35.6, 29.8, tilt3DT);
+        const radius = isMobileView ? lerp(98.0, 44.0, tilt3DT) : lerp(35.6, 29.8, tilt3DT);
         const camY = Math.sin(elev) * radius;
         const camZ = Math.cos(elev) * radius;
         camera.position.set(0, camY, camZ);
         camera.lookAt(0, lerp(0, 1.35, tilt3DT), lerp(isMobileView ? 0.5 : -1.8, 0, tilt3DT));
+        webglCanvas.style.transform = isMobileView ? `scaleY(${lerp(1.15, 1.0, tilt3DT).toFixed(4)})` : '';
       } else if (P < 0.467) {
+        if (webglCanvas.style.transform) webglCanvas.style.transform = '';
         // Stage 3: Smooth Left Orbit around the plate ending at the EXACT Stage 4 chase camera coordinates!
         const startPos = new THREE.Vector3(0, Math.sin(0.48) * 29.8, Math.cos(0.48) * 29.8);
         const midLeftPos = new THREE.Vector3(-24.5, 11.2, 16.5);
