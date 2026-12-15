@@ -3843,6 +3843,686 @@ a.work-card-box:hover .work-card-visit {
   }
 }
 
+/* ==========================================================================
+   13. MOBILE-ONLY RESPONSIVE ARCHITECTURE (<= 768px)
+   Desktop/laptop (> 768px) layout & styling remain 100% untouched!
+   ========================================================================== */
+.mobile-menu-wrap,
+.work-mobile-arrow,
+.work-mobile-caption {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* ---- 1. HERO: TOP-RIGHT MENU DROPDOWN (Brand + Hire me + Book a call) ---- */
+  .top-cta-group {
+    display: none !important;
+  }
+
+  .mobile-menu-wrap {
+    display: block;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 60;
+  }
+
+  .mobile-menu-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid rgba(212, 148, 58, 0.72);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(20, 20, 24, 0.12);
+    transition: transform 0.22s ease, background-color 0.22s ease;
+  }
+
+  .mobile-menu-bar {
+    width: 20px;
+    height: 2.2px;
+    border-radius: 999px;
+    background: #141417;
+    transition: transform 0.26s ease, opacity 0.2s ease;
+  }
+
+  .mobile-menu-btn.is-open {
+    background: #141417;
+    border-color: #141417;
+  }
+
+  .mobile-menu-btn.is-open .mobile-menu-bar {
+    background: #F4CE3B;
+  }
+
+  .mobile-menu-btn.is-open .mobile-menu-bar:nth-child(1) {
+    transform: translateY(7.2px) rotate(45deg);
+  }
+
+  .mobile-menu-btn.is-open .mobile-menu-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.is-open .mobile-menu-bar:nth-child(3) {
+    transform: translateY(-7.2px) rotate(-45deg);
+  }
+
+  .mobile-menu-dropdown {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    width: 224px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(58, 58, 64, 0.14);
+    box-shadow: 0 20px 48px rgba(15, 15, 22, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.96);
+    transform-origin: top right;
+    transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+  }
+
+  .mobile-menu-dropdown.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .mobile-menu-brand {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--ink-ash);
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(58, 58, 64, 0.12);
+    text-align: center;
+  }
+
+  .mobile-menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .mobile-menu-hire,
+  .mobile-menu-book {
+    width: 100%;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-menu-hire {
+    border: 2.5px solid var(--ochre);
+    background: transparent;
+    color: var(--ochre);
+  }
+
+  .mobile-menu-book {
+    border: none;
+    background: #141417;
+    color: #F4CE3B;
+  }
+
+  /* ---- 1 & 2. HERO: CENTER-UPWARDS PORTRAIT/NAME/BIO + NON-OVERLAPPING SOCIALS ---- */
+  .hero-portrait-stage {
+    height: clamp(390px, 64vh, 540px) !important;
+    bottom: 13vh !important;
+  }
+
+  .hero-identity {
+    width: 100% !important;
+    bottom: 106px !important;
+    gap: 10px !important;
+    padding: 0 12px !important;
+  }
+
+  .hero-name {
+    font-size: clamp(2.45rem, 10.6vw, 3.45rem) !important;
+    line-height: 1.04 !important;
+  }
+
+  .hero-bio {
+    width: calc(100% - 104px) !important;
+    margin: 0 auto !important;
+    font-size: 0.82rem !important;
+    line-height: 1.44 !important;
+    padding: 6px 10px !important;
+  }
+
+  /* Left vertical socials positioned STRICTLY LOWER than the name title, clear of the crisped bio! */
+  .social-sidebar {
+    left: 10px !important;
+    top: auto !important;
+    bottom: 84px !important;
+    transform: none !important;
+    gap: 6px !important;
+    z-index: 26 !important;
+  }
+
+  .social-sidebar a {
+    width: 31px !important;
+    height: 31px !important;
+  }
+
+  .social-sidebar svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  /* ---- 3. HORIZONTAL CALENDAR AGE STEPPER BELOW CAPTIONS (MASKS PORTRAIT BOTTOM) ---- */
+  .age-stepper {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 26px 8px 14px !important;
+    background: linear-gradient(to top, #FFFFFF 70%, rgba(255, 255, 255, 0.85) 84%, rgba(255, 255, 255, 0) 100%) !important;
+    z-index: 25 !important;
+  }
+
+  .age-stepper-rail,
+  .age-step::after {
+    display: none !important;
+  }
+
+  .age-step {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 6px !important;
+    gap: 1px !important;
+    background: rgba(250, 248, 244, 0.92) !important;
+    border: 1px solid rgba(58, 58, 64, 0.12) !important;
+    border-radius: 8px !important;
+    min-width: 48px !important;
+  }
+
+  .age-value-wrap {
+    font-size: 0.72rem !important;
+    min-width: auto !important;
+  }
+
+  .age-unit {
+    font-size: 0.45rem !important;
+    min-width: auto !important;
+  }
+
+  /* ---- 4. DECREASE GAP BETWEEN HERO & ABOUT BY 50% ---- */
+  .about {
+    padding-top: 38px !important;
+  }
+
+  .section-container {
+    padding: 0 18px !important;
+  }
+
+  .about-layout {
+    gap: 28px !important;
+  }
+
+  /* ---- 5. ABOUT FALLING IMAGES: STRINGS FROM FADED AREA, 2-COL NON-OVERLAPPING, CENTERED ---- */
+  .about-right {
+    margin-top: 26px !important;
+    width: 100% !important;
+  }
+
+  .about-wall-backdrop {
+    bottom: 240px !important;
+    height: 480px !important;
+  }
+
+  .about-gallery {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 10px !important;
+    margin-top: 6px !important;
+  }
+
+  .about-gallery::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -18px;
+    right: -18px;
+    height: 36px;
+    background: linear-gradient(to bottom, #FFFFFF 18%, rgba(255, 255, 255, 0) 100%);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .gallery-item {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .gallery-item:nth-child(1) .hanging-wire { height: 38px !important; }
+  .gallery-item:nth-child(2) .hanging-wire { height: 58px !important; }
+  .gallery-item:nth-child(3) .hanging-wire { height: 42px !important; }
+  .gallery-item:nth-child(4) .hanging-wire { height: 62px !important; }
+
+  .gallery-frame {
+    width: 100% !important;
+    height: 172px !important;
+    padding: 5px !important;
+  }
+
+  .gallery-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  /* ---- 6 & 7. SELECTED WORKS: LARGER BORDERLESS CARDS + BOTTOM-RIGHT CAPTION + TOP-RIGHT ARROW ---- */
+  .works-container {
+    padding: 0 12px !important;
+  }
+
+  .works-list {
+    gap: 36px !important;
+  }
+
+  .work-row,
+  .work-row--left,
+  .work-row--right {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  .work-info,
+  .work-card-visit {
+    display: none !important;
+  }
+
+  .work-card-box {
+    position: relative !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border-width: 1.5px !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+
+  .work-card-media {
+    border-radius: 14px !important;
+    aspect-ratio: 16 / 10.5 !important;
+  }
+
+  .work-mobile-arrow {
+    display: inline-flex;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(20, 20, 24, 0.82);
+    color: #F4CE3B;
+    border: 1.5px solid rgba(244, 206, 59, 0.6);
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+  }
+
+  .work-mobile-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    padding: 26px 14px 12px;
+    background: linear-gradient(to top, rgba(16, 16, 20, 0.88) 0%, rgba(16, 16, 20, 0.48) 62%, transparent 100%);
+  }
+
+  .work-mobile-caption--video {
+    position: relative;
+    padding: 10px 14px 8px;
+    background: #141417;
+  }
+
+  .work-mobile-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.15;
+  }
+
+  .work-mobile-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #F4CE3B;
+    margin-top: 2px;
+  }
+
+  .work-video-toolbar {
+    padding: 8px 10px !important;
+  }
+
+  .work-video-badge {
+    display: none !important;
+  }
+
+  /* ---- 8, 9, 10. GITHUB TREASURY: FITS FRAME, LOWERED 15%, CENTERED PILL + 1-LINE STATS ---- */
+  .treasury-ui-layer {
+    width: 100% !important;
+    padding: 14vh 12px 16px !important;
+    gap: 12px !important;
+  }
+
+  .treasury-title {
+    font-size: clamp(1.75rem, 7.6vw, 2.3rem) !important;
+    white-space: normal !important;
+    line-height: 1.1 !important;
+  }
+
+  .treasury-subtitle {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    max-width: 92vw !important;
+  }
+
+  .github-2d-chrome {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .gh-plate-aperture {
+    order: 1 !important;
+    height: clamp(148px, 23vh, 196px) !important;
+  }
+
+  .gh-board-legend {
+    order: 2 !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .gh-legend-hint {
+    display: none !important;
+  }
+
+  .gh-board-top {
+    order: 3 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 0 !important;
+  }
+
+  .gh-stats-row {
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+
+  #ghStatActive {
+    display: none !important;
+  }
+
+  /* ---- 11 & 12. CAR HUD: 30% SMALLER MINIMAP BELOW NAME + 30% SMALLER SPEEDO AT BOTTOM-LEFT ---- */
+  .city-minimap-wrap {
+    top: 58px !important;
+    left: 12px !important;
+    transform: scale(0.70) !important;
+    transform-origin: top left !important;
+  }
+
+  .city-speedo-wrap {
+    left: 12px !important;
+    right: auto !important;
+    bottom: 12px !important;
+    transform: scale(0.70) !important;
+    transform-origin: bottom left !important;
+  }
+
+  .speedo-controls-hint {
+    display: none !important;
+  }
+
+  /* ---- 13. CLOUDS 3D ENTRY: TECHUILLA & PARADIGM CENTERED WITH ZERO RIGHT CROP ---- */
+  .cloud-fly-item {
+    padding: 0 14px !important;
+    max-width: 96vw !important;
+  }
+
+  .cloud-intro-heading {
+    font-size: clamp(1.55rem, 6.8vw, 2.15rem) !important;
+    max-width: 90vw !important;
+  }
+
+  .venture-lockup--hero {
+    gap: 12px !important;
+    max-width: 92vw !important;
+    align-items: center !important;
+  }
+
+  .venture-lockup--hero .venture-lockup-logo {
+    height: clamp(3.3rem, 14vw, 4.4rem) !important;
+  }
+
+  .venture-lockup--hero .venture-lockup-title {
+    font-size: clamp(1.55rem, 6.8vw, 2.1rem) !important;
+    line-height: 0.98 !important;
+  }
+
+  /* ---- 14. TECHUILLA x PARADIGM SPLIT VIEW: FITS COMPLETELY INSIDE MOBILE FRAME ---- */
+  .ventures-split-showcase {
+    width: 100% !important;
+    padding: 66px 16px 18px !important;
+  }
+
+  .ventures-split-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .venture-half {
+    padding: 6px 4px !important;
+    gap: 10px !important;
+  }
+
+  .venture-lockup--split {
+    gap: 12px !important;
+    max-width: 100% !important;
+  }
+
+  .venture-logo-stack {
+    gap: 6px !important;
+  }
+
+  .venture-lockup--split .venture-lockup-logo {
+    height: 3.1rem !important;
+  }
+
+  .venture-lockup--split .venture-lockup-title {
+    font-size: clamp(1.42rem, 6.2vw, 1.75rem) !important;
+    height: 3.1rem !important;
+  }
+
+  .venture-copy {
+    font-size: 0.85rem !important;
+    line-height: 1.48 !important;
+    max-width: 100% !important;
+  }
+
+  .venture-center-column {
+    padding-top: 0 !important;
+    gap: 4px !important;
+    min-width: auto !important;
+  }
+
+  .venture-center-cross {
+    width: 28px !important;
+  }
+
+  .venture-center-divider {
+    display: none !important;
+  }
+
+  /* ---- 15. MOBILE TESTIMONIALS: CONSTANT FIXED HEIGHT ACROSS ALL REVIEWS ---- */
+  .testimonials-section {
+    height: 820px !important;
+    min-height: 820px !important;
+    max-height: 820px !important;
+    padding: 64px 16px 56px !important;
+  }
+
+  .t-orbit-wrap {
+    height: 205px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .t-orbit-card {
+    width: 156px !important;
+    height: 176px !important;
+    margin-left: -78px !important;
+    margin-top: -88px !important;
+  }
+
+  .t-orbit-card[data-slot="-1"] {
+    transform: translate3d(-138px, 20px, 0) scale(0.80) rotate(-15deg) !important;
+    opacity: 0.56 !important;
+  }
+
+  .t-orbit-card[data-slot="1"] {
+    transform: translate3d(138px, 20px, 0) scale(0.80) rotate(15deg) !important;
+    opacity: 0.56 !important;
+  }
+
+  .t-client-name {
+    font-size: 1.55rem !important;
+  }
+
+  .t-client-role {
+    font-size: 0.86rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .t-quote-block {
+    height: 224px !important;
+    min-height: 224px !important;
+    max-height: 224px !important;
+    padding: 8px 24px !important;
+  }
+
+  .t-quote-text {
+    font-size: 0.94rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .t-quote-mark {
+    font-size: 3.1rem !important;
+  }
+
+  .t-nav-arrow {
+    top: 28% !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  /* ---- 16. MOBILE CONTACT: CENTERED WATERMARK BEHIND "GET IN TOUCH", REMOVE PILL ---- */
+  .contact-pill-badge {
+    display: none !important;
+  }
+
+  .contact-section {
+    padding: 52px 16px 26px !important;
+    min-height: auto !important;
+  }
+
+  .contact-watermark {
+    top: 30px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    font-size: clamp(2.85rem, 14.2vw, 4.2rem) !important;
+  }
+
+  .contact-grid {
+    padding-top: 24px !important;
+    gap: 24px !important;
+  }
+
+  .contact-info {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .contact-heading {
+    text-align: center !important;
+  }
+
+  .contact-lead {
+    text-align: center !important;
+    margin-bottom: 20px !important;
+  }
+
+  .contact-info-card {
+    text-align: left !important;
+  }
+
+  .contact-field-textarea {
+    min-height: 150px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-row--ltr .marquee-track,
   .marquee-row--rtl .marquee-track,

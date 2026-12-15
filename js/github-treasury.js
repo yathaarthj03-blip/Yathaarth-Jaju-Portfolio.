@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
       smokeCanvas.height = Math.round(h * dpr);
     }
     if (renderer && camera) {
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.15 : 1.75));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
       alpha: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.15 : 1.75));
     renderer.setSize(stage.clientWidth || window.innerWidth, stage.clientHeight || window.innerHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -1728,12 +1728,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateMasterTimeline(dt, elapsed) {
     const rect = section.getBoundingClientRect();
     const vh = window.innerHeight || 900;
-    // Mutual-exclusion GPU guard: once #ventures-clouds overlaps at top:0 (rect.bottom <= vh - 2),
-    // pause heavy 3D night-city rendering so #ventures-clouds runs at a silky 60fps forward & backward!
-    if (rect.bottom <= vh - 2) {
+    // Mutual-exclusion GPU guard: skip heavy 3D rendering when covered by #ventures-clouds OR above viewport!
+    if (rect.bottom <= vh - 2 || rect.top >= vh + 2) {
       if (brandMarkEl) brandMarkEl.classList.remove('is-on-dark');
-      sectionProgress = 1;
-      targetProgress = 1;
+      sectionProgress = rect.bottom <= vh - 2 ? 1 : 0;
+      targetProgress = sectionProgress;
       return;
     }
 
@@ -1752,7 +1751,13 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: nextScroll, behavior: 'instant' });
     }
 
-    sectionProgress += (targetProgress - sectionProgress) * Math.min(1, dt * 10);
+    const pDiff = targetProgress - sectionProgress;
+    if (Math.abs(pDiff) > 0.18) {
+      // Snap cleanly on rapid backward/forward jumps so returning from bottom to top never lags!
+      sectionProgress = targetProgress;
+    } else {
+      sectionProgress += pDiff * Math.min(1, dt * 16);
+    }
     const P = sectionProgress;
 
     /* ---- STAGE 1: Direct Smooth Road -> Dot on 'i' ---- */
@@ -2058,12 +2063,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Exact Stage 1 -> Stage 2 -> Stage 3 -> Stage 4 -> Stage 5 mathematical continuity!
       if (P < 0.312) {
         // Stage 1 (Flat Top-Down +25% Taller 2D Plate) -> Stage 2 (3D Isometric Hero View) of EXACT SAME plate!
+        // On portrait mobile screens (<= 768px), pull back slightly so the entire 53x7 plate fits centered in view!
+        const isMobileView = window.innerWidth <= 768;
         const elev = lerp(Math.PI * 0.498, 0.48, tilt3DT);
-        const radius = lerp(35.6, 29.8, tilt3DT);
+        const radius = isMobileView ? lerp(118.0, 48.0, tilt3DT) : lerp(35.6, 29.8, tilt3DT);
         const camY = Math.sin(elev) * radius;
         const camZ = Math.cos(elev) * radius;
         camera.position.set(0, camY, camZ);
-        camera.lookAt(0, lerp(0, 1.35, tilt3DT), lerp(-1.8, 0, tilt3DT));
+        camera.lookAt(0, lerp(0, 1.35, tilt3DT), lerp(isMobileView ? 0.5 : -1.8, 0, tilt3DT));
       } else if (P < 0.467) {
         // Stage 3: Smooth Left Orbit around the plate ending at the EXACT Stage 4 chase camera coordinates!
         const startPos = new THREE.Vector3(0, Math.sin(0.48) * 29.8, Math.cos(0.48) * 29.8);

@@ -680,50 +680,95 @@ document.addEventListener('DOMContentLoaded', () => {
       return { x, y, w: el.offsetWidth, h: el.offsetHeight };
     };
 
+    const isMobileRoad = window.innerWidth <= 768;
+
     const anchors = workCards.map((card, idx) => {
       const pos = getPosInWorks(card);
       const row = card.closest('.work-row');
       const isLeft = row ? row.classList.contains('work-row--left') : idx % 2 === 0;
       const cx = isLeft ? pos.x + pos.w * 0.44 : pos.x + pos.w * 0.56;
       const cy = pos.y + pos.h * 0.5;
-      return { x: cx, y: cy, isLeft };
+      return { x: cx, y: cy, isLeft, top: pos.y, bottom: pos.y + pos.h };
     });
 
     const first = anchors[0];
     const last = anchors[anchors.length - 1];
     // Exit right at W * 0.52 and the exact bottom border H so it hands off seamlessly into #github-treasury!
-    const endX = W * 0.52;
+    const endX = isMobileRoad ? W * 0.5 : W * 0.52;
     const endY = H;
 
-    roadStartY = first.y;
+    roadStartY = isMobileRoad ? Math.max(0, first.top - 24) : first.y;
     roadEndY = endY;
 
     // Build sweeping cubic Bézier segments curving generously behind each alternating card
     const segments = [];
-    for (let i = 0; i < anchors.length - 1; i++) {
-      const a = anchors[i];
-      const b = anchors[i + 1];
-      const dy = b.y - a.y;
-      const swingOutA = a.isLeft ? -Math.min(125, W * 0.09) : Math.min(125, W * 0.09);
-      const swingOutB = b.isLeft ? -Math.min(125, W * 0.09) : Math.min(125, W * 0.09);
+    if (isMobileRoad) {
+      // Mobile-only: road sweeps right -> left behind every card!
+      const rx = W * 0.94;
+      const lx = W * 0.06;
+      for (let i = 0; i < anchors.length; i++) {
+        const a = anchors[i];
+        const cardH = Math.max(120, a.bottom - a.top);
+        const yEntry = a.top + cardH * 0.24;
+        const yExit = a.top + cardH * 0.78;
 
+        // Sweep right -> left behind this card
+        segments.push([
+          { x: rx, y: yEntry },
+          { x: W * 0.68, y: yEntry + cardH * 0.14 },
+          { x: W * 0.32, y: yExit - cardH * 0.14 },
+          { x: lx, y: yExit },
+        ]);
+
+        // Smoothly loop back to the right edge between cards so the next card also sweeps right -> left!
+        if (i < anchors.length - 1) {
+          const nextA = anchors[i + 1];
+          const nextH = Math.max(120, nextA.bottom - nextA.top);
+          const nextEntry = nextA.top + nextH * 0.24;
+          const midY = (yExit + nextEntry) * 0.5;
+          segments.push([
+            { x: lx, y: yExit },
+            { x: W * 0.18, y: midY },
+            { x: W * 0.82, y: midY },
+            { x: rx, y: nextEntry },
+          ]);
+        } else {
+          // Final curve from left edge down to center exit into #github-treasury
+          const exitDy = endY - yExit;
+          segments.push([
+            { x: lx, y: yExit },
+            { x: W * 0.18, y: yExit + exitDy * 0.5 },
+            { x: endX, y: endY - exitDy * 0.35 },
+            { x: endX, y: endY },
+          ]);
+        }
+      }
+    } else {
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const a = anchors[i];
+        const b = anchors[i + 1];
+        const dy = b.y - a.y;
+        const swingOutA = a.isLeft ? -Math.min(125, W * 0.09) : Math.min(125, W * 0.09);
+        const swingOutB = b.isLeft ? -Math.min(125, W * 0.09) : Math.min(125, W * 0.09);
+
+        segments.push([
+          { x: a.x, y: a.y },
+          { x: Math.max(52, Math.min(W - 52, a.x + swingOutA)), y: a.y + dy * 0.58 },
+          { x: Math.max(52, Math.min(W - 52, b.x + swingOutB)), y: b.y - dy * 0.58 },
+          { x: b.x, y: b.y },
+        ]);
+      }
+
+      // Final exit curve to bottom of #works
+      const exitDy = endY - last.y;
+      const exitSwing = last.isLeft ? -Math.min(90, W * 0.065) : Math.min(90, W * 0.065);
       segments.push([
-        { x: a.x, y: a.y },
-        { x: Math.max(52, Math.min(W - 52, a.x + swingOutA)), y: a.y + dy * 0.58 },
-        { x: Math.max(52, Math.min(W - 52, b.x + swingOutB)), y: b.y - dy * 0.58 },
-        { x: b.x, y: b.y },
+        { x: last.x, y: last.y },
+        { x: Math.max(52, Math.min(W - 52, last.x + exitSwing)), y: last.y + exitDy * 0.55 },
+        { x: endX, y: endY - exitDy * 0.32 },
+        { x: endX, y: endY },
       ]);
     }
-
-    // Final exit curve to bottom of #works
-    const exitDy = endY - last.y;
-    const exitSwing = last.isLeft ? -Math.min(90, W * 0.065) : Math.min(90, W * 0.065);
-    segments.push([
-      { x: last.x, y: last.y },
-      { x: Math.max(52, Math.min(W - 52, last.x + exitSwing)), y: last.y + exitDy * 0.55 },
-      { x: endX, y: endY - exitDy * 0.32 },
-      { x: endX, y: endY },
-    ]);
 
     // Pre-sample dense arc-length-parameterized points once for <0.5ms per-frame canvas stroking
     const STEPS_PER_SEG = 140;
@@ -869,6 +914,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const onRoadScroll = () => {
+    if (!worksSection) return;
+    const rect = worksSection.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    // Skip expensive 2D road canvas redraws completely when #works is off-screen (eliminates backward-scroll lag!)
+    if (rect.bottom < -120 || rect.top > vh + 120) return;
+
     updateRoadTarget();
     roadNeedsScrollPaint = true;
     // Strictly paint once per animation frame (never synchronously inside scroll) to prevent end-of-section jitter
@@ -931,7 +982,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const stepScroll = () => {
       const diff = targetY - currentY;
       if (Math.abs(diff) > 0.5) {
-        currentY += diff * LERP_FACTOR;
+        // Snappier upward responsiveness when scrolling backwards from bottom to top
+        const factor = diff < 0 ? 0.28 : LERP_FACTOR;
+        currentY += diff * factor;
         isProgrammatic = true;
         window.scrollTo({ top: currentY, behavior: 'instant' });
         isProgrammatic = false;
@@ -1009,6 +1062,52 @@ document.addEventListener('DOMContentLoaded', () => {
       isTicking = false;
     };
   })();
+
+  /* ========================================================================
+     13. MOBILE-ONLY TOP-RIGHT MENU DROPDOWN (Hire me + Book a call)
+     ======================================================================== */
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
+  const mobileBookCallBtn = document.getElementById('mobileBookCallBtn');
+
+  if (mobileMenuBtn && mobileMenuDropdown) {
+    const closeMobileMenu = () => {
+      mobileMenuBtn.classList.remove('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuDropdown.classList.remove('is-open');
+      mobileMenuDropdown.setAttribute('aria-hidden', 'true');
+    };
+
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !mobileMenuDropdown.classList.contains('is-open');
+      mobileMenuBtn.classList.toggle('is-open', willOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+      mobileMenuDropdown.classList.toggle('is-open', willOpen);
+      mobileMenuDropdown.setAttribute('aria-hidden', String(!willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileMenuDropdown.classList.contains('is-open')) return;
+      if (!e.target.closest('#mobileMenuWrap')) closeMobileMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    if (mobileBookCallBtn) {
+      mobileBookCallBtn.addEventListener('click', () => {
+        closeMobileMenu();
+        const contactEl = document.getElementById('contact');
+        if (contactEl) {
+          const y = contactEl.offsetTop;
+          if (typeof window.__syncSmoothScroll === 'function') window.__syncSmoothScroll(y);
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    }
+  }
 
   if (window.__SKIP_INTRO__) {
     // Reloaded while on About / lower section -> skip intro completely

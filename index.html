@@ -679,6 +679,11 @@
                 <img src="assets/work-techuilla.jpg" alt="Techuilla Agency Website Preview" loading="lazy" />
               </div>
               <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+              <span class="work-mobile-arrow" aria-hidden="true">↗</span>
+              <div class="work-mobile-caption" aria-hidden="true">
+                <span class="work-mobile-name">Techuilla Agency</span>
+                <span class="work-mobile-sub">Web Developer</span>
+              </div>
             </a>
             <div class="work-info">
               <span class="work-index">01</span>
@@ -707,6 +712,11 @@
                 <img src="assets/work-healthstreak.jpg" alt="Health Streak Website Preview" loading="lazy" />
               </div>
               <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+              <span class="work-mobile-arrow" aria-hidden="true">↗</span>
+              <div class="work-mobile-caption" aria-hidden="true">
+                <span class="work-mobile-name">Health Streak</span>
+                <span class="work-mobile-sub">Web Developer</span>
+              </div>
             </a>
           </article>
 
@@ -717,6 +727,11 @@
                 <img src="assets/work-audioking.jpg" alt="Audio King E-Commerce Preview" loading="lazy" />
               </div>
               <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+              <span class="work-mobile-arrow" aria-hidden="true">↗</span>
+              <div class="work-mobile-caption" aria-hidden="true">
+                <span class="work-mobile-name">Audio King</span>
+                <span class="work-mobile-sub">Web Developer &middot; E-Commerce</span>
+              </div>
             </a>
             <div class="work-info">
               <span class="work-index">03</span>
@@ -745,12 +760,18 @@
                 <img src="assets/work-ramahair.jpg" alt="Rama Hair Clinic Website Preview" loading="lazy" />
               </div>
               <span class="work-card-visit" aria-hidden="true">Visit Live Site ↗</span>
+              <span class="work-mobile-arrow" aria-hidden="true">↗</span>
+              <div class="work-mobile-caption" aria-hidden="true">
+                <span class="work-mobile-name">Rama Hair Clinic</span>
+                <span class="work-mobile-sub">Web Developer</span>
+              </div>
             </a>
           </article>
 
           <!-- CARD 5: Left Box / Right Info — Think with Prashant Video Edit (Native HTML5 Player + Controls) -->
           <article class="work-row work-row--left reveal" data-work-index="4">
             <div class="work-card-box work-card-box--video">
+              <a class="work-mobile-arrow work-mobile-arrow--video" href="https://drive.google.com/file/d/1Mm08tGVbBx7A6yw84m8eQGeMJgSgmtfR/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Think with Prashant Video">↗</a>
               <div class="work-card-media work-card-media--video">
                 <video
                   id="prashantVideoPlayer"
@@ -763,6 +784,10 @@
                   <source src="assets/think-with-prashant.mp4" type="video/mp4" />
                   Your browser does not support HTML5 video playback.
                 </video>
+              </div>
+              <div class="work-mobile-caption work-mobile-caption--video">
+                <span class="work-mobile-name">Think with Prashant</span>
+                <span class="work-mobile-sub">Video Edit</span>
               </div>
               <div class="work-video-toolbar">
                 <span class="work-video-badge">
@@ -1227,6 +1252,25 @@
         </svg>
       </span>
     </button>
+  </div>
+
+  <!-- MOBILE-ONLY TOP-RIGHT MENU BUTTON + DROPDOWN (Hidden on Desktop > 768px) -->
+  <div class="mobile-menu-wrap" id="mobileMenuWrap">
+    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open quick actions menu" aria-expanded="false" aria-controls="mobileMenuDropdown">
+      <span class="mobile-menu-bar"></span>
+      <span class="mobile-menu-bar"></span>
+      <span class="mobile-menu-bar"></span>
+    </button>
+    <div id="mobileMenuDropdown" class="mobile-menu-dropdown" role="menu" aria-hidden="true">
+      <div class="mobile-menu-brand">Yathaarth Jaju<span class="brand-dot">.</span></div>
+      <div class="mobile-menu-actions">
+        <a href="mailto:yathaarthj03@gmail.com" class="mobile-menu-hire" role="menuitem">Hire me</a>
+        <button type="button" id="mobileBookCallBtn" class="mobile-menu-book" role="menuitem">
+          <span>Book a call</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div id="bookCallToast" class="book-call-toast" role="status" aria-live="polite">
